@@ -2,15 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="世界史年号3号機">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#f4f6fb">
-  <title>世界史 年号一問一答 3号機（全217問）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>世界史 年号一問一答 2号機</title>
   <style>
-    /* Bright light theme fixed; self-contained with zero external APIs or dependencies */
+    /* ライトテーマ完全固定（ダークモード反転・真っ暗画面を防止） */
     :root {
       color-scheme: light;
       --bg: #f4f6fb;
@@ -36,7 +31,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -45,48 +40,51 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-      line-height: 1.38;
+      line-height: 1.35;
       overflow-x: hidden;
+      touch-action: manipulation;
     }
 
     body {
       display: flex;
       justify-content: center;
-      padding: 6px 8px 12px;
+      padding: 5px 8px 12px;
     }
 
     .app {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 480px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    /* Compact header */
+    /* ヘッダー */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 2px 2px 0;
+      padding: 1px 2px 0;
     }
 
     .header-title-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
     .header h1 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
     }
 
-    .v3-tag {
+    .v2-badge {
       font-size: 10px;
       font-weight: 800;
       color: var(--accent);
@@ -114,15 +112,18 @@
     }
 
     .reset-btn {
-      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      border: 1px solid #cbd5e1;
       background: var(--card);
-      color: var(--muted);
+      color: #334155;
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      touch-action: manipulation;
     }
 
     .reset-btn:hover {
@@ -137,16 +138,16 @@
       color: var(--ng-text);
       border: 1px solid var(--ng-border);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .error-banner.show {
       display: block;
     }
 
-    /* Mode selector tabs */
+    /* モード切替タブ */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -157,6 +158,8 @@
     }
 
     .mode-tab {
+      position: relative;
+      z-index: 2;
       border: none;
       background: transparent;
       color: #475569;
@@ -165,7 +168,7 @@
       padding: 5px 6px;
       border-radius: 7px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      touch-action: manipulation;
     }
 
     .mode-tab.active {
@@ -174,7 +177,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* Filters and sort controls */
+    /* フィルター・順番・進捗エリア */
     .controls {
       display: flex;
       flex-direction: column;
@@ -188,6 +191,8 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      padding-bottom: 1px;
+      touch-action: manipulation;
     }
 
     .chip-row::-webkit-scrollbar {
@@ -195,16 +200,19 @@
     }
 
     .chip {
-      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      border: 1px solid #cbd5e1;
       background: var(--card);
-      color: #475569;
+      color: #334155;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .chip.active {
@@ -235,19 +243,23 @@
     }
 
     .order-btn {
+      position: relative;
+      z-index: 2;
       border: none;
       background: transparent;
       color: #475569;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .order-btn.active {
       background: var(--card);
       color: var(--text);
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.06);
     }
 
     .stats-inline {
@@ -276,16 +288,18 @@
       transition: width 0.2s ease;
     }
 
-    /* Main card */
+    /* メインカード */
     .card {
+      position: relative;
+      z-index: 1;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 8px 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .question-meta {
@@ -293,6 +307,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .era-badge {
@@ -320,18 +335,18 @@
     }
 
     .question-text {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
       text-align: center;
-      padding: 4px 4px 2px;
-      min-height: 38px;
+      padding: 2px 4px;
+      min-height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Numeric keypad input mode */
+    /* テンキー入力モード */
     .input-area {
       display: flex;
       flex-direction: column;
@@ -345,19 +360,22 @@
     }
 
     .bc-indicator {
+      position: relative;
+      z-index: 2;
       min-width: 50px;
-      height: 38px;
-      border: 1px solid var(--border);
+      height: 36px;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
-      color: var(--muted);
+      color: #334155;
       font-size: 13px;
       font-weight: 800;
-      border-radius: 10px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
     }
 
     .bc-indicator.active {
@@ -368,16 +386,17 @@
 
     .year-input {
       flex: 1;
-      height: 38px;
-      border: 2px solid var(--border);
-      border-radius: 10px;
+      height: 36px;
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
       background: #f8fafc;
       color: var(--text);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       text-align: center;
       letter-spacing: 1px;
       outline: none;
+      touch-action: manipulation;
     }
 
     .year-input:focus {
@@ -388,19 +407,22 @@
     .keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 4px;
     }
 
     .key-btn {
-      height: 38px;
-      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      height: 36px;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      border-radius: 9px;
+      border-radius: 8px;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       transition: background 0.1s, transform 0.05s;
     }
 
@@ -413,7 +435,7 @@
       font-size: 13px;
       background: #fffbeb;
       color: #b45309;
-      border-color: #fde68a;
+      border-color: #fcd34d;
     }
 
     .key-btn.key-bc.active {
@@ -424,7 +446,7 @@
 
     .key-btn.key-clear {
       font-size: 13px;
-      color: var(--muted);
+      color: #475569;
       background: #f1f5f9;
     }
 
@@ -433,15 +455,15 @@
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    .key-btn.key-submit:hover {
+    .key-btn.key-submit:hover:not(:disabled) {
       background: var(--accent-hover);
     }
 
     .key-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -451,6 +473,8 @@
     }
 
     .ghost-btn {
+      position: relative;
+      z-index: 2;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -459,9 +483,10 @@
       text-decoration: underline;
       cursor: pointer;
       padding: 1px 4px;
+      touch-action: manipulation;
     }
 
-    /* 4-choice mode */
+    /* 四択モード */
     .choice-area {
       display: none;
       grid-template-columns: 1fr 1fr;
@@ -473,14 +498,17 @@
     }
 
     .choice-btn {
-      min-height: 50px;
-      border: 2px solid var(--border);
+      position: relative;
+      z-index: 2;
+      min-height: 46px;
+      border: 2px solid #cbd5e1;
       background: #f8fafc;
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      border-radius: 10px;
+      border-radius: 9px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: border-color 0.12s, background 0.12s;
     }
 
@@ -501,16 +529,16 @@
       border-color: var(--ng-border);
     }
 
-    /* Result and mnemonic panel */
+    /* 判定・語呂合わせ・解説ボックス */
     .result-box {
       display: none;
-      border-radius: 10px;
-      padding: 7px 9px;
+      border-radius: 9px;
+      padding: 6px 9px;
       font-size: 12px;
       border: 1px solid var(--border);
       background: #f8fafc;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .result-box.show {
@@ -534,16 +562,23 @@
       align-items: center;
       justify-content: space-between;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .goro-text {
       color: var(--text);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.82);
-      padding: 4px 7px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 6px;
       border-radius: 6px;
+    }
+
+    .note-text {
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 2px;
     }
 
     .same-year-note {
@@ -561,16 +596,19 @@
     }
 
     .next-btn {
+      position: relative;
+      z-index: 2;
       display: none;
       width: 100%;
-      height: 38px;
+      height: 36px;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--accent);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .next-btn.show {
@@ -581,13 +619,13 @@
       background: var(--accent-hover);
     }
 
-    /* Finish screen */
+    /* 完了画面 */
     .finish-box {
       display: none;
       text-align: center;
-      padding: 16px 8px;
+      padding: 14px 8px;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .finish-box.show {
@@ -595,13 +633,13 @@
     }
 
     .finish-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--text);
     }
 
     .finish-score {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--accent);
     }
@@ -614,58 +652,76 @@
     }
 
     .primary-btn {
+      position: relative;
+      z-index: 2;
       border: none;
       background: var(--accent);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .secondary-btn {
-      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      border: 1px solid #cbd5e1;
       background: var(--card);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* ホーム画面・ブックマーク案内 */
+    .guide-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+
+    .guide-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      touch-action: manipulation;
+    }
+
+    .guide-content {
+      display: none;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .guide-content.open {
+      display: block;
+    }
+
+    .guide-content p + p {
+      margin-top: 4px;
     }
 
     .hidden {
       display: none !important;
-    }
-
-    /* Collapsible home-screen & standalone guide */
-    .guide-details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .guide-details summary {
-      font-weight: 700;
-      color: #475569;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .guide-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .guide-body {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      line-height: 1.45;
     }
 
     .hint-footer {
@@ -680,7 +736,7 @@
     <header class="header">
       <div class="header-title-wrap">
         <h1>世界史 年号一問一答</h1>
-        <span class="v3-tag">3号機・独立版</span>
+        <span class="v2-badge">2号機</span>
         <span id="saveBadge" class="save-badge">続きから再開</span>
       </div>
       <button type="button" id="resetProgressBtn" class="reset-btn">進捗リセット</button>
@@ -688,25 +744,32 @@
 
     <div id="errorBanner" class="error-banner"></div>
 
-    <!-- Mode selector -->
+    <!-- モード切替 -->
     <div class="mode-tabs" role="tablist" aria-label="出題モード">
       <button type="button" id="tabInputMode" class="mode-tab active">入力モード（テンキー）</button>
       <button type="button" id="tabChoiceMode" class="mode-tab">四択モード</button>
     </div>
 
-    <!-- Era, order, review, and progress controls -->
+    <!-- 時代・地域・順番・復習コントロール -->
     <div class="controls">
-      <div class="chip-row" id="eraFilters">
-        <button type="button" class="chip active" data-era="すべて">すべて (217)</button>
+      <div class="chip-row" id="eraFilters" aria-label="時代別フィルター">
+        <button type="button" class="chip active" data-era="すべて">時代: すべて (217)</button>
         <button type="button" class="chip" data-era="古代">古代 (50)</button>
         <button type="button" class="chip" data-era="中世">中世 (57)</button>
-        <button type="button" class="chip" data-era="近世・近代〜現代">近世〜現代 (110)</button>
+        <button type="button" class="chip" data-era="近世">近世 (40)</button>
+        <button type="button" class="chip" data-era="近代〜現代">近代〜現代 (70)</button>
         <button type="button" class="chip review-chip" id="reviewChip">復習 (0)</button>
+      </div>
+      <div class="chip-row" id="regionFilters" aria-label="地域別フィルター">
+        <button type="button" class="chip active" data-region="すべて">地域: すべて (217)</button>
+        <button type="button" class="chip" data-region="中国・東アジア">中国・東アジア (0)</button>
+        <button type="button" class="chip" data-region="西アジア・イスラム・インド・周辺">西アジア・イスラム・インド・周辺 (0)</button>
+        <button type="button" class="chip" data-region="ヨーロッパ・アメリカ・その他">ヨーロッパ・アメリカ・その他 (0)</button>
       </div>
       <div class="sub-row">
         <div class="order-group">
-          <button type="button" id="orderSeqBtn" class="order-btn active">時代順</button>
           <button type="button" id="orderRandBtn" class="order-btn">ランダム</button>
+          <button type="button" id="orderSeqBtn" class="order-btn active">時代順</button>
         </div>
         <div class="stats-inline" id="statsText">1 / 217問｜正解 <strong>0</strong> / 0</div>
       </div>
@@ -715,17 +778,17 @@
       </div>
     </div>
 
-    <!-- Main quiz card (pre-populated with Q1 skeleton so screen is never blank) -->
+    <!-- クイズカード（初期状態から1問目の表示と操作要素を確実に描画） -->
     <section class="card">
       <div id="quizBody">
         <div class="question-meta">
-          <span id="eraBadge" class="era-badge">古代</span>
+          <span id="eraBadge" class="era-badge">古代｜中国・東アジア</span>
           <span id="sameYearHint" class="same-year-hint">※同年に別出来事あり</span>
         </div>
 
         <div id="questionText" class="question-text">周の東遷</div>
 
-        <!-- On-screen keypad input mode -->
+        <!-- アプリ内専用テンキー入力モード -->
         <div id="inputArea" class="input-area">
           <div class="input-display-row">
             <button type="button" id="bcBadgeBtn" class="bc-indicator" aria-label="紀元前BCの切替">AD</button>
@@ -740,9 +803,9 @@
             >
           </div>
           <div class="keypad" id="keypad">
-            <button type="button" class="key-btn" data-key="7">7</button>
-            <button type="button" class="key-btn" data-key="8">8</button>
-            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
             <button type="button" class="key-btn key-clear" data-key="back">⌫</button>
 
             <button type="button" class="key-btn" data-key="4">4</button>
@@ -750,9 +813,9 @@
             <button type="button" class="key-btn" data-key="6">6</button>
             <button type="button" class="key-btn key-clear" data-key="clear">C</button>
 
-            <button type="button" class="key-btn" data-key="1">1</button>
-            <button type="button" class="key-btn" data-key="2">2</button>
-            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
             <button type="button" id="keyBcBtn" class="key-btn key-bc" data-key="bc">BC</button>
 
             <button type="button" class="key-btn" data-key="0">0</button>
@@ -763,7 +826,7 @@
           </div>
         </div>
 
-        <!-- 4-choice mode -->
+        <!-- 四択モード -->
         <div id="choiceArea" class="choice-area">
           <button type="button" class="choice-btn" data-idx="0">-</button>
           <button type="button" class="choice-btn" data-idx="1">-</button>
@@ -771,20 +834,21 @@
           <button type="button" class="choice-btn" data-idx="3">-</button>
         </div>
 
-        <!-- Result & mnemonic feedback -->
+        <!-- 答え合わせ・語呂合わせ・解説 -->
         <div id="resultBox" class="result-box">
           <div class="result-head">
             <span id="resultJudge">〇 正解！</span>
             <span id="resultAnswer">BC770</span>
           </div>
           <div id="goroText" class="goro-text">七難(770)を避け 周の東遷</div>
+          <div id="noteText" class="note-text"></div>
           <div id="sameYearNote" class="same-year-note"></div>
         </div>
 
         <button type="button" id="nextBtn" class="next-btn">次の問題へ ▶</button>
       </div>
 
-      <!-- Completion screen -->
+      <!-- 完了画面 -->
       <div id="finishBox" class="finish-box">
         <div class="finish-title" id="finishTitle">おつかれさまでした！</div>
         <div class="finish-score" id="finishScore">0 / 0</div>
@@ -795,18 +859,18 @@
       </div>
     </section>
 
-    <!-- Standalone / Home screen guide -->
-    <details class="guide-details">
-      <summary>ホーム画面に追加・独立利用の手順</summary>
-      <div class="guide-body">
-        <div>・<strong>Gemini独立動作</strong>：外部APIやAI通信は一切使わず、全217問と語呂合わせ・判定ロジックをこのHTML単体に内蔵しています。</div>
-        <div>・<strong>iPhone / iPad（Safari）</strong>：ファイルをSafariやHTTPS公開URLで開き、共有ボタン（□↑）→「ホーム画面に追加」を選択します。</div>
-        <div>・<strong>Android（Chrome）</strong>：ブラウザのメニュー（︙）→「ホーム画面に追加」または「ブックマーク」に登録します。</div>
-        <div>・<strong>PC（Chrome / Edgeなど）</strong>：HTMLファイルをブラウザで開いてブックマーク登録するか、アドレスバーのインストール／ショートカット作成機能をご利用ください。</div>
-        <div>・<strong>注意点</strong>：チャット内のプレビュー枠や一部のファイルビューアからは直接ホーム画面に追加できない場合があります。その際はHTMLファイルを保存してブラウザで開くか、HTTPSサーバーに配置してください（PWAの完全インストール要件はブラウザや配信環境に依存します）。</div>
-        <div>・回答・進捗・復習リストはこのブラウザの `localStorage` に自動保存されます。</div>
+    <!-- ホーム画面・ブックマーク追加案内 -->
+    <section class="guide-box">
+      <button type="button" id="guideToggleBtn" class="guide-toggle" aria-expanded="false">
+        <span>ホーム画面への追加・ブックマーク方法</span>
+        <span id="guideArrow">▼</span>
+      </button>
+      <div id="guideContent" class="guide-content">
+        <p><strong>iPhone / iPad（Safari）:</strong> 共有ボタン（□に上矢印）をタップし、「ホーム画面に追加」を選ぶとホーム画面から開けます。</p>
+        <p><strong>Android（Chrome）:</strong> 右上のメニュー（⋮）をタップし、「ホーム画面に追加」または「ブックマークに追加」を選んでください。</p>
+        <p><strong>PCブラウザ:</strong> アドレスバーの星マークからブックマーク登録できます。学習進捗はブラウザ内に自動保存されます。</p>
       </div>
-    </details>
+    </section>
 
     <div class="hint-footer">PC操作：数字キー・Backspace・B(BC切替)・Enter(回答/次へ)</div>
   </main>
@@ -815,236 +879,298 @@
     (function () {
       "use strict";
 
-      // All 217 entries: 50 Ancient (BC770-531), 57 Medieval (589-1453), 110 Early Modern/Modern/Contemporary (1455-1991)
-      // Each item: { id, era, year, isBC, event, goro }
-      var DATA = [
-        // === 古代（50問） ===
-        { id: 0, era: "古代", year: 770, isBC: true, event: "周の東遷", goro: "七難(770)を避け 周の東遷" },
-        { id: 1, era: "古代", year: 722, isBC: true, event: "イスラエル王国滅亡（アッシリア）", goro: "イスラエル 何に(722)負けた アッシリア" },
-        { id: 2, era: "古代", year: 594, isBC: true, event: "ソロンの改革", goro: "債務奴隷 酷使(594)はやめろと ソロンの改革" },
-        { id: 3, era: "古代", year: 586, isBC: true, event: "バビロン捕囚", goro: "改宗拒む(586) ユダヤ バビロン捕囚" },
-        { id: 4, era: "古代", year: 509, isBC: true, event: "ローマ共和政の成立", goro: "王に代わり 号令(509)下す ローマ共和政" },
-        { id: 5, era: "古代", year: 508, isBC: true, event: "クレイステネスの改革（陶片追放）", goro: "困る(508)やつ クレイステネスが追放し" },
-        { id: 6, era: "古代", year: 490, isBC: true, event: "マラトンの戦い", goro: "勝利を よく(490)納めた マラトンの戦い" },
-        { id: 7, era: "古代", year: 480, isBC: true, event: "サラミスの海戦", goro: "ペルシャ軍 サラミスに 呼ば(480)れて全滅" },
-        { id: 8, era: "古代", year: 431, isBC: true, event: "ペロポネソス戦争開始", goro: "要塞(431)守れと ペリクレス ペロポネソス戦争" },
-        { id: 9, era: "古代", year: 403, isBC: true, event: "中国の戦国時代開始", goro: "弱み(403)につけ込む 戦国時代" },
-        { id: 10, era: "古代", year: 367, isBC: true, event: "リキニウス・セクスティウス法", goro: "見ろな(367)んと立派な リキニウス法" },
-        { id: 11, era: "古代", year: 338, isBC: true, event: "カイロネイアの戦い", goro: "散々や(338)ぶったら 帰ろうね カイロネイア" },
-        { id: 12, era: "古代", year: 334, isBC: true, event: "アレクサンドロス大王の東方遠征開始", goro: "大王が東方行ったら寂し(334)いね" },
-        { id: 13, era: "古代", year: 330, isBC: true, event: "アケメネス朝ペルシャ滅亡", goro: "耳を(330)揃えて ペルシャ滅亡" },
-        { id: 14, era: "古代", year: 317, isBC: true, event: "マウリア朝成立（チャンドラグプタ）", goro: "みな(317)で統一 マウリア朝" },
-        { id: 15, era: "古代", year: 287, isBC: true, event: "ホルテンシウス法", goro: "平民に はな(287)はだ嬉しい ホルテンシウス法" },
-        { id: 16, era: "古代", year: 264, isBC: true, event: "第1回ポエニ戦争", goro: "カルタゴを 吊るし(264)てしまえ 第1回ポエニ戦争" },
-        { id: 17, era: "古代", year: 221, isBC: true, event: "秦の中国統一", goro: "続い(221)て 秦の中国統一" },
-        { id: 18, era: "古代", year: 202, isBC: true, event: "ザマの戦い／前漢成立", goro: "フレー(20)ツ(2) 前漢成立・ザマの戦い" },
-        { id: 19, era: "古代", year: 154, isBC: true, event: "呉楚七国の乱", goro: "以後よ(154)し 呉楚七国の乱" },
-        { id: 20, era: "古代", year: 146, isBC: true, event: "カルタゴ滅亡", goro: "ひと(1)よ(4)む(6)になる カルタゴ滅亡" },
-        { id: 21, era: "古代", year: 141, isBC: true, event: "前漢・武帝の即位", goro: "いよ(14)い(1)よ始まる 武帝の時代" },
-        { id: 22, era: "古代", year: 133, isBC: true, event: "グラックス兄弟の改革", goro: "いみ(13)み(3)ある グラックス兄弟の改革" },
-        { id: 23, era: "古代", year: 60, isBC: true, event: "第1回三頭政治", goro: "三頭 群れ(60)て 第1回三頭政治" },
-        { id: 24, era: "古代", year: 31, isBC: true, event: "アクティウムの海戦", goro: "最(31)後の戦い アクティウムの海戦" },
-        { id: 25, era: "古代", year: 27, isBC: true, event: "ローマ帝政開始（アウグストゥス）", goro: "お前が に(2)な(7)え ローマ帝政" },
-        { id: 26, era: "古代", year: 25, isBC: false, event: "後漢成立（光武帝）", goro: "ニコ(25)ニコ漢の 光武帝" },
-        { id: 27, era: "古代", year: 64, isBC: false, event: "ネロ帝のキリスト教迫害", goro: "放火の罪で むし(64)られる ネロ帝の迫害" },
-        { id: 28, era: "古代", year: 96, isBC: false, event: "五賢帝時代の始まり", goro: "苦労(96)を知らない 五賢帝時代" },
-        { id: 29, era: "古代", year: 144, isBC: false, event: "カニシカ王即位（クシャーナ朝）", goro: "ひとよ(14)し(4) カニシカ王即位" },
-        { id: 30, era: "古代", year: 180, isBC: false, event: "五賢帝時代の終焉", goro: "もう いられ(180)ない 五賢帝" },
-        { id: 31, era: "古代", year: 184, isBC: false, event: "黄巾の乱", goro: "いわよ(184) 黄巾の乱" },
-        { id: 32, era: "古代", year: 212, isBC: false, event: "アントニヌス勅令", goro: "つい(21)に(2)誰でも ローマ市民" },
-        { id: 33, era: "古代", year: 220, isBC: false, event: "後漢滅亡・三国時代へ", goro: "後漢が つつれ(220)て 三国に" },
-        { id: 34, era: "古代", year: 105, isBC: false, event: "蔡倫の製紙法改良", goro: "ひと(1)ご(05)と包む 蔡倫の製紙法" },
-        { id: 35, era: "古代", year: 284, isBC: false, event: "ディオクレティアヌスの四帝統治", goro: "増やした(284)皇帝 四帝統治" },
-        { id: 36, era: "古代", year: 313, isBC: false, event: "ミラノ勅令", goro: "さい(31)さん(3)迫害ごめんなさい ミラノ勅令" },
-        { id: 37, era: "古代", year: 316, isBC: false, event: "西晋滅亡（永嘉の乱）", goro: "さい(31)む(6)しして 西晋滅亡" },
-        { id: 38, era: "古代", year: 320, isBC: false, event: "グプタ朝成立", goro: "み(3)に(2)お(0)いで グプタ朝" },
-        { id: 39, era: "古代", year: 325, isBC: false, event: "ニケーア公会議", goro: "みに(32)こ(5)いや ニケーア公会議" },
-        { id: 40, era: "古代", year: 375, isBC: false, event: "ゲルマン民族大移動", goro: "みな(37)でゴ(5)ー ゲルマン大移動" },
-        { id: 41, era: "古代", year: 392, isBC: false, event: "キリスト教のローマ国教化", goro: "さく(39)に(2)従え キリスト教国教化" },
-        { id: 42, era: "古代", year: 395, isBC: false, event: "ローマ帝国の東西分裂", goro: "さく(39)ご(5)と別れる ローマ帝国分裂" },
-        { id: 43, era: "古代", year: 431, isBC: false, event: "エフェソス公会議", goro: "しさい(431)反発 エフェソス公会議" },
-        { id: 44, era: "古代", year: 439, isBC: false, event: "北魏の華北統一", goro: "よさ(43)く(9) 北魏の華北統一" },
-        { id: 45, era: "古代", year: 451, isBC: false, event: "カタラウヌムの戦い", goro: "よこい(451)っ線で団結 カタラウヌム" },
-        { id: 46, era: "古代", year: 476, isBC: false, event: "西ローマ帝国滅亡", goro: "しな(47)む(6) 西ローマ帝国滅亡" },
-        { id: 47, era: "古代", year: 496, isBC: false, event: "クローヴィスの改宗", goro: "シンクロ(496) クローヴィスの改宗" },
-        { id: 48, era: "古代", year: 527, isBC: false, event: "ユスティニアヌス帝即位", goro: "いつにな(527)く輝く ユスティニアヌス" },
-        { id: 49, era: "古代", year: 531, isBC: false, event: "ホスロー1世即位（ササン朝）", goro: "ホスロー1世に ごさ(53)い(1)ん" },
+      // ダブルタップ拡大・ピンチ拡大・ダブルクリック拡大の抑止
+      (function installZoomGuards() {
+        var lastTouchEndTime = 0;
 
-        // === 中世（57問） ===
-        { id: 50, era: "中世", year: 589, isBC: false, event: "隋の南北朝統一", goro: "こやく(589)守って 隋が統一" },
-        { id: 51, era: "中世", year: 604, isBC: false, event: "隋の煬帝即位", goro: "むおし(604)く働く 隋の煬帝" },
-        { id: 52, era: "中世", year: 618, isBC: false, event: "隋滅亡・唐建国", goro: "むい(61)や(8)みに 隋滅亡・唐建国" },
-        { id: 53, era: "中世", year: 622, isBC: false, event: "ヒジュラ（聖遷）", goro: "むつ(62)つ(2)きで ヒジュラ実施" },
-        { id: 54, era: "中世", year: 642, isBC: false, event: "ニハーヴァンドの戦い", goro: "むり(64)に(2)滅んだ ササン朝" },
-        { id: 55, era: "中世", year: 661, isBC: false, event: "ウマイヤ朝成立", goro: "むむ(66)い(1)っぱつ ウマイヤ朝" },
-        { id: 56, era: "中世", year: 663, isBC: false, event: "白村江の戦い", goro: "むざ(663)ん敗北 白村江の戦い" },
-        { id: 57, era: "中世", year: 676, isBC: false, event: "新羅の朝鮮半島統一", goro: "ろくな(67)む(6) 新羅の統一" },
-        { id: 58, era: "中世", year: 711, isBC: false, event: "イスラム勢力のイベリア半島進出", goro: "ないい(711)ん イスラムのイベリア進出" },
-        { id: 59, era: "中世", year: 712, isBC: false, event: "唐・玄宗即位", goro: "ないふ(712)ん収めて 玄宗即位" },
-        { id: 60, era: "中世", year: 726, isBC: false, event: "聖像禁止令（レオン3世）", goro: "なじむ(726)聖像 禁止令" },
-        { id: 61, era: "中世", year: 732, isBC: false, event: "トゥール・ポワティエ間の戦い", goro: "なみに(732)乗るイスラム倒せ トゥール・ポワティエ" },
-        { id: 62, era: "中世", year: 751, isBC: false, event: "タラス河畔の戦い", goro: "なこい(751)アラブに負けた タラス河畔" },
-        { id: 63, era: "中世", year: 755, isBC: false, event: "安史の乱", goro: "なごご(755)と 安史の乱" },
-        { id: 64, era: "中世", year: 780, isBC: false, event: "両税法", goro: "しちや(78)お(0)困らす 両税法" },
-        { id: 65, era: "中世", year: 800, isBC: false, event: "カールの戴冠", goro: "はれお(800)とこ カール戴冠" },
-        { id: 66, era: "中世", year: 843, isBC: false, event: "ヴェルダン条約", goro: "やしみ(843)っつに分ける ヴェルダン条約" },
-        { id: 67, era: "中世", year: 870, isBC: false, event: "メルセン条約", goro: "はなれ(870)ばなれの メルセン条約" },
-        { id: 68, era: "中世", year: 875, isBC: false, event: "黄巣の乱", goro: "はなご(875)う 黄巣の乱" },
-        { id: 69, era: "中世", year: 907, isBC: false, event: "唐滅亡", goro: "くれな(907)ずむ町で 唐滅亡" },
-        { id: 70, era: "中世", year: 909, isBC: false, event: "ファーティマ朝成立", goro: "くれく(909)れカリフ ファーティマ朝" },
-        { id: 71, era: "中世", year: 946, isBC: false, event: "ブワイフ朝のバグダード入城", goro: "くしむ(946) アッバース牛耳る ブワイフ朝" },
-        { id: 72, era: "中世", year: 960, isBC: false, event: "北宋建国", goro: "くろう(960)を重ねて 北宋建国" },
-        { id: 73, era: "中世", year: 962, isBC: false, event: "オットー1世の戴冠", goro: "くろ(96)に(2)ん オットー1世戴冠" },
-        { id: 74, era: "中世", year: 998, isBC: false, event: "ガズナ朝成立", goro: "くくは(998)い ガズナ朝" },
-        { id: 75, era: "中世", year: 1004, isBC: false, event: "澶淵の盟", goro: "とおし(1004)て契丹と和約 澶淵の盟" },
-        { id: 76, era: "中世", year: 1055, isBC: false, event: "セルジューク朝のバグダード入城", goro: "ひと(10)ごご(55)入城 セルジューク朝" },
-        { id: 77, era: "中世", year: 1066, isBC: false, event: "ノルマン・コンクエスト", goro: "とろろ(1066)を食べて ノルマン征服" },
-        { id: 78, era: "中世", year: 1069, isBC: false, event: "王安石の新法開始", goro: "とうろく(1069)始める 王安石の新法" },
-        { id: 79, era: "中世", year: 1077, isBC: false, event: "カノッサの屈辱", goro: "いれ(10)なな(77) カノッサの屈辱" },
-        { id: 80, era: "中世", year: 1096, isBC: false, event: "第1回十字軍", goro: "とう(10)くろ(96)う 第1回十字軍" },
-        { id: 81, era: "中世", year: 1115, isBC: false, event: "金（女真族）建国", goro: "いいい(111)こ(5)う 金建国" },
-        { id: 82, era: "中世", year: 1122, isBC: false, event: "ヴォルムス協約", goro: "いい(11)ふう(22)じ ヴォルムス協約" },
-        { id: 83, era: "中世", year: 1127, isBC: false, event: "靖康の変", goro: "いい(11)にな(27)け 靖康の変" },
-        { id: 84, era: "中世", year: 1202, isBC: false, event: "第4回十字軍", goro: "いつ(12)お(0)に(2)向かうか 第4回十字軍" },
-        { id: 85, era: "中世", year: 1206, isBC: false, event: "モンゴル帝国成立（チンギス・ハン）", goro: "いつ(12)ま(0)る(6)む モンゴル帝国" },
-        { id: 86, era: "中世", year: 1215, isBC: false, event: "マグナ・カルタ（大憲章）", goro: "じゆうに(12)ひとこと(15) 大憲章" },
-        { id: 87, era: "中世", year: 1241, isBC: false, event: "ワールシュタットの戦い", goro: "ひと(12)し(4)い(1)たげられた ワールシュタット" },
-        { id: 88, era: "中世", year: 1256, isBC: false, event: "大空位時代の始まり", goro: "いつごろ(1256)始まる 大空位時代" },
-        { id: 89, era: "中世", year: 1279, isBC: false, event: "南宋滅亡", goro: "ひと(12)な(7)く(9) 南宋滅亡" },
-        { id: 90, era: "中世", year: 1295, isBC: false, event: "模範議会", goro: "ひと(12)きゅうご(95)う 模範議会" },
-        { id: 91, era: "中世", year: 1299, isBC: false, event: "オスマン帝国成立", goro: "ひと(12)くく(99)れ オスマン帝国" },
-        { id: 92, era: "中世", year: 1302, isBC: false, event: "フランス三部会招集", goro: "いち(1)み(3)わ(02)になる 三部会招集" },
-        { id: 93, era: "中世", year: 1309, isBC: false, event: "アヴィニョン捕囚（教皇のバビロン捕囚）", goro: "ひと(1)み(3)お(0)く(9)る アヴィニョン捕囚" },
-        { id: 94, era: "中世", year: 1339, isBC: false, event: "百年戦争開始", goro: "いざ(13)さ(3)く(9)れつ 百年戦争" },
-        { id: 95, era: "中世", year: 1351, isBC: false, event: "紅巾の乱", goro: "いざ(13)こい(51) 紅巾の乱" },
-        { id: 96, era: "中世", year: 1356, isBC: false, event: "金印勅書", goro: "いざ(13)ごろ(56) 金印勅書" },
-        { id: 97, era: "中世", year: 1368, isBC: false, event: "明建国（朱元璋）", goro: "いざ(13)ろや(68) 明建国（朱元璋）" },
-        { id: 98, era: "中世", year: 1370, isBC: false, event: "ティムール朝成立", goro: "いざ(13)なれ(70) ティムール即位" },
-        { id: 99, era: "中世", year: 1378, isBC: false, event: "教会大分裂（大シスマ）", goro: "ひさ(13)な(7)や(8)み 教会大分裂" },
-        { id: 100, era: "中世", year: 1381, isBC: false, event: "ワット・タイラーの乱", goro: "いざ(13)は(8)い(1) ワット・タイラーの乱" },
-        { id: 101, era: "中世", year: 1392, isBC: false, event: "李氏朝鮮成立", goro: "いざ(13)くに(92)たてよ 李氏朝鮮" },
-        { id: 102, era: "中世", year: 1402, isBC: false, event: "アンカラの戦い（ティムール）", goro: "いよ(14)お(0)に(2)強い アンカラの戦い" },
-        { id: 103, era: "中世", year: 1402, isBC: false, event: "靖難の役（永楽帝）", goro: "いよ(14)お(0)に(2)強い 永楽帝 靖難の役" },
-        { id: 104, era: "中世", year: 1414, isBC: false, event: "コンスタンツ公会議", goro: "いよ(14)いよ(14)始まる コンスタンツ公会議" },
-        { id: 105, era: "中世", year: 1449, isBC: false, event: "土木堡の変（正統の変）", goro: "いし(14)よ(4)く(9) 土木堡の変" },
-        { id: 106, era: "中世", year: 1453, isBC: false, event: "ビザンツ帝国滅亡", goro: "いち(1)よ(4)ご(5)さん(3) ビザンツ滅亡" },
+        document.addEventListener("touchend", function (e) {
+          var target = e.target;
+          if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) {
+            return;
+          }
+          var now = Date.now();
+          if (now - lastTouchEndTime <= 300) {
+            if (e.cancelable) {
+              e.preventDefault();
+            }
+          }
+          lastTouchEndTime = now;
+        }, { passive: false });
 
-        // === 近世・近代〜現代（110問） ===
-        { id: 107, era: "近世・近代〜現代", year: 1455, isBC: false, event: "バラ戦争開始", goro: "いし(14)ごご(55) バラ戦争" },
-        { id: 108, era: "近世・近代〜現代", year: 1480, isBC: false, event: "モスクワ大公国（タタールのくびき脱却）", goro: "いし(14)はれ(80) モスクワ大公国" },
-        { id: 109, era: "近世・近代〜現代", year: 1492, isBC: false, event: "コロンブスのアメリカ到達", goro: "いよ(14)くに(92)燃える コロンブス" },
-        { id: 110, era: "近世・近代〜現代", year: 1498, isBC: false, event: "ヴァスコ・ダ・ガマのインド到達", goro: "いよ(14)くば(98)る ガマのインド到達" },
-        { id: 111, era: "近世・近代〜現代", year: 1517, isBC: false, event: "宗教改革の開始（ルター）", goro: "いご(15)いな(17)と 宗教改革" },
-        { id: 112, era: "近世・近代〜現代", year: 1521, isBC: false, event: "コルテスのアステカ征服", goro: "いご(15)つ(2)い(1)に アステカ征服" },
-        { id: 113, era: "近世・近代〜現代", year: 1526, isBC: false, event: "ムガル帝国建国（バーブル）", goro: "い(1)ご(5)ふろ(26)入る ムガル帝国" },
-        { id: 114, era: "近世・近代〜現代", year: 1529, isBC: false, event: "第1次ウィーン包囲", goro: "いご(15)にく(29)い 第1次ウィーン包囲" },
-        { id: 115, era: "近世・近代〜現代", year: 1534, isBC: false, event: "首長法（イギリス）", goro: "いご(15)さし(34)ず受けぬ 首長法" },
-        { id: 116, era: "近世・近代〜現代", year: 1538, isBC: false, event: "プレヴェザの海戦", goro: "いご(15)さや(38)む プレヴェザの海戦" },
-        { id: 117, era: "近世・近代〜現代", year: 1545, isBC: false, event: "トリエント公会議", goro: "いご(15)しご(45)う トリエント公会議" },
-        { id: 118, era: "近世・近代〜現代", year: 1555, isBC: false, event: "アウクスブルクの宗教和議", goro: "いご(15)ここ(55)に ルター派認める" },
-        { id: 119, era: "近世・近代〜現代", year: 1571, isBC: false, event: "レパントの海戦", goro: "いご(15)な(7)い(1) レパントの海戦" },
-        { id: 120, era: "近世・近代〜現代", year: 1581, isBC: false, event: "ネーデルラント独立宣言", goro: "いご(15)はい(81)宣言 ネーデルラント独立" },
-        { id: 121, era: "近世・近代〜現代", year: 1588, isBC: false, event: "アルマダの海戦（無敵艦隊敗北）", goro: "いご(15)はば(88)む 無敵艦隊敗北" },
-        { id: 122, era: "近世・近代〜現代", year: 1592, isBC: false, event: "豊臣秀吉の朝鮮出兵（文禄の役）", goro: "いご(15)くに(92)乱れ 朝鮮出兵" },
-        { id: 123, era: "近世・近代〜現代", year: 1598, isBC: false, event: "ナントの勅令", goro: "いご(15)くや(98)まず ナントの勅令" },
-        { id: 124, era: "近世・近代〜現代", year: 1600, isBC: false, event: "イギリス東インド会社設立", goro: "いち(1)ろ(6)まるまる(00) 東インド会社" },
-        { id: 125, era: "近世・近代〜現代", year: 1614, isBC: false, event: "フランス三部会停止", goro: "いろ(16)いよ(14)効かぬ 三部会停止" },
-        { id: 126, era: "近世・近代〜現代", year: 1616, isBC: false, event: "後金建国（ヌルハチ）", goro: "いろ(16)いろ(16)苦労して 後金建国" },
-        { id: 127, era: "近世・近代〜現代", year: 1618, isBC: false, event: "三十年戦争開始", goro: "いろ(16)いや(18)な 三十年戦争" },
-        { id: 128, era: "近世・近代〜現代", year: 1644, isBC: false, event: "明王朝滅亡", goro: "ひろ(16)し(4)し(4)た 明王朝滅亡" },
-        { id: 129, era: "近世・近代〜現代", year: 1648, isBC: false, event: "ウェストファリア条約", goro: "いろ(16)よや(48)く ウェストファリア条約" },
-        { id: 130, era: "近世・近代〜現代", year: 1649, isBC: false, event: "イギリス共和政の成立", goro: "ひろ(16)よく(49)ばる イギリス共和政" },
-        { id: 131, era: "近世・近代〜現代", year: 1661, isBC: false, event: "ルイ14世の親政開始", goro: "ひ(1)ろ(6)む(6)い(1) ルイ14世親政" },
-        { id: 132, era: "近世・近代〜現代", year: 1673, isBC: false, event: "三藩の乱", goro: "ひろ(16)なみ(73)だ 三藩の乱" },
-        { id: 133, era: "近世・近代〜現代", year: 1673, isBC: false, event: "審査法（イギリス）", goro: "ひろ(16)なみ(73)だ 審査法" },
-        { id: 134, era: "近世・近代〜現代", year: 1688, isBC: false, event: "名誉革命", goro: "ひろ(16)ば(8)ば(8)っと 名誉革命" },
-        { id: 135, era: "近世・近代〜現代", year: 1689, isBC: false, event: "ネルチンスク条約", goro: "いち(1)ろ(6)ばく(89)しん ネルチンスク条約" },
-        { id: 136, era: "近世・近代〜現代", year: 1699, isBC: false, event: "カルロヴィッツ条約", goro: "ひろ(16)くく(99)った カルロヴィッツ条約" },
-        { id: 137, era: "近世・近代〜現代", year: 1700, isBC: false, event: "北方戦争開始", goro: "いな(17)まる(00) 北方戦争" },
-        { id: 138, era: "近世・近代〜現代", year: 1701, isBC: false, event: "スペイン継承戦争開始", goro: "ひなん(17)おい(01) スペイン継承戦争" },
-        { id: 139, era: "近世・近代〜現代", year: 1713, isBC: false, event: "ユトレヒト条約", goro: "いない(171)さ(3) ユトレヒト条約" },
-        { id: 140, era: "近世・近代〜現代", year: 1714, isBC: false, event: "ハノーヴァー朝成立", goro: "いない(171)よ(4) ハノーヴァー朝" },
-        { id: 141, era: "近世・近代〜現代", year: 1727, isBC: false, event: "キャフタ条約", goro: "ひとなつ(1727)の キャフタ条約" },
-        { id: 142, era: "近世・近代〜現代", year: 1740, isBC: false, event: "オーストリア継承戦争開始", goro: "ひなん(17)しれ(40) オーストリア継承戦争" },
-        { id: 143, era: "近世・近代〜現代", year: 1756, isBC: false, event: "七年戦争開始", goro: "ひな(17)ごろ(56) 七年戦争" },
-        { id: 144, era: "近世・近代〜現代", year: 1757, isBC: false, event: "プラッシーの戦い", goro: "ひな(17)こな(57)し プラッシーの戦い" },
-        { id: 145, era: "近世・近代〜現代", year: 1772, isBC: false, event: "第1回ポーランド分割", goro: "ひなん(17)なに(72)する 第1回ポーランド分割" },
-        { id: 146, era: "近世・近代〜現代", year: 1776, isBC: false, event: "アメリカ独立宣言", goro: "いい(17)なろ(76)うぜ アメリカ独立宣言" },
-        { id: 147, era: "近世・近代〜現代", year: 1789, isBC: false, event: "フランス革命開始", goro: "避難(17)爆発(89) フランス革命" },
-        { id: 148, era: "近世・近代〜現代", year: 1793, isBC: false, event: "ルイ16世処刑", goro: "いなく(179)さ(3)びしい ルイ16世処刑" },
-        { id: 149, era: "近世・近代〜現代", year: 1794, isBC: false, event: "テルミドールのクーデター", goro: "いなく(179)よ(4)いぞ テルミドール" },
-        { id: 150, era: "近世・近代〜現代", year: 1795, isBC: false, event: "第3回ポーランド分割", goro: "ひな(17)く(9)ご(5)え 第3回ポーランド分割" },
-        { id: 151, era: "近世・近代〜現代", year: 1799, isBC: false, event: "ブリュメール18日のクーデター", goro: "ひなん(17)くぐ(99)って ブリュメール18日" },
-        { id: 152, era: "近世・近代〜現代", year: 1804, isBC: false, event: "ナポレオン皇帝即位", goro: "いば(18)れ(0)よ(4) 皇帝ナポレオン" },
-        { id: 153, era: "近世・近代〜現代", year: 1806, isBC: false, event: "大陸封鎖令", goro: "いわ(18)お(0)む(6)し 大陸封鎖令" },
-        { id: 154, era: "近世・近代〜現代", year: 1812, isBC: false, event: "ナポレオンのロシア遠征", goro: "いわ(18)い(1)に(2) ロシア遠征" },
-        { id: 155, era: "近世・近代〜現代", year: 1815, isBC: false, event: "ウィーン議定書", goro: "いや(18)い(1)ご(5)う ウィーン議定書" },
-        { id: 156, era: "近世・近代〜現代", year: 1823, isBC: false, event: "モンロー宣言", goro: "いや(18)に(2)み(3)る モンロー宣言" },
-        { id: 157, era: "近世・近代〜現代", year: 1830, isBC: false, event: "フランス7月革命", goro: "いや(18)さ(3)れ(0) 7月革命" },
-        { id: 158, era: "近世・近代〜現代", year: 1832, isBC: false, event: "イギリス第1回選挙法改正", goro: "いや(18)み(3)に(2)つく 第1回選挙法改正" },
-        { id: 159, era: "近世・近代〜現代", year: 1840, isBC: false, event: "アヘン戦争開始", goro: "いわ(18)よ(4)お(0) アヘン戦争" },
-        { id: 160, era: "近世・近代〜現代", year: 1848, isBC: false, event: "フランス2月革命（1848年革命）", goro: "ひとは(18)し(48) 2月革命" },
-        { id: 161, era: "近世・近代〜現代", year: 1851, isBC: false, event: "太平天国の乱", goro: "ひとは(18)こい(51) 太平天国の乱" },
-        { id: 162, era: "近世・近代〜現代", year: 1853, isBC: false, event: "クリミア戦争開始", goro: "ひとは(18)こみ(53)合う クリミア戦争" },
-        { id: 163, era: "近世・近代〜現代", year: 1856, isBC: false, event: "アロー戦争開始", goro: "ひとは(18)ごろ(56) アロー戦争" },
-        { id: 164, era: "近世・近代〜現代", year: 1857, isBC: false, event: "インド大反乱（シパーヒーの反乱）", goro: "ひとは(18)こな(57) シパーヒーの反乱" },
-        { id: 165, era: "近世・近代〜現代", year: 1861, isBC: false, event: "ロシア農奴解放令", goro: "いや(18)むい(61)みな 農奴解放令" },
-        { id: 166, era: "近世・近代〜現代", year: 1861, isBC: false, event: "同治中興（清）", goro: "いや(18)むい(61)ず 同治中興" },
-        { id: 167, era: "近世・近代〜現代", year: 1863, isBC: false, event: "奴隷解放宣言（リンカーン）", goro: "ひとは(18)むさ(63)別 奴隷解放宣言" },
-        { id: 168, era: "近世・近代〜現代", year: 1864, isBC: false, event: "第1インターナショナル結成", goro: "ひとは(18)むし(64)できぬ 第1インター" },
-        { id: 169, era: "近世・近代〜現代", year: 1869, isBC: false, event: "スエズ運河開通", goro: "ひとは(18)むく(69) スエズ運河開通" },
-        { id: 170, era: "近世・近代〜現代", year: 1870, isBC: false, event: "普仏戦争", goro: "ひは(18)なれ(70) 普仏戦争" },
-        { id: 171, era: "近世・近代〜現代", year: 1877, isBC: false, event: "インド帝国成立", goro: "いや(18)なな(77)り インド帝国成立" },
-        { id: 172, era: "近世・近代〜現代", year: 1878, isBC: false, event: "ベルリン会議", goro: "いや(18)なや(78)く ベルリン会議" },
-        { id: 173, era: "近世・近代〜現代", year: 1890, isBC: false, event: "ビスマルク辞職", goro: "やく(189)お(0)りる ビスマルク辞職" },
-        { id: 174, era: "近世・近代〜現代", year: 1894, isBC: false, event: "日清戦争", goro: "やく(189)し(4)ん 日清戦争" },
-        { id: 175, era: "近世・近代〜現代", year: 1898, isBC: false, event: "ファショダ事件", goro: "ひとは(18)くや(98)んだ ファショダ事件" },
-        { id: 176, era: "近世・近代〜現代", year: 1898, isBC: false, event: "戊戌の変法", goro: "いや(18)くや(98) 戊戌の変法" },
-        { id: 177, era: "近世・近代〜現代", year: 1899, isBC: false, event: "南阿戦争（ボーア戦争）", goro: "ひとは(18)くぐ(99)る 南阿戦争" },
-        { id: 178, era: "近世・近代〜現代", year: 1900, isBC: false, event: "義和団事件", goro: "いく(19)まる(00) 義和団事件" },
-        { id: 179, era: "近世・近代〜現代", year: 1902, isBC: false, event: "日英同盟", goro: "ひぐ(19)れに(02)結ぼう 日英同盟" },
-        { id: 180, era: "近世・近代〜現代", year: 1904, isBC: false, event: "英仏協商", goro: "いく(19)お(0)よ(4) 英仏協商" },
-        { id: 181, era: "近世・近代〜現代", year: 1904, isBC: false, event: "日露戦争", goro: "いく(19)お(0)し(4)ても 日露戦争" },
-        { id: 182, era: "近世・近代〜現代", year: 1906, isBC: false, event: "インド国民会議カルカッタ大会", goro: "いく(19)おむ(06) カルカッタ大会" },
-        { id: 183, era: "近世・近代〜現代", year: 1907, isBC: false, event: "英露協商", goro: "いく(19)おな(07) 英露協商" },
-        { id: 184, era: "近世・近代〜現代", year: 1911, isBC: false, event: "辛亥革命", goro: "とく(19)い(1)い(1)ち 辛亥革命" },
-        { id: 185, era: "近世・近代〜現代", year: 1914, isBC: false, event: "第1次世界大戦開戦", goro: "いく(19)いよ(14)いよ 第1次世界大戦" },
-        { id: 186, era: "近世・近代〜現代", year: 1917, isBC: false, event: "ロシア革命", goro: "いく(19)いな(17) ロシア革命" },
-        { id: 187, era: "近世・近代〜現代", year: 1919, isBC: false, event: "パリ講和会議（ヴェルサイユ条約）", goro: "いく(19)いく(19) パリ講和会議" },
-        { id: 188, era: "近世・近代〜現代", year: 1921, isBC: false, event: "ワシントン会議", goro: "いく(19)にい(21) ワシントン会議" },
-        { id: 189, era: "近世・近代〜現代", year: 1922, isBC: false, event: "ローマ進軍（ムッソリーニ）", goro: "くに(192)に(2)つくそう ローマ進軍" },
-        { id: 190, era: "近世・近代〜現代", year: 1924, isBC: false, event: "第1次国共合作", goro: "いく(19)にし(24) 第1次国共合作" },
-        { id: 191, era: "近世・近代〜現代", year: 1925, isBC: false, event: "ロカルノ条約", goro: "いく(19)にご(25)う ロカルノ条約" },
-        { id: 192, era: "近世・近代〜現代", year: 1928, isBC: false, event: "不戦条約", goro: "いく(19)には(28) 不戦条約" },
-        { id: 193, era: "近世・近代〜現代", year: 1929, isBC: false, event: "世界恐慌", goro: "いく(19)にく(29)い 世界恐慌" },
-        { id: 194, era: "近世・近代〜現代", year: 1931, isBC: false, event: "満州事変", goro: "いく(19)さい(31) 満州事変" },
-        { id: 195, era: "近世・近代〜現代", year: 1933, isBC: false, event: "ヒトラー政権成立", goro: "いく(19)さみ(33) ヒトラー政権" },
-        { id: 196, era: "近世・近代〜現代", year: 1934, isBC: false, event: "中国共産党の長征開始", goro: "いく(19)さき(34)知れぬ 長征開始" },
-        { id: 197, era: "近世・近代〜現代", year: 1936, isBC: false, event: "西安事件", goro: "いく(19)さむ(36)い 西安事件" },
-        { id: 198, era: "近世・近代〜現代", year: 1937, isBC: false, event: "日中戦争開始", goro: "いく(19)さな(37)がびく 日中戦争" },
-        { id: 199, era: "近世・近代〜現代", year: 1938, isBC: false, event: "ミュンヘン会談", goro: "いく(19)さや(38) ミュンヘン会談" },
-        { id: 200, era: "近世・近代〜現代", year: 1939, isBC: false, event: "第2次世界大戦開戦", goro: "いく(19)さく(39) 第2次世界大戦" },
-        { id: 201, era: "近世・近代〜現代", year: 1941, isBC: false, event: "独ソ戦／太平洋戦争開戦", goro: "いく(19)よい(41) 独ソ戦・太平洋戦争" },
-        { id: 202, era: "近世・近代〜現代", year: 1943, isBC: false, event: "カイロ宣言（カイロ会談）", goro: "いく(19)よみ(43) カイロ宣言" },
-        { id: 203, era: "近世・近代〜現代", year: 1945, isBC: false, event: "第2次世界大戦終戦（日本降伏）", goro: "いく(19)よご(45) 日本降伏・終戦" },
-        { id: 204, era: "近世・近代〜現代", year: 1947, isBC: false, event: "トルーマン・ドクトリン", goro: "いく(19)よな(47) トルーマン・ドクトリン" },
-        { id: 205, era: "近世・近代〜現代", year: 1948, isBC: false, event: "イスラエル建国", goro: "いく(19)よや(48) イスラエル建国" },
-        { id: 206, era: "近世・近代〜現代", year: 1950, isBC: false, event: "朝鮮戦争開戦", goro: "いく(19)ごれ(50) 朝鮮戦争" },
-        { id: 207, era: "近世・近代〜現代", year: 1955, isBC: false, event: "バンドン会議（アジア・アフリカ会議）", goro: "いく(19)ごご(55) バンドン会議" },
-        { id: 208, era: "近世・近代〜現代", year: 1960, isBC: false, event: "アフリカの年（17カ国独立）", goro: "いく(19)むお(60) アフリカの年" },
-        { id: 209, era: "近世・近代〜現代", year: 1962, isBC: false, event: "キューバ危機", goro: "いく(19)むに(62) キューバ危機" },
-        { id: 210, era: "近世・近代〜現代", year: 1965, isBC: false, event: "ベトナム戦争（北爆開始）", goro: "いく(19)むご(65) ベトナム戦争" },
-        { id: 211, era: "近世・近代〜現代", year: 1967, isBC: false, event: "EC（欧州共同体）発足", goro: "いく(19)むな(67) EC発足" },
-        { id: 212, era: "近世・近代〜現代", year: 1972, isBC: false, event: "ニクソン訪中", goro: "いく(19)なに(72) ニクソン訪中" },
-        { id: 213, era: "近世・近代〜現代", year: 1973, isBC: false, event: "第4次中東戦争（石油危機）", goro: "いく(19)なみ(73) 第4次中東戦争" },
-        { id: 214, era: "近世・近代〜現代", year: 1985, isBC: false, event: "ペレストロイカ（ゴルバチョフ）", goro: "いく(19)やご(85) ペレストロイカ" },
-        { id: 215, era: "近世・近代〜現代", year: 1989, isBC: false, event: "ベルリンの壁崩壊", goro: "いく(19)やく(89) ベルリンの壁崩壊" },
-        { id: 216, era: "近世・近代〜現代", year: 1991, isBC: false, event: "ソ連崩壊", goro: "いく(19)くい(91) ソ連崩壊" }
+        document.addEventListener("gesturestart", function (e) {
+          if (e.cancelable) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        document.addEventListener("dblclick", function (e) {
+          var target = e.target;
+          if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) {
+            return;
+          }
+          if (e.cancelable) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      })();
+
+      var REGIONS = [
+        "すべて",
+        "中国・東アジア",
+        "西アジア・イスラム・インド・周辺",
+        "ヨーロッパ・アメリカ・その他"
       ];
 
-      // Independent v3 storage key (also falls back cleanly to v2 if present)
-      var STORAGE_KEY = "world_history_quiz_v3_state";
-      var FALLBACK_STORAGE_KEY = "world_history_quiz_v2_state";
+      // 全217問（古代50・中世57・近世〜現代110）
+      // 同一年の別出来事（1402・1673・1861・1898・1904）も含む完全データ
+      var DATA = [
+        // === 古代（50問） ===
+        { id: 0, era: "古代", year: 770, isBC: true, event: "周の東遷", goro: "七難(770)を避け 周の東遷", note: "平王が洛邑へ遷都し春秋時代が始まる。" },
+        { id: 1, era: "古代", year: 722, isBC: true, event: "イスラエル王国滅亡（アッシリア）", goro: "イスラエル 何に(722)負けた アッシリア", note: "北王国イスラエルがアッシリアに滅ぼされる。" },
+        { id: 2, era: "古代", year: 594, isBC: true, event: "ソロンの改革", goro: "債務奴隷 酷使(594)はやめろと ソロンの改革", note: "アテナイで債務奴隷の廃止と財産政治を導入。" },
+        { id: 3, era: "古代", year: 586, isBC: true, event: "バビロン捕囚", goro: "改宗拒む(586) ユダヤ バビロン捕囚", note: "新バビロニアが南王国ユダを滅ぼし住民を連行。" },
+        { id: 4, era: "古代", year: 509, isBC: true, event: "ローマ共和政の成立", goro: "王に代わり 号令(509)下す ローマ共和政", note: "王政を倒し、執政官を中心とする共和政を開始。" },
+        { id: 5, era: "古代", year: 508, isBC: true, event: "クレイステネスの改革（陶片追放）", goro: "困る(508)やつ クレイステネスが追放し", note: "民主政の基礎とオストラキスモス（陶片追放）を整備。" },
+        { id: 6, era: "古代", year: 490, isBC: true, event: "マラトンの戦い", goro: "勝利を よく(490)納めた マラトンの戦い", note: "第1回ペルシャ戦争でアテナイ軍が勝利。" },
+        { id: 7, era: "古代", year: 480, isBC: true, event: "サラミスの海戦", goro: "ペルシャ軍 サラミスに 呼ば(480)れて全滅", note: "第2回ペルシャ戦争でギリシャ艦隊がペルシャ軍を撃破。" },
+        { id: 8, era: "古代", year: 431, isBC: true, event: "ペロポネソス戦争開始", goro: "要塞(431)守れと ペリクレス ペロポネソス戦争", note: "アテナイ（デロス同盟）とスパルタ（ペロポネソス同盟）の抗争。" },
+        { id: 9, era: "古代", year: 403, isBC: true, event: "中国の戦国時代開始", goro: "弱み(403)につけ込む 戦国時代", note: "晋が韓・魏・趙に分裂した頃を画期として戦国時代へ。" },
+        { id: 10, era: "古代", year: 367, isBC: true, event: "リキニウス・セクスティウス法", goro: "見ろな(367)んと立派な リキニウス法", note: "ローマで平民にも執政官就任の道が開かれる。" },
+        { id: 11, era: "古代", year: 338, isBC: true, event: "カイロネイアの戦い", goro: "散々や(338)ぶったら 帰ろうね カイロネイア", note: "マケドニアのフィリッポス2世がギリシャ諸ポリスを制圧。" },
+        { id: 12, era: "古代", year: 334, isBC: true, event: "アレクサンドロス大王の東方遠征開始", goro: "大王が東方行ったら寂し(334)いね", note: "アレクサンドロス大王がアケメネス朝遠征を開始。" },
+        { id: 13, era: "古代", year: 330, isBC: true, event: "アケメネス朝ペルシャ滅亡", goro: "耳を(330)揃えて ペルシャ滅亡", note: "ダレイオス3世の死後、アケメネス朝が滅亡。" },
+        { id: 14, era: "古代", year: 317, isBC: true, event: "マウリア朝成立（チャンドラグプタ）", goro: "みな(317)で統一 マウリア朝", note: "チャンドラグプタが北インド初の統一王朝を開いた年代枠。" },
+        { id: 15, era: "古代", year: 287, isBC: true, event: "ホルテンシウス法", goro: "平民に はな(287)はだ嬉しい ホルテンシウス法", note: "平民会の決議が元老院の承認なしで全ローマ人を拘束。" },
+        { id: 16, era: "古代", year: 264, isBC: true, event: "第1回ポエニ戦争", goro: "カルタゴを 吊るし(264)てしまえ 第1回ポエニ戦争", note: "シチリア島をめぐりローマとカルタゴが衝突。" },
+        { id: 17, era: "古代", year: 221, isBC: true, event: "秦の中国統一", goro: "続い(221)て 秦の中国統一", note: "始皇帝が中国全土を統一し皇帝号を定める。" },
+        { id: 18, era: "古代", year: 202, isBC: true, event: "ザマの戦い／前漢成立", goro: "フレー(20)ツ(2) 前漢成立・ザマの戦い", note: "第2回ポエニ戦争の終結と劉邦による前漢建国。" },
+        { id: 19, era: "古代", year: 154, isBC: true, event: "呉楚七国の乱", goro: "以後よ(154)し 呉楚七国の乱", note: "前漢の景帝期、諸侯王の反乱が鎮圧され中央集権が進む。" },
+        { id: 20, era: "古代", year: 146, isBC: true, event: "カルタゴ滅亡", goro: "ひと(1)よ(4)む(6)になる カルタゴ滅亡", note: "第3回ポエニ戦争でカルタゴが滅ぼされ属州化。" },
+        { id: 21, era: "古代", year: 141, isBC: true, event: "前漢・武帝の即位", goro: "いよ(14)い(1)よ始まる 武帝の時代", note: "前漢の武帝が即位し、対外遠征や儒教の国教化を推進。" },
+        { id: 22, era: "古代", year: 133, isBC: true, event: "グラックス兄弟の改革", goro: "いみ(13)み(3)ある グラックス兄弟の改革", note: "公有地制限法など農地改革を通じて自営農民の保護を図る。" },
+        { id: 23, era: "古代", year: 60, isBC: true, event: "第1回三頭政治", goro: "三頭 群れ(60)て 第1回三頭政治", note: "カエサル・ポンペイウス・クラッススの私的提携。" },
+        { id: 24, era: "古代", year: 31, isBC: true, event: "アクティウムの海戦", goro: "最(31)後の戦い アクティウムの海戦", note: "オクタヴィアヌスがアントニウス・クレオパトラ連合軍を破る。" },
+        { id: 25, era: "古代", year: 27, isBC: true, event: "ローマ帝政開始（アウグストゥス）", goro: "お前が に(2)な(7)え ローマ帝政", note: "オクタヴィアヌスがアウグストゥスの称号を受け帝政へ。" },
+        { id: 26, era: "古代", year: 25, isBC: false, event: "後漢成立（光武帝）", goro: "ニコ(25)ニコ漢の 光武帝", note: "劉秀（光武帝）が洛陽を都として後漢を建国。" },
+        { id: 27, era: "古代", year: 64, isBC: false, event: "ネロ帝のキリスト教迫害", goro: "放火の罪で むし(64)られる ネロ帝の迫害", note: "ローマ大火の責任をキリスト教徒に転嫁し迫害。" },
+        { id: 28, era: "古代", year: 96, isBC: false, event: "五賢帝時代の始まり", goro: "苦労(96)を知らない 五賢帝時代", note: "ネルウァ帝の即位からマルクス・アウレリウス帝まで続く安定期。" },
+        { id: 29, era: "古代", year: 144, isBC: false, event: "カニシカ王即位（クシャーナ朝）", goro: "ひとよ(14)し(4) カニシカ王即位", note: "クシャーナ朝最盛期を築き、仏教保護や大乗仏教興隆に関与。" },
+        { id: 30, era: "古代", year: 180, isBC: false, event: "五賢帝時代の終焉", goro: "もう いられ(180)ない 五賢帝", note: "マルクス・アウレリウス帝の死去で五賢帝時代が終了。" },
+        { id: 31, era: "古代", year: 184, isBC: false, event: "黄巾の乱", goro: "いわよ(184) 黄巾の乱", note: "張角らが太平道を掲げて蜂起し、後漢衰退の契機となる。" },
+        { id: 32, era: "古代", year: 212, isBC: false, event: "アントニヌス勅令", goro: "つい(21)に(2)誰でも ローマ市民", note: "カラカラ帝が帝国内の自由民にローマ市民権を付与。" },
+        { id: 33, era: "古代", year: 220, isBC: false, event: "後漢滅亡・三国時代へ", goro: "後漢が つつれ(220)て 三国に", note: "後漢が滅び、魏・呉・蜀の三国鼎立時代へ移行。" },
+        { id: 34, era: "古代", year: 105, isBC: false, event: "蔡倫の製紙法改良", goro: "ひと(1)ご(05)と包む 蔡倫の製紙法", note: "後漢の蔡倫が植物繊維を用いた製紙法を改良・普及。" },
+        { id: 35, era: "古代", year: 284, isBC: false, event: "ディオクレティアヌスの四帝統治", goro: "増やした(284)皇帝 四帝統治", note: "広大な帝国を正帝2人・副帝2人で分担統治。" },
+        { id: 36, era: "古代", year: 313, isBC: false, event: "ミラノ勅令", goro: "さい(31)さん(3)迫害ごめんなさい ミラノ勅令", note: "コンスタンティヌス帝らがキリスト教を公認。" },
+        { id: 37, era: "古代", year: 316, isBC: false, event: "西晋滅亡（永嘉の乱）", goro: "さい(31)む(6)しして 西晋滅亡", note: "五胡の侵入（永嘉の乱）により西晋が滅亡し江南へ遷都。" },
+        { id: 38, era: "古代", year: 320, isBC: false, event: "グプタ朝成立", goro: "み(3)に(2)お(0)いで グプタ朝", note: "チャンドラグプタ1世が北インドを統一しヒンドゥー文化が栄える。" },
+        { id: 39, era: "古代", year: 325, isBC: false, event: "ニケーア公会議", goro: "みに(32)こ(5)いや ニケーア公会議", note: "キリスト教初の全地公会議でアリウス派を異端と規定。" },
+        { id: 40, era: "古代", year: 375, isBC: false, event: "ゲルマン民族大移動", goro: "みな(37)でゴ(5)ー ゲルマン大移動", note: "フン族の西進をきっかけにゲルマン人の大移動が本格化。" },
+        { id: 41, era: "古代", year: 392, isBC: false, event: "キリスト教のローマ国教化", goro: "さく(39)に(2)従え キリスト教国教化", note: "テオドシウス1世がアタナシウス派キリスト教を国教化。" },
+        { id: 42, era: "古代", year: 395, isBC: false, event: "ローマ帝国の東西分裂", goro: "さく(39)ご(5)と別れる ローマ帝国分裂", note: "テオドシウス1世の死後、ローマ帝国が東と西に分裂。" },
+        { id: 43, era: "古代", year: 431, isBC: false, event: "エフェソス公会議", goro: "しさい(431)反発 エフェソス公会議", note: "ネストリウス派が異端とされ、東方へ広まる契機となる。" },
+        { id: 44, era: "古代", year: 439, isBC: false, event: "北魏の華北統一", goro: "よさ(43)く(9) 北魏の華北統一", note: "鮮卑拓跋部の北魏が華北を統一し五胡十六国時代が終結。" },
+        { id: 45, era: "古代", year: 451, isBC: false, event: "カタラウヌムの戦い", goro: "よこい(451)っ線で団結 カタラウヌム", note: "ローマ・西ゴート連合軍がフン族のアッティラを撃退。" },
+        { id: 46, era: "古代", year: 476, isBC: false, event: "西ローマ帝国滅亡", goro: "しな(47)む(6) 西ローマ帝国滅亡", note: "ゲルマン人傭兵隊長オドアケルが西ローマ皇帝を廃位。" },
+        { id: 47, era: "古代", year: 496, isBC: false, event: "クローヴィスの改宗", goro: "シンクロ(496) クローヴィスの改宗", note: "フランク王国のクローヴィスがアタナシウス派に改宗。" },
+        { id: 48, era: "古代", year: 527, isBC: false, event: "ユスティニアヌス帝即位", goro: "いつにな(527)く輝く ユスティニアヌス", note: "ビザンツ帝国の黄金期を築き『ローマ法大全』を編纂。" },
+        { id: 49, era: "古代", year: 531, isBC: false, event: "ホスロー1世即位（ササン朝）", goro: "ホスロー1世に ごさ(53)い(1)ん", note: "ササン朝ペルシャの最盛期を築いた王が即位。" },
+
+        // === 中世（57問） ===
+        { id: 50, era: "中世", year: 589, isBC: false, event: "隋の南北朝統一", goro: "こやく(589)守って 隋が統一", note: "隋の文帝が南朝の陳を滅ぼし約300年ぶりに中国を再統一。" },
+        { id: 51, era: "中世", year: 604, isBC: false, event: "隋の煬帝即位", goro: "むおし(604)く働く 隋の煬帝", note: "煬帝が即位し、大運河の開削や高句麗遠征などを強行。" },
+        { id: 52, era: "中世", year: 618, isBC: false, event: "隋滅亡・唐建国", goro: "むい(61)や(8)みに 隋滅亡・唐建国", note: "李淵（高祖）が長安で唐を建国し隋が滅亡。" },
+        { id: 53, era: "中世", year: 622, isBC: false, event: "ヒジュラ（聖遷）", goro: "むつ(62)つ(2)きで ヒジュラ実施", note: "ムハンマドがメッカからヤスリブ（メディナ）へ移住しイスラム暦元年。" },
+        { id: 54, era: "中世", year: 642, isBC: false, event: "ニハーヴァンドの戦い", goro: "むり(64)に(2)滅んだ ササン朝", note: "イスラム軍の勝利によりササン朝ペルシャが実質的に崩壊。" },
+        { id: 55, era: "中世", year: 661, isBC: false, event: "ウマイヤ朝成立", goro: "むむ(66)い(1)っぱつ ウマイヤ朝", note: "ムアーウィヤがダマスクスを都に世襲のウマイヤ朝を開く。" },
+        { id: 56, era: "中世", year: 663, isBC: false, event: "白村江の戦い", goro: "むざ(663)ん敗北 白村江の戦い", note: "百済復興をめぐり唐・新羅連合軍と倭・百済遺民軍が交戦。" },
+        { id: 57, era: "中世", year: 676, isBC: false, event: "新羅の朝鮮半島統一", goro: "ろくな(67)む(6) 新羅の統一", note: "新羅が唐軍を撃退して朝鮮半島を統一。" },
+        { id: 58, era: "中世", year: 711, isBC: false, event: "イスラム勢力のイベリア半島進出", goro: "ないい(711)ん イスラムのイベリア進出", note: "ウマイヤ朝軍がジブラルタル海峡を渡り西ゴート王国を征服。" },
+        { id: 59, era: "中世", year: 712, isBC: false, event: "唐・玄宗即位", goro: "ないふ(712)ん収めて 玄宗即位", note: "玄宗が即位し、前半期は開元の治と呼ばれる繁栄期となる。" },
+        { id: 60, era: "中世", year: 726, isBC: false, event: "聖像禁止令（レオン3世）", goro: "なじむ(726)聖像 禁止令", note: "ビザンツ皇帝レオン3世がイコン崇拝を禁止し西欧と対立。" },
+        { id: 61, era: "中世", year: 732, isBC: false, event: "トゥール・ポワティエ間の戦い", goro: "なみに(732)乗るイスラム倒せ トゥール・ポワティエ", note: "フランク王国のカール＝マルテルがイスラム軍の北上を阻止。" },
+        { id: 62, era: "中世", year: 751, isBC: false, event: "タラス河畔の戦い", goro: "なこい(751)アラブに負けた タラス河畔", note: "アッバース朝軍が唐軍を破り、中央アジアの制覇と製紙法伝播につながる。" },
+        { id: 63, era: "中世", year: 755, isBC: false, event: "安史の乱", goro: "なごご(755)と 安史の乱", note: "安禄山・史思明の反乱により唐の支配力が大きく低下。" },
+        { id: 64, era: "中世", year: 780, isBC: false, event: "両税法", goro: "しちや(78)お(0)困らす 両税法", note: "唐の楊炎が提唱した夏・秋年2回徴収の税制。" },
+        { id: 65, era: "中世", year: 800, isBC: false, event: "カールの戴冠", goro: "はれお(800)とこ カール戴冠", note: "ローマ教皇レオ3世がフランク王カールに「ローマ皇帝」の冠を授ける。" },
+        { id: 66, era: "中世", year: 843, isBC: false, event: "ヴェルダン条約", goro: "やしみ(843)っつに分ける ヴェルダン条約", note: "フランク王国が西・中・東の3王国に分割される。" },
+        { id: 67, era: "中世", year: 870, isBC: false, event: "メルセン条約", goro: "はなれ(870)ばなれの メルセン条約", note: "中部フランク王国の領土が西と東に再分割される。" },
+        { id: 68, era: "中世", year: 875, isBC: false, event: "黄巣の乱", goro: "はなご(875)う 黄巣の乱", note: "唐末の大反乱で長安・洛陽が陥落し、唐滅亡を決定づける。" },
+        { id: 69, era: "中世", year: 907, isBC: false, event: "唐滅亡", goro: "くれな(907)ずむ町で 唐滅亡", note: "朱全忠が唐を滅ぼし、中国は五代十国時代へ。" },
+        { id: 70, era: "中世", year: 909, isBC: false, event: "ファーティマ朝成立", goro: "くれく(909)れカリフ ファーティマ朝", note: "北アフリカでシーア派（イスマーイール派）のファーティマ朝が成立。" },
+        { id: 71, era: "中世", year: 946, isBC: false, event: "ブワイフ朝のバグダード入城", goro: "くしむ(946) アッバース牛耳る ブワイフ朝", note: "シーア派のブワイフ朝がバグダードを制圧しアッバース朝を保護下に。" },
+        { id: 72, era: "中世", year: 960, isBC: false, event: "北宋建国", goro: "くろう(960)を重ねて 北宋建国", note: "趙匡胤（太祖）が開封を都として宋（北宋）を建国。" },
+        { id: 73, era: "中世", year: 962, isBC: false, event: "オットー1世の戴冠", goro: "くろ(96)に(2)ん オットー1世戴冠", note: "東フランク王オットー1世が皇帝となり神聖ローマ帝国の起源となる。" },
+        { id: 74, era: "中世", year: 998, isBC: false, event: "ガズナ朝成立", goro: "くくは(998)い ガズナ朝", note: "マフムード王のもと北インドへ遠征を重ねたトルコ系イスラム王朝。" },
+        { id: 75, era: "中世", year: 1004, isBC: false, event: "澶淵の盟", goro: "とおし(1004)て契丹と和約 澶淵の盟", note: "北宋が契丹（遼）に銀・絹を贈ることで和平を結ぶ。" },
+        { id: 76, era: "中世", year: 1055, isBC: false, event: "セルジューク朝のバグダード入城", goro: "ひと(10)ごご(55)入城 セルジューク朝", note: "スンナ派のセルジューク朝がバグダードに入りブワイフ朝を駆逐。" },
+        { id: 77, era: "中世", year: 1066, isBC: false, event: "ノルマン・コンクエスト", goro: "とろろ(1066)を食べて ノルマン征服", note: "ノルマンディー公ウィリアム1世がイングランドを征服。" },
+        { id: 78, era: "中世", year: 1069, isBC: false, event: "王安石の新法開始", goro: "とうろく(1069)始める 王安石の新法", note: "北宋の神宗のもと、王安石が青苗法・募役法などの改革を実施。" },
+        { id: 79, era: "中世", year: 1077, isBC: false, event: "カノッサの屈辱", goro: "いれ(10)なな(77) カノッサの屈辱", note: "叙任権闘争で神聖ローマ皇帝ハインリヒ4世が教皇グレゴリウス7世に謝罪。" },
+        { id: 80, era: "中世", year: 1096, isBC: false, event: "第1回十字軍", goro: "とう(10)くろ(96)う 第1回十字軍", note: "教皇ウルバヌス2世の呼びかけで聖地奪回をめざし出発。" },
+        { id: 81, era: "中世", year: 1115, isBC: false, event: "金（女真族）建国", goro: "いいい(111)こ(5)う 金建国", note: "女真族の完顔阿骨打が金を建国し、遼・北宋を圧迫。" },
+        { id: 82, era: "中世", year: 1122, isBC: false, event: "ヴォルムス協約", goro: "いい(11)ふう(22)じ ヴォルムス協約", note: "皇帝と教皇の間で聖職叙任権闘争に一定の妥協が成立。" },
+        { id: 83, era: "中世", year: 1127, isBC: false, event: "靖康の変", goro: "いい(11)にな(27)け 靖康の変", note: "金軍が北宋の開封を陥落させ、徽宗・欽宗両上皇・皇帝を連行。" },
+        { id: 84, era: "中世", year: 1202, isBC: false, event: "第4回十字軍", goro: "いつ(12)お(0)に(2)向かうか 第4回十字軍", note: "ヴェネツィア商人の影響でコンスタンティノープルを攻略。" },
+        { id: 85, era: "中世", year: 1206, isBC: false, event: "モンゴル帝国成立（チンギス・ハン）", goro: "いつ(12)ま(0)る(6)む モンゴル帝国", note: "テムジンがクリルタイでチンギス・ハンとなりモンゴル高原を統一。" },
+        { id: 86, era: "中世", year: 1215, isBC: false, event: "マグナ・カルタ（大憲章）", goro: "じゆうに(12)ひとこと(15) 大憲章", note: "イングランド王ジョンが諸侯・都市の要求を認め大憲章に署名。" },
+        { id: 87, era: "中世", year: 1241, isBC: false, event: "ワールシュタットの戦い", goro: "ひと(12)し(4)い(1)たげられた ワールシュタット", note: "モンゴル軍がポーランド・ドイツ諸侯連合軍を破る（リーグニッツの戦い）。" },
+        { id: 88, era: "中世", year: 1256, isBC: false, event: "大空位時代の始まり", goro: "いつごろ(1256)始まる 大空位時代", note: "神聖ローマ帝国で皇帝位が空位となり諸侯の力が強まる。" },
+        { id: 89, era: "中世", year: 1279, isBC: false, event: "南宋滅亡", goro: "ひと(12)な(7)く(9) 南宋滅亡", note: "元のフビライ＝ハンが南宋を滅ぼし中国全土を支配。" },
+        { id: 90, era: "中世", year: 1295, isBC: false, event: "模範議会", goro: "ひと(12)きゅうご(95)う 模範議会", note: "イングランド王エドワード1世が聖職者・貴族・庶民代表を招集。" },
+        { id: 91, era: "中世", year: 1299, isBC: false, event: "オスマン帝国成立", goro: "ひと(12)くく(99)れ オスマン帝国", note: "オスマン1世がアナトリア北西部で自立し、のち大帝国へ発展。" },
+        { id: 92, era: "中世", year: 1302, isBC: false, event: "フランス三部会招集", goro: "いち(1)み(3)わ(02)になる 三部会招集", note: "フィリップ4世が教皇との対立を背景に聖職者・貴族・平民代表を招集。" },
+        { id: 93, era: "中世", year: 1309, isBC: false, event: "アヴィニョン捕囚（教皇のバビロン捕囚）", goro: "ひと(1)み(3)お(0)く(9)る アヴィニョン捕囚", note: "教皇庁がフランス南部のアヴィニョンへ移され王権の影響下に置かれる。" },
+        { id: 94, era: "中世", year: 1339, isBC: false, event: "百年戦争開始", goro: "いざ(13)さ(3)く(9)れつ 百年戦争", note: "王位継承問題やフランドル地方をめぐり英仏が長期戦へ突入。" },
+        { id: 95, era: "中世", year: 1351, isBC: false, event: "紅巾の乱", goro: "いざ(13)こい(51) 紅巾の乱", note: "元末の反乱で、朱元璋ら後の明建国勢力も台頭。" },
+        { id: 96, era: "中世", year: 1356, isBC: false, event: "金印勅書", goro: "いざ(13)ごろ(56) 金印勅書", note: "神聖ローマ皇帝カール4世が7選帝侯による皇帝選出法を確定。" },
+        { id: 97, era: "中世", year: 1368, isBC: false, event: "明建国（朱元璋）", goro: "いざ(13)ろや(68) 明建国（朱元璋）", note: "朱元璋（洪武帝）が応天（南京）を都に明を建国し、元は北走。" },
+        { id: 98, era: "中世", year: 1370, isBC: false, event: "ティムール朝成立", goro: "いざ(13)なれ(70) ティムール即位", note: "ティムールがサマルカンドを都に中央アジアの大帝国を築く。" },
+        { id: 99, era: "中世", year: 1378, isBC: false, event: "教会大分裂（大シスマ）", goro: "ひさ(13)な(7)や(8)み 教会大分裂", note: "ローマとアヴィニョンに複数の教皇が並立する分裂状態が発生。" },
+        { id: 100, era: "中世", year: 1381, isBC: false, event: "ワット・タイラーの乱", goro: "いざ(13)は(8)い(1) ワット・タイラーの乱", note: "百年戦争の戦費による人頭税などを契機にイングランドで農民反乱。" },
+        { id: 101, era: "中世", year: 1392, isBC: false, event: "李氏朝鮮成立", goro: "いざ(13)くに(92)たてよ 李氏朝鮮", note: "李成桂（太祖）が高麗を倒して朝鮮王朝（李氏朝鮮）を開国。" },
+        { id: 102, era: "中世", year: 1402, isBC: false, event: "アンカラの戦い（ティムール）", goro: "いよ(14)お(0)に(2)強い アンカラの戦い", note: "ティムールがオスマン帝国スルタンのバヤズィト1世を破る。" },
+        { id: 103, era: "中世", year: 1402, isBC: false, event: "靖難の役（永楽帝）", goro: "いよ(14)お(0)に(2)強い 永楽帝 靖難の役", note: "燕王朱棣が建文帝を破って皇位につき、のち北京へ遷都。" },
+        { id: 104, era: "中世", year: 1414, isBC: false, event: "コンスタンツ公会議", goro: "いよ(14)いよ(14)始まる コンスタンツ公会議", note: "教会大分裂の解消とフス派の異端宣告などを行う公会議。" },
+        { id: 105, era: "中世", year: 1449, isBC: false, event: "土木堡の変（正統の変）", goro: "いし(14)よ(4)く(9) 土木堡の変", note: "オイラトのエセン＝タイシが明軍を破り正統帝を捕らえる。" },
+        { id: 106, era: "中世", year: 1453, isBC: false, event: "ビザンツ帝国滅亡", goro: "いち(1)よ(4)ご(5)さん(3) ビザンツ滅亡", note: "オスマン帝国メフメト2世がコンスタンティノープルを陥落させる。" },
+
+        // === 近世（40問：1455〜1776） ===
+        { id: 107, era: "近世", year: 1455, isBC: false, event: "バラ戦争開始", goro: "いし(14)ごご(55) バラ戦争", note: "イングランド王位をめぐりランカスター家とヨーク家が争う内乱。" },
+        { id: 108, era: "近世", year: 1480, isBC: false, event: "モスクワ大公国（タタールのくびき脱却）", goro: "いし(14)はれ(80) モスクワ大公国", note: "イヴァン3世がキプチャク＝ハン国の支配から実質的に独立。" },
+        { id: 109, era: "近世", year: 1492, isBC: false, event: "コロンブスのアメリカ到達", goro: "いよ(14)くに(92)燃える コロンブス", note: "スペイン王室の支援を受けたコロンブスが西インド諸島に到達。" },
+        { id: 110, era: "近世", year: 1498, isBC: false, event: "ヴァスコ・ダ・ガマのインド到達", goro: "いよ(14)くば(98)る ガマのインド到達", note: "ポルトガル船隊がアフリカ南端を回りインド西岸カリカットへ到達。" },
+        { id: 111, era: "近世", year: 1517, isBC: false, event: "宗教改革の開始（ルター）", goro: "いご(15)いな(17)と 宗教改革", note: "マルティン＝ルターが『95箇条の論題』を公表し宗教改革が始まる。" },
+        { id: 112, era: "近世", year: 1521, isBC: false, event: "コルテスのアステカ征服", goro: "いご(15)つ(2)い(1)に アステカ征服", note: "スペインのコルテスがメキシコのアステカ帝国を滅ぼす。" },
+        { id: 113, era: "近世", year: 1526, isBC: false, event: "ムガル帝国建国（バーブル）", goro: "い(1)ご(5)ふろ(26)入る ムガル帝国", note: "第1次パーニーパットの戦いに勝利したバーブルがムガル朝を開く。" },
+        { id: 114, era: "近世", year: 1529, isBC: false, event: "第1次ウィーン包囲", goro: "いご(15)にく(29)い 第1次ウィーン包囲", note: "オスマン帝国スレイマン1世軍がハプスブルク領ウィーンを包囲。" },
+        { id: 115, era: "近世", year: 1534, isBC: false, event: "首長法（イギリス）", goro: "いご(15)さし(34)ず受けぬ 首長法", note: "ヘンリ8世がイングランド教会の首長となりローマ教皇から離脱。" },
+        { id: 116, era: "近世", year: 1538, isBC: false, event: "プレヴェザの海戦", goro: "いご(15)さや(38)む プレヴェザの海戦", note: "オスマン海軍がスペイン・ヴェネツィア連合艦隊を破り地中海制海権を確立。" },
+        { id: 117, era: "近世", year: 1545, isBC: false, event: "トリエント公会議", goro: "いご(15)しご(45)う トリエント公会議", note: "カトリック教会が教義の再確認と内部刷新を進めた宗教会議。" },
+        { id: 118, era: "近世", year: 1555, isBC: false, event: "アウクスブルクの宗教和議", goro: "いご(15)ここ(55)に ルター派認める", note: "神聖ローマ帝国で諸侯にルター派またはカトリックの選択権を認める。" },
+        { id: 119, era: "近世", year: 1571, isBC: false, event: "レパントの海戦", goro: "いご(15)な(7)い(1) レパントの海戦", note: "スペイン・ヴェネツィア・教皇領の連合艦隊がオスマン艦隊を破る。" },
+        { id: 120, era: "近世", year: 1581, isBC: false, event: "ネーデルラント独立宣言", goro: "いご(15)はい(81)宣言 ネーデルラント独立", note: "オランダ北部7州がスペインからの独立を宣言（のちネーデルラント連邦共和国）。" },
+        { id: 121, era: "近世", year: 1588, isBC: false, event: "アルマダの海戦（無敵艦隊敗北）", goro: "いご(15)はば(88)む 無敵艦隊敗北", note: "イングランド海軍がスペインの無敵艦隊を破り海洋進出が加速。" },
+        { id: 122, era: "近世", year: 1592, isBC: false, event: "豊臣秀吉の朝鮮出兵（文禄の役）", goro: "いご(15)くに(92)乱れ 朝鮮出兵", note: "豊臣秀吉が朝鮮へ出兵し、明・朝鮮軍と交戦。" },
+        { id: 123, era: "近世", year: 1598, isBC: false, event: "ナントの勅令", goro: "いご(15)くや(98)まず ナントの勅令", note: "フランス王アンリ4世がユグノー（カルヴァン派新教徒）に信仰の自由を認める。" },
+        { id: 124, era: "近世", year: 1600, isBC: false, event: "イギリス東インド会社設立", goro: "いち(1)ろ(6)まるまる(00) 東インド会社", note: "エリザベス1世の特許状を得てアジア貿易会社が設立。" },
+        { id: 125, era: "近世", year: 1614, isBC: false, event: "フランス三部会停止", goro: "いろ(16)いよ(14)効かぬ 三部会停止", note: "絶対王政確立期、三部会が招集されなくなり約175年間停止。" },
+        { id: 126, era: "近世", year: 1616, isBC: false, event: "後金建国（ヌルハチ）", goro: "いろ(16)いろ(16)苦労して 後金建国", note: "女真族のヌルハチが八旗制を基盤に後金を建国。" },
+        { id: 127, era: "近世", year: 1618, isBC: false, event: "三十年戦争開始", goro: "いろ(16)いや(18)な 三十年戦争", note: "プラハ窓外投擲事件を機にドイツを中心に宗教・覇権戦争が始まる。" },
+        { id: 128, era: "近世", year: 1644, isBC: false, event: "明王朝滅亡", goro: "ひろ(16)し(4)し(4)た 明王朝滅亡", note: "李自成の反乱軍が北京を占領し明が滅亡、清が華北へ進出。" },
+        { id: 129, era: "近世", year: 1648, isBC: false, event: "ウェストファリア条約", goro: "いろ(16)よや(48)く ウェストファリア条約", note: "三十年戦争を終結させ、主権国家体制や宗派の均衡を確認。" },
+        { id: 130, era: "近世", year: 1649, isBC: false, event: "イギリス共和政の成立", goro: "ひろ(16)よく(49)ばる イギリス共和政", note: "ピューリタン革命でチャールズ1世処刑後、共和政（コモンウェルス）へ。" },
+        { id: 131, era: "近世", year: 1661, isBC: false, event: "ルイ14世の親政開始", goro: "ひ(1)ろ(6)む(6)い(1) ルイ14世親政", note: "マザランの死後、ルイ14世が親政を開始しブルボン絶対王政が最盛期へ。" },
+        { id: 132, era: "近世", year: 1673, isBC: false, event: "三藩の乱", goro: "ひろ(16)なみ(73)だ 三藩の乱", note: "清の康熙帝による三藩削藩政策に反発して呉三桂らが蜂起。" },
+        { id: 133, era: "近世", year: 1673, isBC: false, event: "審査法（イギリス）", goro: "ひろ(16)なみ(73)だ 審査法", note: "イギリス議会がカトリック教徒などを公職から排除する法を制定。" },
+        { id: 134, era: "近世", year: 1688, isBC: false, event: "名誉革命", goro: "ひろ(16)ば(8)ば(8)っと 名誉革命", note: "ジェームズ2世を追放し、ウィリアム3世・メアリ2世を迎えた政変。" },
+        { id: 135, era: "近世", year: 1689, isBC: false, event: "ネルチンスク条約", goro: "いち(1)ろ(6)ばく(89)しん ネルチンスク条約", note: "清とロシアが結んだ最初の国境条約（および同年の権利章典）。" },
+        { id: 136, era: "近世", year: 1699, isBC: false, event: "カルロヴィッツ条約", goro: "ひろ(16)くく(99)った カルロヴィッツ条約", note: "オスマン帝国がハンガリーなどの大部分をオーストリアへ割譲。" },
+        { id: 137, era: "近世", year: 1700, isBC: false, event: "北方戦争開始", goro: "いな(17)まる(00) 北方戦争", note: "バルト海覇権をめぐりスウェーデンとロシア・デンマークなどが衝突。" },
+        { id: 138, era: "近世", year: 1701, isBC: false, event: "スペイン継承戦争開始", goro: "ひなん(17)おい(01) スペイン継承戦争", note: "スペイン王位をめぐりブルボン家とハプスブルク家・列強が交戦。" },
+        { id: 139, era: "近世", year: 1713, isBC: false, event: "ユトレヒト条約", goro: "いない(171)さ(3) ユトレヒト条約", note: "スペイン継承戦争を終結させた講和条約群。" },
+        { id: 140, era: "近世", year: 1714, isBC: false, event: "ハノーヴァー朝成立", goro: "いない(171)よ(4) ハノーヴァー朝", note: "アン女王の死後、ハノーヴァー選帝侯がジョージ1世としてイギリス王位に。" },
+        { id: 141, era: "近世", year: 1727, isBC: false, event: "キャフタ条約", goro: "ひとなつ(1727)の キャフタ条約", note: "清とロシアがモンゴル北部の国境と貿易ルールを定めた条約。" },
+        { id: 142, era: "近世", year: 1740, isBC: false, event: "オーストリア継承戦争開始", goro: "ひなん(17)しれ(40) オーストリア継承戦争", note: "マリア＝テレジアの継承権やシュレジエンをめぐり欧州各国が参戦。" },
+        { id: 143, era: "近世", year: 1756, isBC: false, event: "七年戦争開始", goro: "ひな(17)ごろ(56) 七年戦争", note: "プロイセン・イギリス対オーストリア・フランス・ロシアなどの戦争。" },
+        { id: 144, era: "近世", year: 1757, isBC: false, event: "プラッシーの戦い", goro: "ひな(17)こな(57)し プラッシーの戦い", note: "イギリス東インド会社がベンガル太守とフランス勢力を破りインド支配を拡大。" },
+        { id: 145, era: "近世", year: 1772, isBC: false, event: "第1回ポーランド分割", goro: "ひなん(17)なに(72)する 第1回ポーランド分割", note: "ロシア・プロイセン・オーストリアがポーランド領の一部を分割。" },
+        { id: 146, era: "近世", year: 1776, isBC: false, event: "アメリカ独立宣言", goro: "いい(17)なろ(76)うぜ アメリカ独立宣言", note: "13植民地代表が独立宣言を採択し、アメリカ合衆国が成立。" },
+
+        // === 近代〜現代（70問：1789〜1991） ===
+        { id: 147, era: "近代〜現代", year: 1789, isBC: false, event: "フランス革命開始", goro: "避難(17)爆発(89) フランス革命", note: "三部会招集からバスティーユ牢獄襲撃・人権宣言採択へと展開。" },
+        { id: 148, era: "近代〜現代", year: 1793, isBC: false, event: "ルイ16世処刑", goro: "いなく(179)さ(3)びしい ルイ16世処刑", note: "第一共和政下でルイ16世がギロチンにより処刑される。" },
+        { id: 149, era: "近代〜現代", year: 1794, isBC: false, event: "テルミドールのクーデター", goro: "いなく(179)よ(4)いぞ テルミドール", note: "ロベスピエールらの恐怖政治が倒され、総裁政府へ移行。" },
+        { id: 150, era: "近代〜現代", year: 1795, isBC: false, event: "第3回ポーランド分割", goro: "ひな(17)く(9)ご(5)え 第3回ポーランド分割", note: "ポーランド国家が3国分割により一旦消滅。" },
+        { id: 151, era: "近代〜現代", year: 1799, isBC: false, event: "ブリュメール18日のクーデター", goro: "ひなん(17)くぐ(99)って ブリュメール18日", note: "ナポレオンが総裁政府を倒し統領政府を樹立。" },
+        { id: 152, era: "近代〜現代", year: 1804, isBC: false, event: "ナポレオン皇帝即位", goro: "いば(18)れ(0)よ(4) 皇帝ナポレオン", note: "ナポレオンがフランス皇帝に即位し第一帝政を開始。" },
+        { id: 153, era: "近代〜現代", year: 1806, isBC: false, event: "大陸封鎖令", goro: "いわ(18)お(0)む(6)し 大陸封鎖令", note: "ナポレオンが欧州諸港からのイギリス船舶・商品の締め出しを指令。" },
+        { id: 154, era: "近代〜現代", year: 1812, isBC: false, event: "ナポレオンのロシア遠征", goro: "いわ(18)い(1)に(2) ロシア遠征", note: "モスクワ入城後も寒気と補給難で撤退し、ナポレオン衰退の転機に。" },
+        { id: 155, era: "近代〜現代", year: 1815, isBC: false, event: "ウィーン議定書", goro: "いや(18)い(1)ご(5)う ウィーン議定書", note: "ウィーン会議で正統主義や勢力均衡を基本とする戦後秩序を決定。" },
+        { id: 156, era: "近代〜現代", year: 1823, isBC: false, event: "モンロー宣言", goro: "いや(18)に(2)み(3)る モンロー宣言", note: "アメリカ大統領モンローが米州への欧州不干渉・相互不介入を宣言。" },
+        { id: 157, era: "近代〜現代", year: 1830, isBC: false, event: "フランス7月革命", goro: "いや(18)さ(3)れ(0) 7月革命", note: "シャルル10世の勅令に反発した市民革命でオルレアン朝のルイ＝フィリップへ。" },
+        { id: 158, era: "近代〜現代", year: 1832, isBC: false, event: "イギリス第1回選挙法改正", goro: "いや(18)み(3)に(2)つく 第1回選挙法改正", note: "新興産業資本家・中産層にも選挙権が拡大。" },
+        { id: 159, era: "近代〜現代", year: 1840, isBC: false, event: "アヘン戦争開始", goro: "いわ(18)よ(4)お(0) アヘン戦争", note: "アヘン密輸取締まりをめぐり清とイギリスが衝突。" },
+        { id: 160, era: "近代〜現代", year: 1848, isBC: false, event: "フランス2月革命（1848年革命）", goro: "ひとは(18)し(48) 2月革命", note: "フランスで第二共和政が成立し、革命の波が欧州各地へ広がる。" },
+        { id: 161, era: "近代〜現代", year: 1851, isBC: false, event: "太平天国の乱", goro: "ひとは(18)こい(51) 太平天国の乱", note: "洪秀全が拝上帝会を率いて蜂起し、清朝支配を大きく揺るがす。" },
+        { id: 162, era: "近代〜現代", year: 1853, isBC: false, event: "クリミア戦争開始", goro: "ひとは(18)こみ(53)合う クリミア戦争", note: "南下政策をとるロシアとオスマン帝国・英仏などが衝突。" },
+        { id: 163, era: "近代〜現代", year: 1856, isBC: false, event: "アロー戦争開始", goro: "ひとは(18)ごろ(56) アロー戦争", note: "アロー号事件などを契機に英仏連合軍が清と交戦（第2次アヘン戦争）。" },
+        { id: 164, era: "近代〜現代", year: 1857, isBC: false, event: "インド大反乱（シパーヒーの反乱）", goro: "ひとは(18)こな(57) シパーヒーの反乱", note: "イギリス東インド会社の傭兵を中心に大規模な反乱が発生。" },
+        { id: 165, era: "近代〜現代", year: 1861, isBC: false, event: "ロシア農奴解放令", goro: "いや(18)むい(61)みな 農奴解放令", note: "皇帝アレクサンドル2世が農奴解放令を発布（およびイタリア統一宣言）。" },
+        { id: 166, era: "近代〜現代", year: 1861, isBC: false, event: "同治中興（清）", goro: "いや(18)むい(61)ず 同治中興", note: "太平天国の乱鎮圧後、清朝が洋務運動などを進めた再建期。" },
+        { id: 167, era: "近代〜現代", year: 1863, isBC: false, event: "奴隷解放宣言（リンカーン）", goro: "ひとは(18)むさ(63)別 奴隷解放宣言", note: "南北戦争中、リンカーン大統領が南部連合州の奴隷解放を宣言。" },
+        { id: 168, era: "近代〜現代", year: 1864, isBC: false, event: "第1インターナショナル結成", goro: "ひとは(18)むし(64)できぬ 第1インター", note: "ロンドンで国際労働者協会（第1インターナショナル）が結成。" },
+        { id: 169, era: "近代〜現代", year: 1869, isBC: false, event: "スエズ運河開通", goro: "ひとは(18)むく(69) スエズ運河開通", note: "地中海と紅海を結ぶスエズ運河が開通し、アジア航路が短縮。" },
+        { id: 170, era: "近代〜現代", year: 1870, isBC: false, event: "普仏戦争", goro: "ひは(18)なれ(70) 普仏戦争", note: "ドイツ統一をめざすプロイセンとフランスが交戦し、第二帝政が崩壊。" },
+        { id: 171, era: "近代〜現代", year: 1877, isBC: false, event: "インド帝国成立", goro: "いや(18)なな(77)り インド帝国成立", note: "イギリス女王ヴィクトリアがインド皇帝を兼ね、直接統治を象徴。" },
+        { id: 172, era: "近代〜現代", year: 1878, isBC: false, event: "ベルリン会議", goro: "いや(18)なや(78)く ベルリン会議", note: "露土戦争後のバルカン問題をビスマルクの仲介で列強が調整。" },
+        { id: 173, era: "近代〜現代", year: 1890, isBC: false, event: "ビスマルク辞職", goro: "やく(189)お(0)りる ビスマルク辞職", note: "ドイツ皇帝ヴィルヘルム2世との対立によりビスマルクが退陣。" },
+        { id: 174, era: "近代〜現代", year: 1894, isBC: false, event: "日清戦争", goro: "やく(189)し(4)ん 日清戦争", note: "朝鮮の支配権などをめぐり日本と清が交戦し、下関条約へ。" },
+        { id: 175, era: "近代〜現代", year: 1898, isBC: false, event: "ファショダ事件", goro: "ひとは(18)くや(98)んだ ファショダ事件", note: "アフリカ縦断をめざすイギリスと横断をめざすフランスがナイル上流で対峙。" },
+        { id: 176, era: "近代〜現代", year: 1898, isBC: false, event: "戊戌の変法", goro: "いや(18)くや(98) 戊戌の変法", note: "光緒帝と康有為らが進めた清朝の立憲・近代化改革運動。" },
+        { id: 177, era: "近代〜現代", year: 1899, isBC: false, event: "南阿戦争（ボーア戦争）", goro: "ひとは(18)くぐ(99)る 南阿戦争", note: "イギリスと南アフリカのボーア人共和国（トランスヴァール・オレンジ）の戦争。" },
+        { id: 178, era: "近代〜現代", year: 1900, isBC: false, event: "義和団事件", goro: "いく(19)まる(00) 義和団事件", note: "「扶清滅洋」を掲げる義和団の蜂起に列強8カ国が出兵。" },
+        { id: 179, era: "近代〜現代", year: 1902, isBC: false, event: "日英同盟", goro: "ひぐ(19)れに(02)結ぼう 日英同盟", note: "ロシアの南下に対抗するため日本とイギリスが同盟を締結。" },
+        { id: 180, era: "近代〜現代", year: 1904, isBC: false, event: "英仏協商", goro: "いく(19)お(0)よ(4) 英仏協商", note: "植民地紛争を解決し、イギリスとフランスが協調関係を構築。" },
+        { id: 181, era: "近代〜現代", year: 1904, isBC: false, event: "日露戦争", goro: "いく(19)お(0)し(4)ても 日露戦争", note: "満州・朝鮮の権益をめぐり日本とロシアが開戦し、ポーツマス条約へ。" },
+        { id: 182, era: "近代〜現代", year: 1906, isBC: false, event: "インド国民会議カルカッタ大会", goro: "いく(19)おむ(06) カルカッタ大会", note: "スワラジ（自治・独立）の目標が明確化され民族運動が前進。" },
+        { id: 183, era: "近代〜現代", year: 1907, isBC: false, event: "英露協商", goro: "いく(19)おな(07) 英露協商", note: "中央アジアやペルシャの権益を調整し、三国協商の枠組みが形成。" },
+        { id: 184, era: "近代〜現代", year: 1911, isBC: false, event: "辛亥革命", goro: "とく(19)い(1)い(1)ち 辛亥革命", note: "武昌蜂起を機に清朝が倒れ、翌1912年に中華民国が成立。" },
+        { id: 185, era: "近代〜現代", year: 1914, isBC: false, event: "第1次世界大戦開戦", goro: "いく(19)いよ(14)いよ 第1次世界大戦", note: "サラエボ事件を契機に三国協商側と三国同盟・中央同盟側が交戦。" },
+        { id: 186, era: "近代〜現代", year: 1917, isBC: false, event: "ロシア革命", goro: "いく(19)いな(17) ロシア革命", note: "3月革命（二月革命）と11月革命（十月革命）によりソヴィエト政権が成立。" },
+        { id: 187, era: "近代〜現代", year: 1919, isBC: false, event: "パリ講和会議（ヴェルサイユ条約）", goro: "いく(19)いく(19) パリ講和会議", note: "第1次世界大戦の戦後処理と国際連盟規約が採択される。" },
+        { id: 188, era: "近代〜現代", year: 1921, isBC: false, event: "ワシントン会議", goro: "いく(19)にい(21) ワシントン会議", note: "海軍軍縮や太平洋・中国問題の枠組み（四カ国条約・九カ国条約など）を決定。" },
+        { id: 189, era: "近代〜現代", year: 1922, isBC: false, event: "ローマ進軍（ムッソリーニ）", goro: "くに(192)に(2)つくそう ローマ進軍", note: "ファシスト党がローマ進軍を行い、ムッソリーニが首相に就任。" },
+        { id: 190, era: "近代〜現代", year: 1924, isBC: false, event: "第1次国共合作", goro: "いく(19)にし(24) 第1次国共合作", note: "孫文の国民党と中国共産党が提携し、反軍閥・反帝国主義を推進。" },
+        { id: 191, era: "近代〜現代", year: 1925, isBC: false, event: "ロカルノ条約", goro: "いく(19)にご(25)う ロカルノ条約", note: "西部欧州の国境不可侵などを確認し、ドイツの国際連盟加盟へつながる。" },
+        { id: 192, era: "近代〜現代", year: 1928, isBC: false, event: "不戦条約", goro: "いく(19)には(28) 不戦条約", note: "国家政策の手段としての戦争放棄をうたったパリ不戦条約。" },
+        { id: 193, era: "近代〜現代", year: 1929, isBC: false, event: "世界恐慌", goro: "いく(19)にく(29)い 世界恐慌", note: "ニューヨーク株式市場の暴落（暗黒の木曜日）を機に世界的な経済恐慌へ。" },
+        { id: 194, era: "近代〜現代", year: 1931, isBC: false, event: "満州事変", goro: "いく(19)さい(31) 満州事変", note: "柳条湖事件をきっかけに関東軍が軍事行動を開始し、満州国建国へ。" },
+        { id: 195, era: "近代〜現代", year: 1933, isBC: false, event: "ヒトラー政権成立", goro: "いく(19)さみ(33) ヒトラー政権", note: "ナチ党党首ヒトラーがドイツ首相に就任し、一党独裁体制を強化。" },
+        { id: 196, era: "近代〜現代", year: 1934, isBC: false, event: "中国共産党の長征開始", goro: "いく(19)さき(34)知れぬ 長征開始", note: "国民党軍の包囲攻撃を受け、中国共産党が瑞金から延安方面へ大移動。" },
+        { id: 197, era: "近代〜現代", year: 1936, isBC: false, event: "西安事件", goro: "いく(19)さむ(36)い 西安事件", note: "張学良らが蒋介石を拘束し、国共内戦停止と抗日統一戦線を迫った事件。" },
+        { id: 198, era: "近代〜現代", year: 1937, isBC: false, event: "日中戦争開始", goro: "いく(19)さな(37)がびく 日中戦争", note: "盧溝橋事件を機に日本と中国の本格的な戦争状態が始まる。" },
+        { id: 199, era: "近代〜現代", year: 1938, isBC: false, event: "ミュンヘン会談", goro: "いく(19)さや(38) ミュンヘン会談", note: "英・仏・独・伊がチェコスロヴァキアのズデーテン地方割譲を容認。" },
+        { id: 200, era: "近代〜現代", year: 1939, isBC: false, event: "第2次世界大戦開戦", goro: "いく(19)さく(39) 第2次世界大戦", note: "ドイツ軍のポーランド侵攻に対し、英仏が対独宣戦布告。" },
+        { id: 201, era: "近代〜現代", year: 1941, isBC: false, event: "独ソ戦／太平洋戦争開戦", goro: "いく(19)よい(41) 独ソ戦・太平洋戦争", note: "6月に独ソ戦が始まり、12月に日本が米英などへ開戦。" },
+        { id: 202, era: "近代〜現代", year: 1943, isBC: false, event: "カイロ宣言（カイロ会談）", goro: "いく(19)よみ(43) カイロ宣言", note: "米・英・中の首脳が対日戦後の領土処理方針などを発表。" },
+        { id: 203, era: "近代〜現代", year: 1945, isBC: false, event: "第2次世界大戦終戦（日本降伏）", goro: "いく(19)よご(45) 日本降伏・終戦", note: "欧州戦線の終結に続き、8月に日本がポツダム宣言を受諾し終戦。" },
+        { id: 204, era: "近代〜現代", year: 1947, isBC: false, event: "トルーマン・ドクトリン", goro: "いく(19)よな(47) トルーマン・ドクトリン", note: "共産主義の封じ込めを掲げたアメリカの対外政策声明（冷戦の本格化）。" },
+        { id: 205, era: "近代〜現代", year: 1948, isBC: false, event: "イスラエル建国", goro: "いく(19)よや(48) イスラエル建国", note: "パレスチナ分割決議のもとイスラエルが建国を宣言し中東戦争へ。" },
+        { id: 206, era: "近代〜現代", year: 1950, isBC: false, event: "朝鮮戦争開戦", goro: "いく(19)ごれ(50) 朝鮮戦争", note: "38度線を越えた軍事衝突から米ソ冷戦下の代理戦争へ拡大。" },
+        { id: 207, era: "近代〜現代", year: 1955, isBC: false, event: "バンドン会議（アジア・アフリカ会議）", goro: "いく(19)ごご(55) バンドン会議", note: "反植民地主義や平和共存の「平和十原則」を採択。" },
+        { id: 208, era: "近代〜現代", year: 1960, isBC: false, event: "アフリカの年（17カ国独立）", goro: "いく(19)むお(60) アフリカの年", note: "多くのアフリカ諸国が独立を達成した年。" },
+        { id: 209, era: "近代〜現代", year: 1962, isBC: false, event: "キューバ危機", goro: "いく(19)むに(62) キューバ危機", note: "ソ連のミサイル搬入をめぐり米ソが核戦争寸前まで緊張した危機。" },
+        { id: 210, era: "近代〜現代", year: 1965, isBC: false, event: "ベトナム戦争（北爆開始）", goro: "いく(19)むご(65) ベトナム戦争", note: "アメリカ軍が北爆を開始し、軍事介入が本格化。" },
+        { id: 211, era: "近代〜現代", year: 1967, isBC: false, event: "EC（欧州共同体）発足", goro: "いく(19)むな(67) EC発足", note: "EEC・欧州石炭鉄鋼共同体・ユーラトムが統合しECへ。" },
+        { id: 212, era: "近代〜現代", year: 1972, isBC: false, event: "ニクソン訪中", goro: "いく(19)なに(72) ニクソン訪中", note: "アメリカ大統領ニクソンが北京を訪問し、米中接近が進む（上海公報）。" },
+        { id: 213, era: "近代〜現代", year: 1973, isBC: false, event: "第4次中東戦争（石油危機）", goro: "いく(19)なみ(73) 第4次中東戦争", note: "OAPECの石油戦略により第1次石油危機が発生。" },
+        { id: 214, era: "近代〜現代", year: 1985, isBC: false, event: "ペレストロイカ（ゴルバチョフ）", goro: "いく(19)やご(85) ペレストロイカ", note: "ゴルバチョフ書記長が経済・社会機構の再編（ペレストロイカ）を推進。" },
+        { id: 215, era: "近代〜現代", year: 1989, isBC: false, event: "ベルリンの壁崩壊", goro: "いく(19)やく(89) ベルリンの壁崩壊", note: "東欧民主化の流れの中でベルリンの壁が崩壊。" },
+        { id: 216, era: "近代〜現代", year: 1991, isBC: false, event: "ソ連崩壊", goro: "いく(19)くい(91) ソ連崩壊", note: "ソヴィエト社会主義共和国連邦が解体し、冷戦が終結。" }
+      ];
+
+      // 出来事と語呂合わせから地域を分類する関数
+      function classifyRegion(item) {
+        var text = (item.event || "") + " " + (item.goro || "");
+        if (
+          /周|東遷|戦国時代|秦|前漢|後漢|武帝|光武帝|黄巾|三国|西晋|北魏|華北|隋|煬帝|唐|玄宗|安史|両税法|黄巣|北宋|南宋|王安石|澶淵|契丹|金|女真|モンゴル|チンギス|元|明|朱元璋|永楽帝|靖難|土木堡|後金|ヌルハチ|三藩|キャフタ|アヘン|太平天国|同治中興|アロー|日清|戊戌|義和団|日露|辛亥|国共|満州事変|長征|西安事件|日中|ニクソン訪中|朝鮮|新羅|白村江|李氏朝鮮/.test(text)
+        ) {
+          return "中国・東アジア";
+        }
+        if (
+          /イスラエル|アッシリア|バビロン|ペルシャ|アケメネス|ササン|ホスロー|マウリア|グプタ|カニシカ|ヒジュラ|ニハーヴァンド|ウマイヤ|アラブ|タラス|ファーティマ|ブワイフ|ガズナ|セルジューク|バグダード|オスマン|アンカラ|ウィーン包囲|プレヴェザ|レパント|ムガル|バーブル|プラッシー|シパーヒー|インド帝国|カルカッタ|バンドン|中東|石油/.test(text)
+        ) {
+          return "西アジア・イスラム・インド・周辺";
+        }
+        return "ヨーロッパ・アメリカ・その他";
+      }
+
+      for (var i = 0; i < DATA.length; i++) {
+        DATA[i].region = classifyRegion(DATA[i]);
+      }
+
+      var STORAGE_KEY = "world_history_quiz_v2_state_v1";
 
       function formatYear(year, isBC) {
         return (isBC ? "BC" : "") + String(year);
@@ -1052,55 +1178,39 @@
 
       function shuffleArray(arr) {
         var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+        for (var idx = copy.length - 1; idx > 0; idx--) {
+          var j = Math.floor(Math.random() * (idx + 1));
+          var temp = copy[idx];
+          copy[idx] = copy[j];
+          copy[j] = temp;
         }
         return copy;
       }
 
-      function loadSavedState() {
+      function safeReadStorage() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            raw = window.localStorage.getItem(FALLBACK_STORAGE_KEY);
-          }
           if (!raw) return null;
           var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") return parsed;
-        } catch (e) {
+          return (parsed && typeof parsed === "object") ? parsed : null;
+        } catch (err) {
           return null;
         }
-        return null;
       }
 
-      function saveState(state) {
+      function safeWriteStorage(payload) {
         try {
-          var payload = {
-            mode: state.mode,
-            era: state.era,
-            order: state.order,
-            reviewOnly: state.reviewOnly,
-            missedIds: state.missedIds,
-            deckIds: state.deck.map(function (item) { return item.id; }),
-            currentIndex: state.currentIndex,
-            correctCount: state.correctCount,
-            answeredCount: state.answeredCount
-          };
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (e) {
-          // Ignore storage errors so app keeps working
+        } catch (err) {
+          // ストレージ制限下でも動作を継続
         }
       }
 
-      function clearSavedState() {
+      function safeClearStorage() {
         try {
           window.localStorage.removeItem(STORAGE_KEY);
-          window.localStorage.removeItem(FALLBACK_STORAGE_KEY);
-        } catch (e) {
-          // Ignore storage errors
+        } catch (err) {
+          // 無視
         }
       }
 
@@ -1110,51 +1220,52 @@
         });
       }
 
-      // Generate plausible distractors near the answer's year within the same BC/AD sign
+      // 正解の年号と紛らわしいダミー選択肢を生成
       function generateChoices(target) {
         var correctKey = formatYear(target.year, target.isBC);
-        var chosen = [{ year: target.year, isBC: target.isBC, key: correctKey }];
-        var usedKeys = {};
-        usedKeys[correctKey] = true;
+        var choices = [{ key: correctKey }];
+        var seen = {};
+        seen[correctKey] = true;
 
-        var nearbyReal = DATA.filter(function (d) {
+        var nearbyItems = DATA.filter(function (d) {
           return d.isBC === target.isBC && d.year !== target.year && Math.abs(d.year - target.year) <= 35;
         });
-        var shuffledReal = shuffleArray(nearbyReal);
+        var shuffledNearby = shuffleArray(nearbyItems);
 
-        for (var i = 0; i < shuffledReal.length && chosen.length < 4; i++) {
-          var candidate = shuffledReal[i];
-          var key = formatYear(candidate.year, candidate.isBC);
-          if (!usedKeys[key]) {
-            usedKeys[key] = true;
-            chosen.push({ year: candidate.year, isBC: candidate.isBC, key: key });
+        for (var idx = 0; idx < shuffledNearby.length && choices.length < 4; idx++) {
+          var candidate = shuffledNearby[idx];
+          var cKey = formatYear(candidate.year, candidate.isBC);
+          if (!seen[cKey]) {
+            seen[cKey] = true;
+            choices.push({ key: cKey });
           }
         }
 
         var guard = 0;
-        while (chosen.length < 4 && guard < 120) {
+        while (choices.length < 4 && guard < 120) {
           guard++;
-          var delta = Math.floor(Math.random() * 25) + 1;
-          var sign = Math.random() < 0.5 ? -1 : 1;
-          var fakeYear = target.year + delta * sign;
-          if (fakeYear < 1) fakeYear = target.year + delta;
-          if (!target.isBC && fakeYear > 2020) fakeYear = target.year - delta;
-          var fakeKey = formatYear(fakeYear, target.isBC);
-          if (!usedKeys[fakeKey]) {
-            usedKeys[fakeKey] = true;
-            chosen.push({ year: fakeYear, isBC: target.isBC, key: fakeKey });
+          var diff = Math.floor(Math.random() * 25) + 1;
+          var dir = Math.random() < 0.5 ? -1 : 1;
+          var yr = target.year + diff * dir;
+          if (yr < 1) yr = target.year + diff;
+          if (!target.isBC && yr > 2005) yr = target.year - diff;
+          var fKey = formatYear(yr, target.isBC);
+          if (!seen[fKey]) {
+            seen[fKey] = true;
+            choices.push({ key: fKey });
           }
         }
 
-        return shuffleArray(chosen);
+        return shuffleArray(choices);
       }
 
-      function init() {
-        var saved = loadSavedState();
+      function runApp() {
+        var saved = safeReadStorage();
 
         var state = {
           mode: (saved && (saved.mode === "input" || saved.mode === "choice")) ? saved.mode : "input",
           era: (saved && typeof saved.era === "string") ? saved.era : "すべて",
+          region: (saved && typeof saved.region === "string" && REGIONS.indexOf(saved.region) !== -1) ? saved.region : "すべて",
           order: (saved && (saved.order === "seq" || saved.order === "rand")) ? saved.order : "seq",
           reviewOnly: Boolean(saved && saved.reviewOnly),
           missedIds: (saved && Array.isArray(saved.missedIds)) ? saved.missedIds.filter(function (id) {
@@ -1177,6 +1288,7 @@
           tabInputMode: document.getElementById("tabInputMode"),
           tabChoiceMode: document.getElementById("tabChoiceMode"),
           eraFilters: document.getElementById("eraFilters"),
+          regionFilters: document.getElementById("regionFilters"),
           reviewChip: document.getElementById("reviewChip"),
           orderSeqBtn: document.getElementById("orderSeqBtn"),
           orderRandBtn: document.getElementById("orderRandBtn"),
@@ -1191,35 +1303,84 @@
           keyBcBtn: document.getElementById("keyBcBtn"),
           yearInput: document.getElementById("yearInput"),
           keypad: document.getElementById("keypad"),
-          submitBtn: document.getElementById("submitBtn"),
           showAnswerBtn: document.getElementById("showAnswerBtn"),
           choiceArea: document.getElementById("choiceArea"),
           resultBox: document.getElementById("resultBox"),
           resultJudge: document.getElementById("resultJudge"),
           resultAnswer: document.getElementById("resultAnswer"),
           goroText: document.getElementById("goroText"),
+          noteText: document.getElementById("noteText"),
           sameYearNote: document.getElementById("sameYearNote"),
           nextBtn: document.getElementById("nextBtn"),
           finishBox: document.getElementById("finishBox"),
           finishTitle: document.getElementById("finishTitle"),
           finishScore: document.getElementById("finishScore"),
           retryBtn: document.getElementById("retryBtn"),
-          reviewWrongBtn: document.getElementById("reviewWrongBtn")
+          reviewWrongBtn: document.getElementById("reviewWrongBtn"),
+          guideToggleBtn: document.getElementById("guideToggleBtn"),
+          guideContent: document.getElementById("guideContent"),
+          guideArrow: document.getElementById("guideArrow")
         };
 
-        function showBadge(text) {
-          el.saveBadge.textContent = text;
+        function persist() {
+          safeWriteStorage({
+            mode: state.mode,
+            era: state.era,
+            region: state.region,
+            order: state.order,
+            reviewOnly: state.reviewOnly,
+            missedIds: state.missedIds,
+            deckIds: state.deck.map(function (d) { return d.id; }),
+            currentIndex: state.currentIndex,
+            correctCount: state.correctCount,
+            answeredCount: state.answeredCount
+          });
+        }
+
+        function showBadge(label) {
+          el.saveBadge.textContent = label;
           el.saveBadge.classList.add("show");
         }
 
-        function syncControls() {
+        function syncFilterLabelsAndStates() {
           el.tabInputMode.classList.toggle("active", state.mode === "input");
           el.tabChoiceMode.classList.toggle("active", state.mode === "choice");
 
-          var eraButtons = el.eraFilters.querySelectorAll(".chip[data-era]");
-          for (var i = 0; i < eraButtons.length; i++) {
-            eraButtons[i].classList.toggle("active", eraButtons[i].getAttribute("data-era") === state.era && !state.reviewOnly);
+          var eraOrReviewPool = DATA.slice();
+          if (state.reviewOnly) {
+            var mMap = {};
+            for (var m = 0; m < state.missedIds.length; m++) {
+              mMap[state.missedIds[m]] = true;
+            }
+            eraOrReviewPool = eraOrReviewPool.filter(function (d) { return Boolean(mMap[d.id]); });
+          } else if (state.era !== "すべて") {
+            eraOrReviewPool = eraOrReviewPool.filter(function (d) { return d.era === state.era; });
           }
+
+          var regBtns = el.regionFilters.querySelectorAll(".chip[data-region]");
+          for (var r = 0; r < regBtns.length; r++) {
+            var regVal = regBtns[r].getAttribute("data-region");
+            var rCount = regVal === "すべて"
+              ? eraOrReviewPool.length
+              : eraOrReviewPool.filter(function (d) { return d.region === regVal; }).length;
+            regBtns[r].textContent = (regVal === "すべて" ? "地域: すべて" : regVal) + " (" + rCount + ")";
+            regBtns[r].classList.toggle("active", regVal === state.region);
+          }
+
+          var regionPool = state.region === "すべて"
+            ? DATA.slice()
+            : DATA.filter(function (d) { return d.region === state.region; });
+
+          var eraBtns = el.eraFilters.querySelectorAll(".chip[data-era]");
+          for (var eIdx = 0; eIdx < eraBtns.length; eIdx++) {
+            var eraVal = eraBtns[eIdx].getAttribute("data-era");
+            var eCount = eraVal === "すべて"
+              ? regionPool.length
+              : regionPool.filter(function (d) { return d.era === eraVal; }).length;
+            eraBtns[eIdx].textContent = (eraVal === "すべて" ? "時代: すべて" : eraVal) + " (" + eCount + ")";
+            eraBtns[eIdx].classList.toggle("active", !state.reviewOnly && eraVal === state.era);
+          }
+
           el.reviewChip.textContent = "復習 (" + state.missedIds.length + ")";
           el.reviewChip.classList.toggle("active", state.reviewOnly);
 
@@ -1242,35 +1403,13 @@
           el.keyBcBtn.classList.toggle("active", state.inputIsBC);
         }
 
-        function setInputDisabled(disabled) {
-          var btns = el.keypad.querySelectorAll("button");
-          for (var i = 0; i < btns.length; i++) {
-            btns[i].disabled = disabled;
+        function setKeypadDisabled(disabled) {
+          var keys = el.keypad.querySelectorAll("button");
+          for (var k = 0; k < keys.length; k++) {
+            keys[k].disabled = disabled;
           }
           el.bcBadgeBtn.disabled = disabled;
           el.showAnswerBtn.disabled = disabled;
-        }
-
-        function buildDeck() {
-          var pool = DATA.slice();
-          if (state.reviewOnly) {
-            var missedMap = {};
-            for (var i = 0; i < state.missedIds.length; i++) {
-              missedMap[state.missedIds[i]] = true;
-            }
-            pool = pool.filter(function (d) { return Boolean(missedMap[d.id]); });
-          } else if (state.era !== "すべて") {
-            pool = pool.filter(function (d) { return d.era === state.era; });
-          }
-
-          state.deck = state.order === "rand" ? shuffleArray(pool) : pool;
-          state.currentIndex = 0;
-          state.correctCount = 0;
-          state.answeredCount = 0;
-          state.currentAnswered = false;
-          saveState(state);
-          syncControls();
-          renderQuestion();
         }
 
         function renderQuestion() {
@@ -1280,7 +1419,7 @@
             el.quizBody.classList.add("hidden");
             el.finishBox.classList.add("show");
             if (state.deck.length === 0) {
-              el.finishTitle.textContent = state.reviewOnly ? "復習する問題はありません" : "対象の問題がありません";
+              el.finishTitle.textContent = state.reviewOnly ? "復習対象の問題はありません" : "該当する問題がありません";
               el.finishScore.textContent = "0 / 0";
             } else {
               el.finishTitle.textContent = "おつかれさまでした！";
@@ -1298,11 +1437,11 @@
           state.inputValue = "";
           state.inputIsBC = false;
 
-          el.eraBadge.textContent = item.era;
+          el.eraBadge.textContent = item.era + "｜" + item.region;
           el.questionText.textContent = item.event;
 
-          var others = getSameYearOthers(item);
-          el.sameYearHint.classList.toggle("show", others.length > 0);
+          var sameYearOthers = getSameYearOthers(item);
+          el.sameYearHint.classList.toggle("show", sameYearOthers.length > 0);
 
           el.resultBox.classList.remove("show", "ok", "ng");
           el.sameYearNote.classList.remove("show");
@@ -1312,22 +1451,48 @@
             el.inputArea.classList.remove("hidden");
             el.choiceArea.classList.remove("show");
             syncInputDisplay();
-            setInputDisabled(false);
+            setKeypadDisabled(false);
           } else {
             el.inputArea.classList.add("hidden");
             el.choiceArea.classList.add("show");
             state.currentChoices = generateChoices(item);
             var choiceBtns = el.choiceArea.querySelectorAll(".choice-btn");
-            for (var i = 0; i < choiceBtns.length; i++) {
-              var ch = state.currentChoices[i];
-              choiceBtns[i].textContent = ch ? ch.key : "-";
-              choiceBtns[i].classList.remove("correct", "wrong");
-              choiceBtns[i].disabled = false;
+            for (var c = 0; c < choiceBtns.length; c++) {
+              var ch = state.currentChoices[c];
+              choiceBtns[c].textContent = ch ? ch.key : "-";
+              choiceBtns[c].classList.remove("correct", "wrong");
+              choiceBtns[c].disabled = false;
             }
           }
         }
 
-        function finishAnswer(isCorrect, isSkipped) {
+        function buildDeck() {
+          var pool = DATA.slice();
+          if (state.reviewOnly) {
+            var missedSet = {};
+            for (var m = 0; m < state.missedIds.length; m++) {
+              missedSet[state.missedIds[m]] = true;
+            }
+            pool = pool.filter(function (d) { return Boolean(missedSet[d.id]); });
+          } else if (state.era !== "すべて") {
+            pool = pool.filter(function (d) { return d.era === state.era; });
+          }
+
+          if (state.region !== "すべて") {
+            pool = pool.filter(function (d) { return d.region === state.region; });
+          }
+
+          state.deck = state.order === "rand" ? shuffleArray(pool) : pool;
+          state.currentIndex = 0;
+          state.correctCount = 0;
+          state.answeredCount = 0;
+          state.currentAnswered = false;
+          persist();
+          syncFilterLabelsAndStates();
+          renderQuestion();
+        }
+
+        function finishAnswer(isCorrect, isShowOnly) {
           var item = state.deck[state.currentIndex];
           if (!item || state.currentAnswered) return;
           state.currentAnswered = true;
@@ -1344,27 +1509,28 @@
 
           el.resultBox.classList.remove("ok", "ng");
           el.resultBox.classList.add("show", isCorrect ? "ok" : "ng");
-          el.resultJudge.textContent = isCorrect ? "〇 正解！" : (isSkipped ? "解答表示" : "× 不正解");
+          el.resultJudge.textContent = isCorrect ? "〇 正解！" : (isShowOnly ? "解答表示" : "× 不正解");
           el.resultAnswer.textContent = formatYear(item.year, item.isBC);
           el.goroText.textContent = item.goro;
+          el.noteText.textContent = item.note || "";
 
-          var others = getSameYearOthers(item);
-          if (others.length > 0) {
-            var texts = others.map(function (o) {
+          var sameYearOthers = getSameYearOthers(item);
+          if (sameYearOthers.length > 0) {
+            var extraList = sameYearOthers.map(function (o) {
               return o.event + "（" + o.goro + "）";
             }).join(" / ");
-            el.sameYearNote.textContent = "※同年の別出来事: " + texts;
+            el.sameYearNote.textContent = "※同年の別出来事: " + extraList;
             el.sameYearNote.classList.add("show");
           } else {
             el.sameYearNote.classList.remove("show");
           }
 
           el.nextBtn.classList.add("show");
-          setInputDisabled(true);
+          setKeypadDisabled(true);
 
-          saveState(state);
+          persist();
           showBadge("自動保存済み");
-          syncControls();
+          syncFilterLabelsAndStates();
           updateStats();
         }
 
@@ -1372,8 +1538,8 @@
           if (state.currentAnswered || state.mode !== "input") return;
           var item = state.deck[state.currentIndex];
           if (!item || !state.inputValue) return;
-          var parsedYear = parseInt(state.inputValue, 10);
-          var isCorrect = (parsedYear === item.year) && (state.inputIsBC === item.isBC);
+          var enteredNum = parseInt(state.inputValue, 10);
+          var isCorrect = (enteredNum === item.year) && (state.inputIsBC === item.isBC);
           finishAnswer(isCorrect, false);
         }
 
@@ -1381,58 +1547,69 @@
           if (state.currentIndex < state.deck.length) {
             state.currentIndex++;
           }
-          saveState(state);
+          persist();
           renderQuestion();
         }
 
-        function handleKeyAction(action) {
+        function handleKeypadAction(keyAction) {
           if (state.currentAnswered) return;
-          if (action === "bc") {
+          if (keyAction === "bc") {
             state.inputIsBC = !state.inputIsBC;
             syncInputDisplay();
-          } else if (action === "back") {
+          } else if (keyAction === "back") {
             state.inputValue = state.inputValue.slice(0, -1);
             syncInputDisplay();
-          } else if (action === "clear") {
+          } else if (keyAction === "clear") {
             state.inputValue = "";
             state.inputIsBC = false;
             syncInputDisplay();
-          } else if (action === "submit") {
+          } else if (keyAction === "submit") {
             submitInputAnswer();
-          } else if (/^[0-9]$/.test(action)) {
+          } else if (/^[0-9]$/.test(keyAction)) {
             if (state.inputValue.length < 4) {
-              state.inputValue += action;
+              state.inputValue += keyAction;
               syncInputDisplay();
             }
           }
         }
 
+        // イベント登録
         el.tabInputMode.addEventListener("click", function () {
           state.mode = "input";
-          syncControls();
-          saveState(state);
+          syncFilterLabelsAndStates();
+          persist();
           renderQuestion();
         });
 
         el.tabChoiceMode.addEventListener("click", function () {
           state.mode = "choice";
-          syncControls();
-          saveState(state);
+          syncFilterLabelsAndStates();
+          persist();
           renderQuestion();
         });
 
         el.eraFilters.addEventListener("click", function (e) {
-          var target = e.target;
-          if (!target || !target.classList.contains("chip")) return;
-          if (target.id === "reviewChip") {
+          var btn = e.target.closest("button.chip");
+          if (!btn) return;
+          if (btn.id === "reviewChip") {
             state.reviewOnly = !state.reviewOnly;
             buildDeck();
             return;
           }
-          var era = target.getAttribute("data-era");
-          if (era) {
-            state.era = era;
+          var eraVal = btn.getAttribute("data-era");
+          if (eraVal) {
+            state.era = eraVal;
             state.reviewOnly = false;
+            buildDeck();
+          }
+        });
+
+        el.regionFilters.addEventListener("click", function (e) {
+          var btn = e.target.closest("button.chip[data-region]");
+          if (!btn) return;
+          var regVal = btn.getAttribute("data-region");
+          if (regVal && REGIONS.indexOf(regVal) !== -1) {
+            state.region = regVal;
             buildDeck();
           }
         });
@@ -1448,13 +1625,13 @@
         });
 
         el.bcBadgeBtn.addEventListener("click", function () {
-          handleKeyAction("bc");
+          handleKeypadAction("bc");
         });
 
         el.keypad.addEventListener("click", function (e) {
           var btn = e.target.closest("button[data-key]");
           if (!btn || btn.disabled) return;
-          handleKeyAction(btn.getAttribute("data-key"));
+          handleKeypadAction(btn.getAttribute("data-key"));
         });
 
         el.showAnswerBtn.addEventListener("click", function () {
@@ -1462,7 +1639,7 @@
         });
 
         el.choiceArea.addEventListener("click", function (e) {
-          var btn = e.target.closest(".choice-btn");
+          var btn = e.target.closest("button.choice-btn");
           if (!btn || btn.disabled || state.currentAnswered) return;
           var idx = parseInt(btn.getAttribute("data-idx"), 10);
           var picked = state.currentChoices[idx];
@@ -1472,11 +1649,11 @@
           var correctKey = formatYear(item.year, item.isBC);
           var isCorrect = picked.key === correctKey;
 
-          var allBtns = el.choiceArea.querySelectorAll(".choice-btn");
-          for (var i = 0; i < allBtns.length; i++) {
-            allBtns[i].disabled = true;
-            if (allBtns[i].textContent === correctKey) {
-              allBtns[i].classList.add("correct");
+          var allChoices = el.choiceArea.querySelectorAll(".choice-btn");
+          for (var cIdx = 0; cIdx < allChoices.length; cIdx++) {
+            allChoices[cIdx].disabled = true;
+            if (allChoices[cIdx].textContent === correctKey) {
+              allChoices[cIdx].classList.add("correct");
             }
           }
           if (!isCorrect) {
@@ -1498,9 +1675,10 @@
         });
 
         el.resetProgressBtn.addEventListener("click", function () {
-          clearSavedState();
+          safeClearStorage();
           state.mode = "input";
           state.era = "すべて";
+          state.region = "すべて";
           state.order = "seq";
           state.reviewOnly = false;
           state.missedIds = [];
@@ -1512,6 +1690,13 @@
           buildDeck();
         });
 
+        el.guideToggleBtn.addEventListener("click", function () {
+          var isOpen = el.guideContent.classList.toggle("open");
+          el.guideToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          el.guideArrow.textContent = isOpen ? "▲" : "▼";
+        });
+
+        // PCキーボード操作
         document.addEventListener("keydown", function (e) {
           if (e.ctrlKey || e.metaKey || e.altKey) return;
           if (e.key === "Enter") {
@@ -1527,57 +1712,52 @@
           if (state.mode !== "input" || state.currentAnswered) return;
           if (/^[0-9]$/.test(e.key)) {
             e.preventDefault();
-            handleKeyAction(e.key);
+            handleKeypadAction(e.key);
           } else if (e.key === "Backspace") {
             e.preventDefault();
-            handleKeyAction("back");
+            handleKeypadAction("back");
           } else if (e.key === "b" || e.key === "B") {
             e.preventDefault();
-            handleKeyAction("bc");
+            handleKeypadAction("bc");
           } else if (e.key === "Escape" || e.key === "c" || e.key === "C") {
             e.preventDefault();
-            handleKeyAction("clear");
+            handleKeypadAction("clear");
           }
         });
 
-        // Restore saved progress on load or build initial deck
-        syncControls();
+        // 保存状態の復元、または新規デッキ構築
         if (saved && Array.isArray(saved.deckIds) && saved.deckIds.length > 0) {
-          var restored = saved.deckIds
+          var restoredDeck = saved.deckIds
             .map(function (id) { return DATA[id]; })
             .filter(function (item) { return Boolean(item); });
-          if (restored.length > 0) {
-            state.deck = restored;
+          if (restoredDeck.length > 0) {
+            state.deck = restoredDeck;
             if (state.currentIndex > state.deck.length) {
               state.currentIndex = state.deck.length;
             }
             if (state.answeredCount > 0 || state.currentIndex > 0) {
               showBadge("続きから再開");
             }
+            syncFilterLabelsAndStates();
             renderQuestion();
             return;
           }
         }
+
         buildDeck();
       }
 
-      function startApp() {
+      document.addEventListener("DOMContentLoaded", function () {
         try {
-          init();
+          runApp();
         } catch (err) {
           var banner = document.getElementById("errorBanner");
           if (banner) {
-            banner.textContent = "初期化中にエラーが発生しました: " + (err && err.message ? err.message : String(err));
+            banner.textContent = "表示エラーが発生しました: " + (err && err.message ? err.message : String(err));
             banner.classList.add("show");
           }
         }
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startApp);
-      } else {
-        startApp();
-      }
+      });
     })();
   </script>
 </body>
