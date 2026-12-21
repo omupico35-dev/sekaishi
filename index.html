@@ -1,36 +1,3347 @@
-世界史 年号一問一答
-2号機
-正解 / 回答
-0 / 0
-要復習
-0問
-総問題数
-217問
-学習モードを選択
-テンキー入力
-直接入力で定着
-四択モード
-近い年代で演習
-要復習モード
-0問
-語呂ありヒント（全モード共通）
-テンキー・四択・要復習のすべてに反映されます
-OFF
-時代で絞り込み
-すべて (217)
-古代 (50)
-中世 (57)
-近世 (40)
-近代〜現代 (70)
-地域で絞り込み
-すべて (217)
-中国・東アジア (0)
-西アジア・イスラム・インド (0)
-欧米・その他 (0)
-出題順
-時代順
-ランダム
-スタート
-🔍 検索
-＋ 追加・管理
-進捗リセット
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>世界史 年号一問一答 2号機</title>
+  <style>
+    /* Bright light theme fixed - zero external dependencies */
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #86efac;
+      --ng-bg: #fee2e2;
+      --ng-text: #991b1b;
+      --ng-border: #fca5a5;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      line-height: 1.4;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 8px 8px 20px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      transition: transform 0.05s ease, background-color 0.08s ease, border-color 0.08s ease, filter 0.08s ease;
+    }
+
+    button.is-pressed,
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+      filter: brightness(0.94);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Prevent iOS Safari keyboard auto-zoom on focus */
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-width: 0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--ng-bg);
+      color: var(--ng-text);
+      border: 1px solid var(--ng-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .error-banner.show {
+      display: block;
+    }
+
+    /* ========== HOME VIEW ========== */
+    .home-view {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .home-header,
+    .panel-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .home-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .home-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .home-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .v2-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #c7d2fe;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .save-badge {
+      display: none;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .save-badge.show {
+      display: inline-block;
+    }
+
+    .progress-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .summary-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .summary-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .summary-value.accent { color: var(--accent); }
+    .summary-value.warn { color: #b45309; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .mode-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-card.review-mode.active {
+      border-color: #d97706;
+      background: var(--warn-bg);
+    }
+
+    .mode-card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .mode-card.active .mode-card-title { color: var(--accent); }
+    .mode-card.review-mode.active .mode-card-title { color: #92400e; }
+
+    .mode-card-desc {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .goro-global-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .goro-global-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .goro-global-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .goro-global-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .toggle-pill-btn {
+      flex-shrink: 0;
+      min-width: 72px;
+      height: 32px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 0 12px;
+    }
+
+    .toggle-pill-btn.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .order-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .order-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 8px;
+    }
+
+    .order-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .start-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-resume {
+      width: 100%;
+      height: 42px;
+      border: 1.5px solid var(--ok-border);
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .util-btn {
+      height: 42px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 0 6px;
+      min-width: 0;
+    }
+
+    .util-btn.search-util {
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+      color: var(--accent);
+    }
+
+    .util-btn.bookmark-util {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .util-btn.add-util {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .util-btn.reset-util {
+      color: #991b1b;
+      border-color: var(--ng-border);
+      background: #fff5f5;
+    }
+
+    /* ========== QUIZ VIEW ========== */
+    .quiz-view {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-topbar {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .back-home-btn {
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quiz-progress-text {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .quiz-goro-btn {
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .quiz-goro-btn.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .quiz-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .era-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .mode-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .custom-badge {
+      display: none;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .custom-badge.show { display: inline-block; }
+
+    .same-year-hint {
+      display: none;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .same-year-hint.show { display: inline-block; }
+
+    .bookmark-toggle-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bookmark-toggle-btn.active {
+      background: var(--warn-bg);
+      border-color: #f59e0b;
+      color: var(--warn-text);
+    }
+
+    .question-text {
+      width: 100%;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text);
+      text-align: center;
+      padding: 6px 4px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    .mnemonic-hint-box {
+      display: none;
+      width: 100%;
+      background: var(--accent-soft);
+      border: 1.5px dashed #a5b4fc;
+      color: #3730a3;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      word-break: break-word;
+    }
+    .mnemonic-hint-box.show { display: block; }
+
+    /* ===== STRICT NO-OVERFLOW NUMERIC INPUT & KEYPAD ===== */
+    .input-area {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .year-display-row {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bc-indicator {
+      flex: 0 0 54px;
+      width: 54px;
+      height: 44px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bc-indicator.active {
+      background: var(--warn-bg);
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+
+    .year-input-box {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 44px;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      outline: none;
+    }
+
+    .keypad {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .key-actions {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6px;
+    }
+
+    .key-btn {
+      width: 100%;
+      min-width: 0;
+      height: 52px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn.key-bc {
+      font-size: 14px;
+      background: #fffbeb;
+      color: #b45309;
+      border-color: var(--warn-border);
+    }
+
+    .key-btn.key-bc.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    .key-btn.key-clear {
+      font-size: 14px;
+      color: #475569;
+      background: #f1f5f9;
+    }
+
+    .key-btn.key-submit {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-size: 16px;
+    }
+
+    @media (max-width: 390px) {
+      .keypad,
+      .key-actions {
+        gap: 5px;
+      }
+      .key-btn {
+        height: 44px;
+        font-size: 18px;
+        border-radius: 10px;
+      }
+      .key-btn.key-submit {
+        font-size: 15px;
+      }
+      .bc-indicator {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 40px;
+        font-size: 13px;
+      }
+      .year-input-box {
+        height: 40px;
+        font-size: 20px;
+      }
+    }
+
+    .show-answer-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .ghost-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 2px 6px;
+    }
+
+    /* 4-choice mode */
+    .choice-area {
+      display: none;
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .choice-area.show { display: grid; }
+
+    .choice-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 56px;
+      border: 2px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      border-radius: 12px;
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .choice-btn.wrong {
+      background: var(--ng-bg);
+      color: var(--ng-text);
+      border-color: var(--ng-border);
+    }
+
+    /* Result & Explanation */
+    .result-box {
+      display: none;
+      width: 100%;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .result-box.show { display: flex; }
+    .result-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .result-box.ng {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .goro-text {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 8px;
+      border-radius: 8px;
+      word-break: break-word;
+    }
+
+    .summary-box {
+      display: none;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      border-radius: 8px;
+      word-break: break-word;
+    }
+    .summary-box.show { display: block; }
+
+    .summary-label-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .same-year-note {
+      display: none;
+      font-size: 11px;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .same-year-note.show { display: block; }
+
+    .next-btn {
+      display: none;
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .next-btn.show { display: block; }
+
+    /* Finish screen */
+    .finish-box {
+      display: none;
+      text-align: center;
+      padding: 18px 8px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .finish-box.show { display: flex; }
+
+    .finish-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .finish-score {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .finish-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    .mini-primary-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    .hint-footer {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ========== MODALS ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px 8px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-close-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .bookmark-modal-top {
+      padding: 8px 10px;
+      background: #fffbeb;
+      border-bottom: 1px solid var(--warn-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bookmark-modal-top-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--warn-text);
+    }
+
+    .bookmark-review-btn {
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bookmark-list-body {
+      overflow-y: auto;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 60vh;
+    }
+
+    .bookmark-modal-footer {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .bookmark-review-btn-full {
+      width: 100%;
+      height: 42px;
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+
+    .bookmark-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bookmark-summary {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 2px solid var(--border-strong);
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 0 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: #ffffff; }
+
+    .search-clear-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .search-suggestions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-suggestions.show { display: flex; }
+
+    .suggest-chip {
+      border: 1px solid #c7d2fe;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-meta {
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-results {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 58vh;
+    }
+
+    .search-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .year-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .tag-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .tag-badge.custom-tag { background: var(--ok-bg); color: var(--ok-text); }
+
+    .item-event {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .item-goro {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .custom-body {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .custom-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+    .form-heading.editing {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .form-field {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 3px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 0 9px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--accent); background: #ffffff; }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 64px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+      padding: 8px 9px;
+      outline: none;
+      resize: vertical;
+    }
+    .form-textarea:focus { border-color: var(--accent); background: #ffffff; }
+
+    .custom-bc-btn {
+      min-width: 56px;
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .custom-bc-btn.active {
+      background: var(--warn-bg);
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+
+    .form-msg {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .form-msg.show { display: block; }
+    .form-msg.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .form-msg.ng { background: var(--ng-bg); color: var(--ng-text); border: 1px solid var(--ng-border); }
+
+    .form-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .custom-submit-btn {
+      flex: 1;
+      height: 40px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .custom-cancel-btn {
+      display: none;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--card);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .custom-cancel-btn.show { display: inline-block; }
+
+    .custom-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .custom-card.is-editing { border-color: #f59e0b; background: #fffbeb; }
+
+    .custom-card-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+
+    .mini-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+    }
+    .mini-btn.jump { border-color: #c7d2fe; background: var(--accent-soft); color: var(--accent); }
+    .mini-btn.edit { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+    .mini-btn.del { border-color: var(--ng-border); background: var(--ng-bg); color: var(--ng-text); }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <div id="errorBanner" class="error-banner"></div>
+
+    <!-- ========== 1. HOME VIEW ========== -->
+    <section id="homeView" class="home-view" aria-label="ホーム画面">
+      <div class="home-header">
+        <div class="home-title-row">
+          <div class="home-title-group">
+            <h1 class="home-title">世界史 年号一問一答</h1>
+            <span class="v2-badge">2号機</span>
+            <span id="saveBadge" class="save-badge">自動保存済</span>
+          </div>
+        </div>
+        <div class="progress-summary">
+          <div class="summary-cell">
+            <span class="summary-label">正解 / 回答</span>
+            <span id="homeScoreVal" class="summary-value accent">0 / 0</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-label">ブックマーク</span>
+            <span id="homeBookmarkVal" class="summary-value warn">0問</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-label">総問題数</span>
+            <span id="homeTotalVal" class="summary-value">217問</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-label"><span>学習モードを選択</span></div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-card active" data-mode="keypad">
+            <span class="mode-card-title">テンキー入力</span>
+            <span class="mode-card-desc">直接入力で定着</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="choice">
+            <span class="mode-card-title">四択モード</span>
+            <span class="mode-card-desc">近い年代で演習</span>
+          </button>
+          <button type="button" class="mode-card review-mode" data-mode="review">
+            <span class="mode-card-title">復習モード</span>
+            <span id="reviewModeDesc" class="mode-card-desc">★ 0問</span>
+          </button>
+        </div>
+
+        <!-- 全モード共通：語呂ありヒント ON/OFF -->
+        <div class="goro-global-row">
+          <div class="goro-global-text">
+            <span class="goro-global-title">語呂ありヒント（全モード共通）</span>
+            <span class="goro-global-sub">テンキー・四択・復習のすべてに反映されます</span>
+          </div>
+          <button type="button" id="homeGoroToggleBtn" class="toggle-pill-btn">OFF</button>
+        </div>
+
+        <div class="section-label"><span>時代で絞り込み</span></div>
+        <div class="chip-wrap" id="eraFilters">
+          <button type="button" class="chip active" data-era="all">すべて (217)</button>
+          <button type="button" class="chip" data-era="ancient">古代 (50)</button>
+          <button type="button" class="chip" data-era="medieval">中世 (57)</button>
+          <button type="button" class="chip" data-era="early_modern">近世 (40)</button>
+          <button type="button" class="chip" data-era="modern">近代〜現代 (70)</button>
+        </div>
+
+        <div class="section-label"><span>地域で絞り込み</span></div>
+        <div class="chip-wrap" id="regionFilters">
+          <button type="button" class="chip active" data-region="all">すべて (217)</button>
+          <button type="button" class="chip" data-region="east_asia">中国・東アジア (0)</button>
+          <button type="button" class="chip" data-region="west_asia_india">西アジア・イスラム・インド (0)</button>
+          <button type="button" class="chip" data-region="europe_other">欧米・その他 (0)</button>
+        </div>
+
+        <div class="section-label"><span>出題順</span></div>
+        <div class="order-toggle">
+          <button type="button" id="orderSeqBtn" class="order-btn active">時代順</button>
+          <button type="button" id="orderRandBtn" class="order-btn">ランダム</button>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button type="button" id="startQuizBtn" class="btn-primary">スタート</button>
+        <button type="button" id="resumeQuizBtn" class="btn-resume hidden">続きから再開</button>
+      </div>
+
+      <div class="utility-grid">
+        <button type="button" id="openSearchBtn" class="util-btn search-util">🔍 検索</button>
+        <button type="button" id="openBookmarkBtn" class="util-btn bookmark-util">★ ブックマーク (0)</button>
+        <button type="button" id="openCustomBtn" class="util-btn add-util">＋ 追加・管理</button>
+        <button type="button" id="resetProgressBtn" class="util-btn reset-util">進捗リセット</button>
+      </div>
+    </section>
+
+    <!-- ========== 2. QUIZ VIEW ========== -->
+    <section id="quizView" class="quiz-view hidden" aria-label="一問一答画面">
+      <div class="quiz-topbar">
+        <button type="button" id="backHomeBtn" class="back-home-btn">ホームへ</button>
+        <div id="quizProgressText" class="quiz-progress-text">1 / 217問</div>
+        <button type="button" id="quizGoroToggleBtn" class="quiz-goro-btn">語呂: OFF</button>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div id="quizBody">
+          <div class="question-meta">
+            <div class="meta-tags">
+              <span id="eraBadge" class="era-badge">古代｜中国・東アジア</span>
+              <span id="modeBadge" class="mode-badge">テンキー入力</span>
+              <span id="customBadge" class="custom-badge">追加問題</span>
+              <span id="sameYearHint" class="same-year-hint">※同年に別出来事あり</span>
+            </div>
+            <button type="button" id="bookmarkToggleBtn" class="bookmark-toggle-btn" aria-pressed="false">☆ ブックマーク</button>
+          </div>
+
+          <div id="questionText" class="question-text">周の東遷</div>
+
+          <div id="mnemonicHintBox" class="mnemonic-hint-box"></div>
+
+          <!-- Keypad mode (strict no-overflow) -->
+          <div id="inputArea" class="input-area">
+            <div class="year-display-row">
+              <button type="button" id="bcBadgeBtn" class="bc-indicator">AD</button>
+              <input type="text" id="yearInput" class="year-input-box" readonly inputmode="none" placeholder="年号を入力" autocomplete="off">
+            </div>
+
+            <div class="keypad" id="keypad">
+              <button type="button" class="key-btn" data-key="1">1</button>
+              <button type="button" class="key-btn" data-key="2">2</button>
+              <button type="button" class="key-btn" data-key="3">3</button>
+
+              <button type="button" class="key-btn" data-key="4">4</button>
+              <button type="button" class="key-btn" data-key="5">5</button>
+              <button type="button" class="key-btn" data-key="6">6</button>
+
+              <button type="button" class="key-btn" data-key="7">7</button>
+              <button type="button" class="key-btn" data-key="8">8</button>
+              <button type="button" class="key-btn" data-key="9">9</button>
+
+              <button type="button" id="keyBcBtn" class="key-btn key-bc" data-key="bc">BC</button>
+              <button type="button" class="key-btn" data-key="0">0</button>
+              <button type="button" class="key-btn key-clear" data-key="back">⌫</button>
+            </div>
+
+            <div class="key-actions" id="keyActions">
+              <button type="button" class="key-btn key-clear" data-key="clear">C</button>
+              <button type="button" id="submitBtn" class="key-btn key-submit" data-key="submit">回答する</button>
+            </div>
+
+            <div class="show-answer-row">
+              <button type="button" id="showAnswerBtn" class="ghost-btn">答えを見る</button>
+            </div>
+          </div>
+
+          <!-- 4-choice mode -->
+          <div id="choiceArea" class="choice-area">
+            <button type="button" class="choice-btn" data-idx="0">-</button>
+            <button type="button" class="choice-btn" data-idx="1">-</button>
+            <button type="button" class="choice-btn" data-idx="2">-</button>
+            <button type="button" class="choice-btn" data-idx="3">-</button>
+          </div>
+
+          <!-- Result & Explanation -->
+          <div id="resultBox" class="result-box">
+            <div class="result-head">
+              <span id="resultJudge">〇 正解！</span>
+              <span id="resultAnswer">BC770</span>
+            </div>
+            <div id="goroText" class="goro-text">七難(770)を避け 周の東遷</div>
+            <div id="summaryBox" class="summary-box"></div>
+            <div id="sameYearNote" class="same-year-note"></div>
+          </div>
+
+          <button type="button" id="nextBtn" class="next-btn">次の問題へ ▶</button>
+        </div>
+
+        <!-- Finish screen -->
+        <div id="finishBox" class="finish-box">
+          <div id="finishTitle" class="finish-title">おつかれさまでした！</div>
+          <div id="finishScore" class="finish-score">0 / 0</div>
+          <div class="finish-actions">
+            <button type="button" id="retryBtn" class="mini-primary-btn">もう一度最初から</button>
+            <button type="button" id="reviewBookmarkBtn" class="secondary-btn">ブックマークで復習</button>
+            <button type="button" id="finishOpenBookmarkBtn" class="secondary-btn">ブックマーク一覧</button>
+            <button type="button" id="finishHomeBtn" class="secondary-btn">ホームへ戻る</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hint-footer">PC操作：数字キー・Backspace・B(BC切替)・Enter(回答/次へ)</div>
+    </section>
+  </main>
+
+  <!-- ========== BOOKMARK LIST MODAL ========== -->
+  <div id="bookmarkOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="ブックマーク一覧">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span id="bookmarkModalTitle" class="modal-title">★ ブックマーク一覧 (0件)</span>
+        <button type="button" id="closeBookmarkBtn" class="modal-close-btn">閉じる</button>
+      </div>
+      <div class="bookmark-modal-top">
+        <span class="bookmark-modal-top-text">復習モードで出題される問題です</span>
+        <button type="button" id="startBookmarkReviewTopBtn" class="bookmark-review-btn">ブックマークを復習開始</button>
+      </div>
+      <div id="bookmarkList" class="bookmark-list-body"></div>
+      <div class="bookmark-modal-footer">
+        <button type="button" id="startBookmarkReviewBottomBtn" class="bookmark-review-btn-full">ブックマークを復習開始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SEARCH MODAL ========== -->
+  <div id="searchOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="出来事・年で検索">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="modal-title">🔍 出来事・年号検索</span>
+        <button type="button" id="closeSearchBtn" class="modal-close-btn">閉じる</button>
+      </div>
+      <div class="search-input-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="ひらがな可 例: じゅうじぐん, そろん, 1453" autocomplete="off">
+        <button type="button" id="clearSearchBtn" class="search-clear-btn">×</button>
+      </div>
+      <div id="searchSuggestions" class="search-suggestions"></div>
+      <div id="searchMeta" class="search-meta">全217件</div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ========== CUSTOM QUESTION MODAL ========== -->
+  <div id="customOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="問題を追加・管理">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="modal-title">＋ 追加・管理</span>
+        <button type="button" id="closeCustomBtn" class="modal-close-btn">閉じる</button>
+      </div>
+      <div class="custom-body">
+        <form id="customForm" class="custom-form" novalidate>
+          <div id="customFormHeading" class="form-heading">新しい問題を追加</div>
+
+          <div class="form-row">
+            <div>
+              <span class="form-label">紀元</span>
+              <button type="button" id="customBcBtn" class="custom-bc-btn">AD</button>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="customYearInput">年号（必須・数字）</label>
+              <input type="number" id="customYearInput" class="form-input" placeholder="例: 1620" min="1" max="3000" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="customEventInput">出来事名（必須）</label>
+            <input type="text" id="customEventInput" class="form-input" placeholder="例: メイフラワー号の到着">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="customGoroInput">語呂合わせ（任意）</label>
+            <input type="text" id="customGoroInput" class="form-input" placeholder="例: ひろ(16)くつ(20)づく新大陸">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="customSummaryInput">出来事の概要（任意・2行程度）</label>
+            <textarea id="customSummaryInput" class="form-textarea" rows="2" placeholder="例: 清教徒が北米へ渡り、自治の契約を結んでプリマス植民地を建設しました。"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="customReadingInput">ひらがな読み（任意・検索用）</label>
+            <input type="text" id="customReadingInput" class="form-input" placeholder="例: めいふらわーごう">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="customRegionSelect">地域区分</label>
+            <select id="customRegionSelect" class="form-select">
+              <option value="europe_other">欧米・その他</option>
+              <option value="east_asia">中国・東アジア</option>
+              <option value="west_asia_india">西アジア・イスラム・インド</option>
+            </select>
+          </div>
+
+          <div id="customFormMsg" class="form-msg"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="customSubmitBtn" class="custom-submit-btn">この問題を追加（時系列に自動配置）</button>
+            <button type="button" id="customCancelBtn" class="custom-cancel-btn">キャンセル</button>
+          </div>
+        </form>
+
+        <div class="custom-list-head">
+          <span id="customListTitle">自作問題一覧 (0件)</span>
+          <span id="customCountLabel">0件</span>
+        </div>
+        <div id="customList" class="custom-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STATE_KEY = "world_history_quiz_state_v2";
+      var CUSTOM_KEY = "world_history_custom_v2";
+
+      var ERA_LABELS = {
+        all: "すべて",
+        ancient: "古代",
+        medieval: "中世",
+        early_modern: "近世",
+        modern: "近代〜現代"
+      };
+
+      var REGION_LABELS = {
+        all: "すべて",
+        east_asia: "中国・東アジア",
+        west_asia_india: "西アジア・イスラム・インド",
+        europe_other: "欧米・その他"
+      };
+
+      var MODE_LABELS = {
+        keypad: "テンキー入力",
+        choice: "四択モード",
+        review: "復習モード"
+      };
+
+      // 全217問（古代50・中世57・近世40・近代〜現代70）
+      var BASE_DATA = [
+        // === 古代（50問） ===
+        { id: 0, year: 770, isBC: true, era: "ancient", event: "周の東遷", goro: "七難(770)を避け 周の東遷", reading: "しゅうのとうせん", summary: "異民族・犬戎の侵入により西周の都・鎬京が滅び、平王が東の洛邑（洛陽）へ遷都した出来事。ここから春秋時代が始まりました。" },
+        { id: 1, year: 722, isBC: true, era: "ancient", event: "イスラエル王国滅亡（アッシリア）", goro: "イスラエル 何に(722)負けた アッシリア", reading: "いすらえるおうこくめつぼう あっしりあ", summary: "パレスチナ北部にあったイスラエル王国が、オリエントを統一しつつあった強国アッシリアに征服され滅亡しました。" },
+        { id: 2, year: 594, isBC: true, era: "ancient", event: "ソロンの改革", goro: "債務奴隷 酷使(594)はやめろと ソロンの改革", reading: "そろんのかいかく さいむどれい", summary: "アテネのアルコン・ソロンが債務奴隷を禁止し、財産に応じた参政権（財産政治）を導入して平民と貴族の対立を和らげました。" },
+        { id: 3, year: 586, isBC: true, era: "ancient", event: "バビロン捕囚", goro: "改宗拒む(586) ユダヤ バビロン捕囚", reading: "ばびろんほしゅう ゆだや", summary: "新バビロニアのネブカドネザル2世がユダ王国を滅ぼし、ユダヤ人を都バビロンへ強制移住させました。ユダヤ教が確立する契機となりました。" },
+        { id: 4, year: 509, isBC: true, era: "ancient", event: "ローマ共和政の成立", goro: "王に代わり 号令(509)下す ローマ共和政", reading: "ろーまきょうわせいのせいりつ", summary: "エトルリア系の王を追放したローマ人が、王の代わりに執政官（コンスル）や元老院が国を治める共和政を樹立しました。" },
+        { id: 5, year: 508, isBC: true, era: "ancient", event: "クレイステネスの改革（陶片追放）", goro: "困る(508)やつ クレイステネスが追放し", reading: "くれいすてねすのかいかく とうへんついほう", summary: "アテネでクレイステネスが部族制を地縁に基づく10部族制に改め、僭主の出現を防ぐ陶片追放（オストラシズム）を創設しました。" },
+        { id: 6, year: 490, isBC: true, era: "ancient", event: "マラトンの戦い", goro: "勝利を よく(490)納めた マラトンの戦い", reading: "まらとんのたたかい ぺるしゃせんそう", summary: "ペルシャ戦争の陸上決戦で、重装歩兵を主力とするアテネ軍がマラトン平原でペルシャ軍を撃退しました。" },
+        { id: 7, year: 480, isBC: true, era: "ancient", event: "サラミスの海戦", goro: "ペルシャ軍 サラミスに 呼ば(480)れて全滅", reading: "さらみすのかいせん ぺるしゃせんそう", summary: "テミストクレスの策により、アテネを中心とするギリシャ連合艦隊が狭いサラミス水道でペルシャの大艦隊を破りました。" },
+        { id: 8, year: 431, isBC: true, era: "ancient", event: "ペロポネソス戦争開始", goro: "要塞(431)守れと ペリクレス ペロポネソス戦争", reading: "ぺろぽねそすせんそうかいし ぺりくれす", summary: "アテネ率いるデロス同盟とスパルタ率いるペロポネソス同盟がギリシャの覇権を争った内戦。ポリス社会が衰退しました。" },
+        { id: 9, year: 403, isBC: true, era: "ancient", event: "中国の戦国時代開始", goro: "弱み(403)につけ込む 戦国時代", reading: "ちゅうごくのせんごくじだいかいし", summary: "晋が韓・魏・趙の三国に分裂し、周王がこれを諸侯として認めたことで、弱肉強食の戦国時代が始まりました。" },
+        { id: 10, year: 367, isBC: true, era: "ancient", event: "リキニウス・セクスティウス法", goro: "見ろな(367)んと立派な リキニウス法", reading: "りきにうすせくすてぃうすほう", summary: "ローマで執政官の1人を平民から選ぶことと公有地の占有制限を定めた法律で、平民の地位向上につながりました。" },
+        { id: 11, year: 338, isBC: true, era: "ancient", event: "カイロネイアの戦い", goro: "散々や(338)ぶったら 帰ろうね カイロネイア", reading: "かいろねいあのたたかい まけどにあ", summary: "マケドニアのフィリッポス2世がアテネ・テーベ連合軍を破り、ギリシャのポリスをコリントス同盟にまとめ上げました。" },
+        { id: 12, year: 334, isBC: true, era: "ancient", event: "アレクサンドロス大王の東方遠征開始", goro: "大王が東方行ったら寂し(334)いね", reading: "あれくさんどろすだいおうのとうほうえんせい", summary: "マケドニア王アレクサンドロスが小アジアからペルシャ・インドへと大遠征を開始し、ヘレニズム文化圏を形成しました。" },
+        { id: 13, year: 330, isBC: true, era: "ancient", event: "アケメネス朝ペルシャ滅亡", goro: "耳を(330)揃えて ペルシャ滅亡", reading: "あけめねすちょうぺるしゃめつぼう", summary: "アルベラの戦いで敗れたダレイオス3世が部下に殺害され、オリエントを統一していたアケメネス朝ペルシャが滅亡しました。" },
+        { id: 14, year: 317, isBC: true, era: "ancient", event: "マウリア朝成立（チャンドラグプタ）", goro: "みな(317)で統一 マウリア朝", reading: "まうりあちょうせいりつ ちゃんどらぐぷた", summary: "チャンドラグプタがナンダ朝を倒し、北インドを初めて統一するマウリア朝を建国しました。後のアショーカ王で最盛期を迎えます。" },
+        { id: 15, year: 287, isBC: true, era: "ancient", event: "ホルテンシウス法", goro: "平民に はな(287)はだ嬉しい ホルテンシウス法", reading: "ほるてんしうすほう", summary: "ローマで平民会の決議が元老院の承認なしにそのまま国法として認められるようになり、平民と貴族の政治的平等が実現しました。" },
+        { id: 16, year: 264, isBC: true, era: "ancient", event: "第1回ポエニ戦争", goro: "カルタゴを 吊るし(264)てしまえ 第1回ポエニ戦争", reading: "だいいっかいぽえにせんそう かるたご", summary: "シチリア島の領有をめぐってローマと北アフリカの強国カルタゴが戦った戦争。ローマが勝利して初の属州を獲得しました。" },
+        { id: 17, year: 221, isBC: true, era: "ancient", event: "秦の中国統一", goro: "続い(221)て 秦の中国統一", reading: "しんのちゅうごくとういつ しこうてい", summary: "秦王・政が戦国七雄の斉を滅ぼして中国を統一し、史上初の「皇帝（始皇帝）」を名乗って郡県制や文字・貨幣の統一を行いました。" },
+        { id: 18, year: 202, isBC: true, era: "ancient", event: "ザマの戦い／前漢成立", goro: "フレー(20)ツ(2) 前漢成立・ザマの戦い", reading: "ざまのたたかい ぜんかんせいりつ りゅうほう", summary: "ローマのスキピオがザマの戦いでハンニバルを破りました。同じ年に中国では劉邦が項羽を倒し、前漢を建国しました。" },
+        { id: 19, year: 154, isBC: true, era: "ancient", event: "呉楚七国の乱", goro: "以後よ(154)し 呉楚七国の乱", reading: "ごそしちこくのらん", summary: "前漢・景帝の時代に、中央集権化を進めようとした朝廷に対し、呉・楚など7つの同姓諸侯王が起こした大規模な反乱です。" },
+        { id: 20, year: 146, isBC: true, era: "ancient", event: "カルタゴ滅亡", goro: "ひと(1)よ(4)む(6)になる カルタゴ滅亡", reading: "かるたごめつぼう ぽえにせんそう", summary: "第3回ポエニ戦争でローマ軍がカルタゴを完全に破壊して滅ぼし、西地中海の覇権を確立しました。" },
+        { id: 21, year: 141, isBC: true, era: "ancient", event: "前漢・武帝の即位", goro: "いよ(14)い(1)よ始まる 武帝の時代", reading: "ぜんかんぶていのそくい", summary: "前漢の全盛期を築いた武帝が即位。儒学の官学化や塩・鉄・酒の専売、張騫の西域派遣や匈奴遠征など積極策を展開しました。" },
+        { id: 22, year: 133, isBC: true, era: "ancient", event: "グラックス兄弟の改革", goro: "いみ(13)み(3)ある グラックス兄弟の改革", reading: "ぐらっくすきょうだいのかいかく", summary: "没落した中小農民を救うため、護民官グラックス兄弟が公有地の占有制限と貧民への分配を図りましたが、元老院に阻まれ暗殺されました。" },
+        { id: 23, year: 60, isBC: true, era: "ancient", event: "第1回三頭政治", goro: "三頭 群れ(60)て 第1回三頭政治", reading: "だいいっかいさんとうせいじ かえさる", summary: "ローマの有力者カエサル・ポンペイウス・クラッススが元老院に対抗して私的な政治同盟を結び、権力を分け合いました。" },
+        { id: 24, year: 31, isBC: true, era: "ancient", event: "アクティウムの海戦", goro: "最(31)後の戦い アクティウムの海戦", reading: "あくてぃうむのかいせん", summary: "オクタウィアヌスがアントニウスとエジプトのクレオパトラの連合軍を破り、プトレマイオス朝を滅ぼして内乱を終わらせました。" },
+        { id: 25, year: 27, isBC: true, era: "ancient", event: "ローマ帝政開始（アウグストゥス）", goro: "お前が に(2)な(7)え ローマ帝政", reading: "ろーまていせいかいし あうぐすとぅす", summary: "オクタウィアヌスが元老院から「アウグストゥス（尊厳者）」の称号を受け、元首政（プリンキパトゥス）という事実上の帝政を始めました。" },
+        { id: 26, year: 25, isBC: false, era: "ancient", event: "後漢成立（光武帝）", goro: "ニコ(25)ニコ漢の 光武帝", reading: "ごかんせいりつ こうぶてい", summary: "王莽の新が滅んだ後の混乱を劉秀（光武帝）が平定し、洛陽を都として後漢を興しました。" },
+        { id: 27, year: 64, isBC: false, era: "ancient", event: "ネロ帝のキリスト教迫害", goro: "放火の罪で むし(64)られる ネロ帝の迫害", reading: "ねろていのきりすときょうはくがい", summary: "ローマ大火の責任をキリスト教徒になすりつけたネロ帝が、史上初の本格的なキリスト教徒迫害を行いました。" },
+        { id: 28, year: 96, isBC: false, era: "ancient", event: "五賢帝時代の始まり", goro: "苦労(96)を知らない 五賢帝時代", reading: "ごけんていじだいのはじまり", summary: "ネルウァ帝の即位から始まり、トラヤヌス・ハドリアヌスら有能な5人の皇帝が続き、「ローマの平和（パクス・ロマーナ）」が実現しました。" },
+        { id: 29, year: 144, isBC: false, era: "ancient", event: "カニシカ王即位（クシャーナ朝）", goro: "ひとよ(14)し(4) カニシカ王即位", reading: "かにしかおうそくい くしゃーなちょう", summary: "中央アジアから北インドを支配したクシャーナ朝の最盛期を築いた王。仏教を保護し、ガンダーラ美術が栄えました。" },
+        { id: 30, year: 180, isBC: false, era: "ancient", event: "五賢帝時代の終焉", goro: "もう いられ(180)ない 五賢帝", reading: "ごけんていじだいのしゅうえん", summary: "最後の五賢帝マルクス＝アウレリウス＝アントニヌス帝が陣中で没し、ローマ帝国は長い内乱と衰退の時代へ向かいました。" },
+        { id: 31, year: 184, isBC: false, era: "ancient", event: "黄巾の乱", goro: "いわよ(184) 黄巾の乱", reading: "こうきんのらん ちょうかく", summary: "後漢末期に道教系の宗教結社・太平道の張角が、黄色い頭巾を目印に起こした農民反乱。王朝衰退の決定打となりました。" },
+        { id: 32, year: 212, isBC: false, era: "ancient", event: "アントニヌス勅令", goro: "つい(21)に(2)誰でも ローマ市民", reading: "あんとぬぬすちょくれい からからてい", summary: "カラカラ帝が帝国領内のすべての自由民にローマ市民権を与えた勅令。税収を増やす財政上の狙いもありました。" },
+        { id: 33, year: 220, isBC: false, era: "ancient", event: "後漢滅亡・三国時代へ", goro: "後漢が つつれ(220)て 三国に", reading: "ごかんめつぼう さんごくじだい", summary: "曹操の子・曹丕が後漢の献帝から禅譲を受けて魏を建て、蜀・呉と並び立つ三国時代が始まりました。" },
+        { id: 34, year: 105, isBC: false, era: "ancient", event: "蔡倫の製紙法改良", goro: "ひと(1)ご(05)と包む 蔡倫の製紙法", reading: "さいりんのせいしほうかいりょう", summary: "後漢の宦官・蔡倫が樹皮や麻くずなどを使って安価で質の良い紙の製法を確立し、記録・文化の普及に大きく貢献しました。" },
+        { id: 35, year: 284, isBC: false, era: "ancient", event: "ディオクレティアヌスの四帝統治", goro: "増やした(284)皇帝 四帝統治", reading: "でぃおくれてぃあぬすのよんていとうち", summary: "帝国を東西に分け、正帝2人・副帝2人の計4人で分担統治する体制（テトラルキア）を導入し、皇帝の専制権力を強めました。" },
+        { id: 36, year: 313, isBC: false, era: "ancient", event: "ミラノ勅令", goro: "さい(31)さん(3)迫害ごめんなさい ミラノ勅令", reading: "みらのちょくれい こんすたんてぃぬす", summary: "コンスタンティヌス帝らがキリスト教を公認し、信仰の自由を認めた勅令。以後のヨーロッパ世界の基盤となりました。" },
+        { id: 37, year: 316, isBC: false, era: "ancient", event: "西晋滅亡（永嘉の乱）", goro: "さい(31)む(6)しして 西晋滅亡", reading: "せいしんめつぼう えいかのらん", summary: "八王の乱で弱体化した西晋が匈奴の侵入（永嘉の乱）によって滅び、華北は五胡十六国時代の分裂に入りました。" },
+        { id: 38, year: 320, isBC: false, era: "ancient", event: "グプタ朝成立", goro: "み(3)に(2)お(0)いで グプタ朝", reading: "ぐぷたちょうせいりつ", summary: "チャンドラグプタ1世が北インドに建国。ヒンドゥー教が栄え、古典インド文化が黄金期を迎えました。" },
+        { id: 39, year: 325, isBC: false, era: "ancient", event: "ニケーア公会議", goro: "みに(32)こ(5)いや ニケーア公会議", reading: "にけーあこうかいぎ ありうすは", summary: "コンスタンティヌス帝の招集で開かれた史上初の全キリスト教会会議。アタナシウス派を正統とし、アリウス派を異端としました。" },
+        { id: 40, year: 375, isBC: false, era: "ancient", event: "ゲルマン民族大移動", goro: "みな(37)でゴ(5)ー ゲルマン大移動", reading: "げるまんみんぞくだいいどう", summary: "アジアから西進したフン人に押され、東ゴート・西ゴートなどのゲルマン諸族がローマ帝国領内へ大移動を始めました。" },
+        { id: 41, year: 392, isBC: false, era: "ancient", event: "キリスト教のローマ国教化", goro: "さく(39)に(2)従え キリスト教国教化", reading: "きりすときょうのろーまこっきょうか", summary: "テオドシウス帝がキリスト教をローマ帝国の国教と定め、従来の多神教（異教）の信仰を禁止しました。" },
+        { id: 42, year: 395, isBC: false, era: "ancient", event: "ローマ帝国の東西分裂", goro: "さく(39)ご(5)と別れる ローマ帝国分裂", reading: "ろーまていこくのとうざいぶんれつ", summary: "テオドシウス帝の死後、長男アルカディウスが東ローマ、次男ホノリウスが西ローマを継ぎ、帝国は完全に東西へ分かれました。" },
+        { id: 43, year: 431, isBC: false, era: "ancient", event: "エフェソス公会議", goro: "しさい(431)反発 エフェソス公会議", reading: "えふぇそすこうかいぎ ねすとりうすは", summary: "キリストの人性と神性を分けて説くネストリウス派を異端とした公会議。同派は東へ逃れて景教として唐に伝わりました。" },
+        { id: 44, year: 439, isBC: false, era: "ancient", event: "北魏の華北統一", goro: "よさ(43)く(9) 北魏の華北統一", reading: "ほくぎのかほくとういつ", summary: "鮮卑族の太武帝が五胡十六国時代の分裂を終わらせて華北を統一し、南朝・宋と対立する南北朝時代が始まりました。" },
+        { id: 45, year: 451, isBC: false, era: "ancient", event: "カタラウヌムの戦い", goro: "よこい(451)っ線で団結 カタラウヌム", reading: "かたらうぬむのたたかい あってぃら", summary: "アッティラ率いるフン人の大軍を、西ローマと西ゴートなどゲルマン人の連合軍がガリアで迎え撃ち、侵入を食い止めました。" },
+        { id: 46, year: 476, isBC: false, era: "ancient", event: "西ローマ帝国滅亡", goro: "しな(47)む(6) 西ローマ帝国滅亡", reading: "にしろーまていこくめつぼう おどあける", summary: "ゲルマン人傭兵隊長オドアケルが西ローマ最後の皇帝ロムルス＝アウグストゥルスを廃位し、西ローマ帝国が滅亡しました。" },
+        { id: 47, year: 496, isBC: false, era: "ancient", event: "クローヴィスの改宗", goro: "シンクロ(496) クローヴィスの改宗", reading: "くろーゔぃすのかいしゅう ふらんく", summary: "フランク王国のクローヴィスがアタナシウス派（カトリック）に改宗。ガリアのローマ人や教会の支持を得て発展しました。" },
+        { id: 48, year: 527, isBC: false, era: "ancient", event: "ユスティニアヌス帝即位", goro: "いつにな(527)く輝く ユスティニアヌス", reading: "ゆすてぃにあぬすていそくい", summary: "東ローマ（ビザンツ）帝国の最盛期を築いた皇帝。『ローマ法大全』の編纂やハギア＝ソフィア聖堂の建設を行いました。" },
+        { id: 49, year: 531, isBC: false, era: "ancient", event: "ホスロー1世即位（ササン朝）", goro: "ホスロー1世に ごさ(53)い(1)ん", reading: "ほすろーいっせいそくい ささんちょう", summary: "ササン朝ペルシャの全盛期を築いた君主。エフタルを滅ぼし、東ローマ皇帝ユスティニアヌスと互角に渡り合いました。" },
+
+        // === 中世（57問） ===
+        { id: 50, year: 589, isBC: false, era: "medieval", event: "隋の南北朝統一", goro: "こやく(589)守って 隋が統一", reading: "ずいのなんぼくちょうとういつ", summary: "文帝（楊堅）が南朝の陳を滅ぼし、約300年ぶりに中国を再統一。科挙や均田制・租庸調制など中央集権体制を整えました。" },
+        { id: 51, year: 604, isBC: false, era: "medieval", event: "隋の煬帝即位", goro: "むおし(604)く働く 隋の煬帝", reading: "ずいのようだいそくい だいうんが", summary: "南北を結ぶ大運河の建設や度重なる高句麗遠征を行い、民衆の反乱を招いて隋滅亡のきっかけを作りました。" },
+        { id: 52, year: 618, isBC: false, era: "medieval", event: "隋滅亡・唐建国", goro: "むい(61)や(8)みに 隋滅亡・唐建国", reading: "ずいめつぼう とうけんこく", summary: "隋が反乱で滅亡し、太原の軍司令官だった李淵（高祖）が長安を都として唐を建国しました。" },
+        { id: 53, year: 622, isBC: false, era: "medieval", event: "ヒジュラ（聖遷）", goro: "むつ(62)つ(2)きで ヒジュラ実施", reading: "ひじゅら せいせん むはんまど", summary: "イスラム教の開祖ムハンマドがメッカでの迫害を逃れ、メディナへ移住した出来事。この年がイスラム暦の元年とされています。" },
+        { id: 54, year: 642, isBC: false, era: "medieval", event: "ニハーヴァンドの戦い", goro: "むり(64)に(2)滅んだ ササン朝", reading: "にはーゔぁんどのたたかい ささんちょう", summary: "正統カリフ時代のイスラム軍がササン朝ペルシャに決定的な勝利を収め、イラン方面がイスラム化する道を開きました。" },
+        { id: 55, year: 661, isBC: false, era: "medieval", event: "ウマイヤ朝成立", goro: "むむ(66)い(1)っぱつ ウマイヤ朝", reading: "うまいやちょうせいりつ", summary: "シリア総督ムアーウィヤがカリフ位を世襲化してダマスクスに建国。アラブ人優位の政策をとり領土を大幅に拡大しました。" },
+        { id: 56, year: 663, isBC: false, era: "medieval", event: "白村江の戦い", goro: "むざ(663)ん敗北 白村江の戦い", reading: "はくそんこうのたたかい", summary: "百済の復興を支援した日本（倭）と百済の連合軍が、唐・新羅の連合軍に朝鮮半島西岸で敗れました。" },
+        { id: 57, year: 676, isBC: false, era: "medieval", event: "新羅の朝鮮半島統一", goro: "ろくな(67)む(6) 新羅の統一", reading: "しらぎのちょうせんはんとうとういつ", summary: "百済・高句麗を滅ぼした新羅が唐の勢力も退け、朝鮮半島をほぼ統一して独自の仏教文化を花開かせました。" },
+        { id: 58, year: 711, isBC: false, era: "medieval", event: "イスラム勢力のイベリア半島進出", goro: "ないい(711)ん イスラムのイベリア進出", reading: "いすらむせいりょくのいべりあはんとう", summary: "ウマイヤ朝の軍がジブラルタル海峡を渡り、西ゴート王国を滅ぼしてイベリア半島の大半を支配下に置きました。" },
+        { id: 59, year: 712, isBC: false, era: "medieval", event: "唐・玄宗即位", goro: "ないふ(712)ん収めて 玄宗即位", reading: "とうげんそうそくい かいげんのち", summary: "前半は「開元の治」と呼ばれる唐の最盛期を築きましたが、後半は楊貴妃を寵愛し安史の乱を招きました。" },
+        { id: 60, year: 726, isBC: false, era: "medieval", event: "聖像禁止令（レオン3世）", goro: "なじむ(726)聖像 禁止令", reading: "せいぞうきんしれい れおんさんせい", summary: "ビザンツ皇帝レオン3世がキリストなどの聖像崇拝を禁止。ローマ教会との対立が決定的になり、東西教会分裂の遠因となりました。" },
+        { id: 61, year: 732, isBC: false, era: "medieval", event: "トゥール・ポワティエ間の戦い", goro: "なみに(732)乗るイスラム倒せ トゥール・ポワティエ", reading: "とぅーるぽわてぃえかんのたたかい", summary: "フランク王国の宮宰カール＝マルテルが、イベリア半島から北上したウマイヤ朝軍を破り、西欧への進出を阻止しました。" },
+        { id: 62, year: 751, isBC: false, era: "medieval", event: "タラス河畔の戦い", goro: "なこい(751)アラブに負けた タラス河畔", reading: "たらすかはんのたたかい", summary: "中央アジアの覇権をめぐり唐軍とアッバース朝軍が激突し唐が敗北。捕虜となった紙職人の技術を通じて製紙法が西方へ伝わりました。" },
+        { id: 63, year: 755, isBC: false, era: "medieval", event: "安史の乱", goro: "なごご(755)と 安史の乱", reading: "あんしのらん あんろくざん", summary: "唐の節度使・安禄山と部下の史思明が起こした大反乱。これを境に唐の律令体制と中央支配が大きく衰退しました。" },
+        { id: 64, year: 780, isBC: false, era: "medieval", event: "両税法", goro: "しちや(78)お(0)困らす 両税法", reading: "りょうぜいほう ようえん", summary: "均田制の崩壊に対応し、唐の宰相・楊炎が導入した税制。現住地主義・資産基準で夏と秋の年2回、原則として銭で徴収しました。" },
+        { id: 65, year: 800, isBC: false, era: "medieval", event: "カールの戴冠", goro: "はれお(800)とこ カール戴冠", reading: "かーるのたいかん かろりんぐ", summary: "フランク王カール（大帝）がローマ教皇レオ3世から西ローマ皇帝の冠を受け、西ヨーロッパ文化の基盤を確立しました。" },
+        { id: 66, year: 843, isBC: false, era: "medieval", event: "ヴェルダン条約", goro: "やしみ(843)っつに分ける ヴェルダン条約", reading: "ゔぇるだんじょうやく べるだん", summary: "カール大帝の孫3人がフランク王国を西フランク・中部フランク・東フランクの3つに分割した条約です。" },
+        { id: 67, year: 870, isBC: false, era: "medieval", event: "メルセン条約", goro: "はなれ(870)ばなれの メルセン条約", reading: "めるせんじょうやく", summary: "中部フランク王国の領土が西フランクと東フランクに分けられ、現在のフランス・ドイツ・イタリアの原型ができ上がりました。" },
+        { id: 68, year: 875, isBC: false, era: "medieval", event: "黄巣の乱", goro: "はなご(875)う 黄巣の乱", reading: "こうそうのらん", summary: "唐末期に塩の密売人・黄巣が起こした農民反乱。反乱は長安を占領するほど拡大し、唐王朝の滅亡を早めました。" },
+        { id: 69, year: 907, isBC: false, era: "medieval", event: "唐滅亡", goro: "くれな(907)ずむ町で 唐滅亡", reading: "とうめつぼう しゅぜんちゅう", summary: "黄巣の乱から寝返った節度使・朱全忠が唐の皇帝から禅譲を受けて後梁を建て、約300年続いた唐が滅びました。" },
+        { id: 70, year: 909, isBC: false, era: "medieval", event: "ファーティマ朝成立", goro: "くれく(909)れカリフ ファーティマ朝", reading: "ふぁーてぃまちょうせいりつ", summary: "北アフリカでシーア派が興したイスラム王朝。後にカイロを建設し、アッバース朝と別にカリフを名乗りました。" },
+        { id: 71, year: 946, isBC: false, era: "medieval", event: "ブワイフ朝のバグダード入城", goro: "くしむ(946) アッバース牛耳る ブワイフ朝", reading: "ぶわいふちょうのばぐだーどにゅうじょう", summary: "イラン系シーア派のブワイフ朝がバグダードに入り、アッバース朝カリフから大アミールの称号を得て実権を握りました。" },
+        { id: 72, year: 960, isBC: false, era: "medieval", event: "北宋建国", goro: "くろう(960)を重ねて 北宋建国", reading: "ほくそうけんこく ちょうきょういん", summary: "後周の禁軍司令官だった趙匡胤（太祖）が五代十国の分裂を終結させ、開封を都として文治主義の北宋を建国しました。" },
+        { id: 73, year: 962, isBC: false, era: "medieval", event: "オットー1世の戴冠", goro: "くろ(96)に(2)ん オットー1世戴冠", reading: "おっとーいっせいのたいかん しんせいろーま", summary: "東フランク王オットー1世がマジャール人を撃退した後、ローマ教皇から戴冠され、神聖ローマ帝国の始まりとされます。" },
+        { id: 74, year: 998, isBC: false, era: "medieval", event: "ガズナ朝成立", goro: "くくは(998)い ガズナ朝", reading: "がずなちょうせいりつ", summary: "マフムードが即位し、アフガニスタンのガズナを拠点に北インドへ何度も遠征したイスラム王朝（トルコ系）です。" },
+        { id: 75, year: 1004, isBC: false, era: "medieval", event: "澶淵の盟", goro: "とおし(1004)て契丹と和約 澶淵の盟", reading: "せんえんのめい きったん", summary: "北宋と契丹（遼）が結んだ講和条約。北宋が毎年多額の銀と絹を贈ることで、100年近い平和を保ちました。" },
+        { id: 76, year: 1055, isBC: false, era: "medieval", event: "セルジューク朝のバグダード入城", goro: "ひと(10)ごご(55)入城 セルジューク朝", reading: "せるじゅーくちょうのばぐだーど", summary: "スンナ派のトルコ系王朝セルジューク朝がブワイフ朝を追放し、カリフからスルタン（政治権力の長）の称号を受けました。" },
+        { id: 77, year: 1066, isBC: false, era: "medieval", event: "ノルマン・コンクエスト", goro: "とろろ(1066)を食べて ノルマン征服", reading: "のるまんこんくえすと のるまんせいふく", summary: "ノルマンディー公ウィリアムがヘースティングズの戦いで勝利し、イングランドを征服してノルマン朝を開きました。" },
+        { id: 78, year: 1069, isBC: false, era: "medieval", event: "王安石の新法開始", goro: "とうろく(1069)始める 王安石の新法", reading: "おうあんせきのしんぽうかいし", summary: "北宋の財政難を救うため、王安石が青苗法・均輸法・募役法・保甲法などの富国強兵策を実施しました。" },
+        { id: 79, year: 1077, isBC: false, era: "medieval", event: "カノッサの屈辱", goro: "いれ(10)なな(77) カノッサの屈辱", reading: "かのっさのくつじょく", summary: "聖職叙任権をめぐり破門された神聖ローマ皇帝ハインリヒ4世が、雪中のカノッサ城で教皇グレゴリウス7世に謝罪しました。" },
+        { id: 80, year: 1096, isBC: false, era: "medieval", event: "第1回十字軍", goro: "とう(10)くろ(96)う 第1回十字軍", reading: "だいいっかいじゅうじぐん じゅうじぐん", summary: "教皇ウルバヌス2世の呼びかけで聖地イェルサレムの奪回を目指した遠征。第1回のみ成功しイェルサレム王国を建てました。" },
+        { id: 81, year: 1115, isBC: false, era: "medieval", event: "金（女真族）建国", goro: "いいい(111)こ(5)う 金建国", reading: "きん じょしんぞく けんこく", summary: "東北アジアの女真族・完顔阿骨打（太祖）が金を建国。後に遼と北宋を滅ぼして華北を支配しました。" },
+        { id: 82, year: 1122, isBC: false, era: "medieval", event: "ヴォルムス協約", goro: "いい(11)ふう(22)じ ヴォルムス協約", reading: "ゔぉるむすきょうやく ぼるむす", summary: "神聖ローマ皇帝とローマ教皇の聖職叙任権闘争に終止符を打った協約。聖職者の任命権が教会側にあると確認されました。" },
+        { id: 83, year: 1127, isBC: false, era: "medieval", event: "靖康の変", goro: "いい(11)にな(27)け 靖康の変", reading: "せいこうのへん ほくそうめつぼう", summary: "金軍が北宋の都・開封を攻略して徽宗・欽宗ら皇族を連行した事件。北宋は滅亡し、生き残りが臨安に南宋を建てました。" },
+        { id: 84, year: 1202, isBC: false, era: "medieval", event: "第4回十字軍", goro: "いつ(12)お(0)に(2)向かうか 第4回十字軍", reading: "だいよんかいじゅうじぐん じゅうじぐん", summary: "ヴェネツィアの誘導で聖地ではなくコンスタンティノープルを攻略し、ビザンツ帝国を一時中断させてラテン帝国を建てました。" },
+        { id: 85, year: 1206, isBC: false, era: "medieval", event: "モンゴル帝国成立（チンギス・ハン）", goro: "いつ(12)ま(0)る(6)む モンゴル帝国", reading: "もんごるていこくせいりつ ちんぎすはん", summary: "クリルタイで推挙されたテムジンがチンギス＝ハンと名乗り、遊牧諸部族を統一して大モンゴル帝国を樹立しました。" },
+        { id: 86, year: 1215, isBC: false, era: "medieval", event: "マグナ・カルタ（大憲章）", goro: "じゆうに(12)ひとこと(15) 大憲章", reading: "まぐなかるた だいけんしょう", summary: "失政を重ねたイングランドのジョン王に、貴族らが課税には議会（会議）の同意が必要であるなど王権の制限を認めさせました。" },
+        { id: 87, year: 1241, isBC: false, era: "medieval", event: "ワールシュタットの戦い", goro: "ひと(12)し(4)い(1)たげられた ワールシュタット", reading: "わーるしゅたっとのたたかい りーぐにっつ", summary: "バトゥ率いるモンゴル軍がポーランド・ドイツの諸侯連合軍を撃破した戦い。西ヨーロッパ世界に大きな衝撃を与えました。" },
+        { id: 88, year: 1256, isBC: false, era: "medieval", event: "大空位時代の始まり", goro: "いつごろ(1256)始まる 大空位時代", reading: "だいくういじだいのはじまり", summary: "神聖ローマ帝国で有力な皇帝が不在となり、諸侯や都市の自立が進んで帝国の分裂状態が決定的になりました。" },
+        { id: 89, year: 1279, isBC: false, era: "medieval", event: "南宋滅亡", goro: "ひと(12)な(7)く(9) 南宋滅亡", reading: "なんそうめつぼう", summary: "フビライ＝ハンの元軍が崖山の戦いで南宋を滅ぼし、中国全土が初めて異民族（モンゴル）の統一支配下に入りました。" },
+        { id: 90, year: 1295, isBC: false, era: "medieval", event: "模範議会", goro: "ひと(12)きゅうご(95)う 模範議会", reading: "もはんぎかい", summary: "イングランド王エドワード1世が、貴族・聖職者に加えて州の騎士と都市の代表も招集した議会。後のイギリス議会の原型です。" },
+        { id: 91, year: 1299, isBC: false, era: "medieval", event: "オスマン帝国成立", goro: "ひと(12)くく(99)れ オスマン帝国", reading: "おすまんていこくせいりつ", summary: "小アジアでオスマン1世がビザンツ帝国領に独立の勢力を築き、後にアジア・アフリカ・欧州にまたがる大帝国へ発展しました。" },
+        { id: 92, year: 1302, isBC: false, era: "medieval", event: "フランス三部会招集", goro: "いち(1)み(3)わ(02)になる 三部会招集", reading: "ふらんすさんぶかいしょうしゅう", summary: "聖職者への課税をめぐりローマ教皇と対立したフィリップ4世が、第1・第2・第3身分の代表を初めて招集した身分制議会です。" },
+        { id: 93, year: 1309, isBC: false, era: "medieval", event: "アヴィニョン捕囚", goro: "ひと(1)み(3)お(0)く(9)る アヴィニョン捕囚", reading: "あゔぃにょんほしゅう あびにょん", summary: "フランス王フィリップ4世の圧力により、ローマ教皇庁が南仏のアヴィニョンに移され、約70年間フランスの影響下に置かれました。" },
+        { id: 94, year: 1339, isBC: false, era: "medieval", event: "百年戦争開始", goro: "いざ(13)さ(3)く(9)れつ 百年戦争", reading: "ひゃくねんせんそうかいし", summary: "フランスの王位継承権やフランドル地方の利権をめぐり、イングランドとフランスが断続的に約100年戦った戦争です。" },
+        { id: 95, year: 1351, isBC: false, era: "medieval", event: "紅巾の乱", goro: "いざ(13)こい(51) 紅巾の乱", reading: "こうきんのらん", summary: "元末期の重税と紙幣（交鈔）乱発に苦しむ民衆が、白蓮教の指導で赤い布を頭に巻いて起こした反乱。朱元璋もここから台頭しました。" },
+        { id: 96, year: 1356, isBC: false, era: "medieval", event: "金印勅書", goro: "いざ(13)ごろ(56) 金印勅書", reading: "きんいんちょくしょ", summary: "神聖ローマ皇帝カール4世が発布し、皇帝を選挙する7人の選帝侯の権限を定めた文書。領邦分立が制度化されました。" },
+        { id: 97, year: 1368, isBC: false, era: "medieval", event: "明建国（朱元璋）", goro: "いざ(13)ろや(68) 明建国（朱元璋）", reading: "みんけんこく しゅげんしょう", summary: "紅巾の乱から台頭した朱元璋（洪武帝）が南京を都に明を建国し、元をモンゴル高原へ追いやりました。" },
+        { id: 98, year: 1370, isBC: false, era: "medieval", event: "ティムール朝成立", goro: "いざ(13)なれ(70) ティムール即位", reading: "てぃむーるちょうせいりつ", summary: "中央アジアのサマルカンドを都としてティムールが建国。モンゴル帝国の復興を目指し、西アジアやインドへ遠征しました。" },
+        { id: 99, year: 1378, isBC: false, era: "medieval", event: "教会大分裂（大シスマ）", goro: "ひさ(13)な(7)や(8)み 教会大分裂", reading: "きょうかいだいぶんれつ だいしすま", summary: "ローマとアヴィニョン（後にピサも加わり一時3人）に複数の教皇が並び立った大混乱で、教皇の権威が大きく傷つきました。" },
+        { id: 100, year: 1381, isBC: false, era: "medieval", event: "ワット・タイラーの乱", goro: "いざ(13)は(8)い(1) ワット・タイラーの乱", reading: "わっとたいらーのらん", summary: "百年戦争の戦費をまかなう人頭税などに反発し、イングランドの農民がワット・タイラーを指導者として起こした反乱です。" },
+        { id: 101, year: 1392, isBC: false, era: "medieval", event: "李氏朝鮮成立", goro: "いざ(13)くに(92)たてよ 李氏朝鮮", reading: "りしちょうせんせいりつ りせいけい", summary: "武将の李成桂が高麗を倒して建国。都を漢陽（ソウル）に定め、朱子学を重んじる中央集権体制を整えました。" },
+        { id: 102, year: 1402, isBC: false, era: "medieval", event: "アンカラの戦い（ティムール）", goro: "いよ(14)お(0)に(2)強い アンカラの戦い", reading: "あんからのたたかい てぃむーる", summary: "ティムール軍がオスマン帝国のバヤジット1世を破って捕虜にし、オスマン帝国によるビザンツ征服を約半世紀遅らせました。" },
+        { id: 103, year: 1402, isBC: false, era: "medieval", event: "靖難の役（永楽帝）", goro: "いよ(14)お(0)に(2)強い 永楽帝 靖難の役", reading: "せいなんのえき えいらくてい", summary: "明の燕王・朱棣が甥の建文帝を倒して永楽帝として即位した内乱。後に都を北京へ移し、鄭和の大遠征などを行いました。" },
+        { id: 104, year: 1414, isBC: false, era: "medieval", event: "コンスタンツ公会議", goro: "いよ(14)いよ(14)始まる コンスタンツ公会議", reading: "こんすたんつこうかいぎ ふす", summary: "教会大分裂を収拾し統一教皇を選出した公会議。同時に改革派のフスを異端として火刑にし、フス戦争の原因となりました。" },
+        { id: 105, year: 1449, isBC: false, era: "medieval", event: "土木堡の変（正統の変）", goro: "いし(14)よ(4)く(9) 土木堡の変", reading: "どぼくほのへん せいとうのへん", summary: "モンゴル系オイラト部のエセン＝ハンが明軍を破り、正統帝を捕虜にした事件。以後、明は万里の長城の修築に力を注ぎました。" },
+        { id: 106, year: 1453, isBC: false, era: "medieval", event: "ビザンツ帝国滅亡", goro: "いち(1)よ(4)ご(5)さん(3) ビザンツ滅亡", reading: "びざんつていこくめつぼう", summary: "オスマン帝国のメフメト2世がコンスタンティノープルを攻略して滅ぼし、都をイスタンブールに改めました。同じ年に百年戦争も終結。" },
+
+        // === 近世（40問：1455〜1776） ===
+        { id: 107, year: 1455, isBC: false, era: "early_modern", event: "バラ戦争開始", goro: "いし(14)ごご(55) バラ戦争", reading: "ばらせんそうかいし", summary: "イングランドのランカスター家とヨーク家が王位をめぐって争った内戦。貴族が没落し、テューダー朝による絶対王政の基盤が整いました。" },
+        { id: 108, year: 1480, isBC: false, era: "early_modern", event: "モスクワ大公国（タタールのくびき脱却）", goro: "いし(14)はれ(80) モスクワ大公国", reading: "もすくわたいこうこく たたーるのくびき", summary: "イヴァン3世がキプチャク＝ハン国への貢納を拒否し、約240年続いたモンゴル人の支配（タタールのくびき）から自立しました。" },
+        { id: 109, year: 1492, isBC: false, era: "early_modern", event: "コロンブスのアメリカ到達", goro: "いよ(14)くに(92)燃える コロンブス", reading: "ころんぶすのあめりかとうたつ", summary: "スペイン女王イサベルの支援を受けたコロンブスが西回りで航海し、カリブ海の島々に到達。同年にレコンキスタも完了しました。" },
+        { id: 110, year: 1498, isBC: false, era: "early_modern", event: "ヴァスコ・ダ・ガマのインド到達", goro: "いよ(14)くば(98)る ガマのインド到達", reading: "ゔぁすこだかまのいんどとうたつ", summary: "ポルトガルのヴァスコ＝ダ＝ガマが喜望峰を回ってインドのカリカットに到達し、香辛料貿易のインド航路を開拓しました。" },
+        { id: 111, year: 1517, isBC: false, era: "early_modern", event: "宗教改革の開始（ルター）", goro: "いご(15)いな(17)と 宗教改革", reading: "しゅうきょうかいかくのかいし るたー", summary: "修道士ルターが贖宥状（免罪符）の販売を批判する「九十五カ条の論題」を発表し、宗教改革が始まりました。" },
+        { id: 112, year: 1521, isBC: false, era: "early_modern", event: "コルテスのアステカ征服", goro: "いご(15)つ(2)い(1)に アステカ征服", reading: "こるてすのあすてかせいふく", summary: "スペインの征服者コルテスが火器や病原菌の流行に乗じてメキシコ高原のアステカ王国を滅ぼし、新大陸の植民地化を進めました。" },
+        { id: 113, year: 1526, isBC: false, era: "early_modern", event: "ムガル帝国建国（バーブル）", goro: "い(1)ご(5)ふろ(26)入る ムガル帝国", reading: "むがるていこくけんこく ばーぶる", summary: "ティムールの子孫バーブルがパーニーパットの戦いでロディー朝を破り、北インドにイスラム系のムガル帝国を建国しました。" },
+        { id: 114, year: 1529, isBC: false, era: "early_modern", event: "第1次ウィーン包囲", goro: "いご(15)にく(29)い 第1次ウィーン包囲", reading: "だいいちじうぃーんほうい", summary: "オスマン帝国のスレイマン1世がハプスブルク家の拠点ウィーンを包囲。攻略は失敗しましたが、欧州に大きな脅威を与えました。" },
+        { id: 115, year: 1534, isBC: false, era: "early_modern", event: "首長法（イギリス）", goro: "いご(15)さし(34)ず受けぬ 首長法", reading: "しゅちょうほう へんりはっせい", summary: "離婚問題で教皇と対立したヘンリ8世が制定。国王をイギリス国教会の首長とし、ローマ教会から独立しました。" },
+        { id: 116, year: 1538, isBC: false, era: "early_modern", event: "プレヴェザの海戦", goro: "いご(15)さや(38)む プレヴェザの海戦", reading: "ぷれゔぇざのかいせん", summary: "スレイマン1世時代のオスマン海軍がスペイン・ヴェネツィアらのキリスト教連合艦隊を破り、東地中海の制海権を握りました。" },
+        { id: 117, year: 1545, isBC: false, era: "early_modern", event: "トリエント公会議", goro: "いご(15)しご(45)う トリエント公会議", reading: "とりえんとこうかいぎ", summary: "プロテスタントの広がりに対し、カトリック側が開いた対抗宗教改革の会議。教義の再確認と教会内部の綱紀粛正を行いました。" },
+        { id: 118, year: 1555, isBC: false, era: "early_modern", event: "アウクスブルクの宗教和議", goro: "いご(15)ここ(55)に ルター派認める", reading: "あうくすぶるくのしゅうきょうわぎ", summary: "ドイツの領邦君主と都市にルター派の信仰選択の自由を認めた和議。ただしカルヴァン派や個人の選択自由は認められませんでした。" },
+        { id: 119, year: 1571, isBC: false, era: "early_modern", event: "レパントの海戦", goro: "いご(15)な(7)い(1) レパントの海戦", reading: "れぱんとのかいせん", summary: "スペイン・ヴェネツィア・ローマ教皇の連合艦隊がオスマン海軍を破り、地中海でのオスマン帝国の勢いを食い止めました。" },
+        { id: 120, year: 1581, isBC: false, era: "early_modern", event: "ネーデルラント独立宣言", goro: "いご(15)はい(81)宣言 ネーデルラント独立", reading: "ねーでるらんとどくりつせんげん", summary: "スペイン王フェリペ2世の圧政に抵抗していた北部7州が独立を宣言し、後のオランダ共和国として発展しました。" },
+        { id: 121, year: 1588, isBC: false, era: "early_modern", event: "アルマダの海戦（無敵艦隊敗北）", goro: "いご(15)はば(88)む 無敵艦隊敗北", reading: "あるまだのかいせん むてきかんたい", summary: "エリザベス1世のイングランド艦隊がスペインの無敵艦隊を破り、イギリスの制海権と海洋発展の時代が始まりました。" },
+        { id: 122, year: 1592, isBC: false, era: "early_modern", event: "豊臣秀吉の朝鮮出兵（文禄の役）", goro: "いご(15)くに(92)乱れ 朝鮮出兵", reading: "とよとみひでよしのちょうせんしゅっぺい", summary: "日本の豊臣秀吉が明の征服をめざして朝鮮へ出兵。明の援軍や朝鮮水軍（李舜臣）の抵抗で長期化し、明の国力低下にもつながりました。" },
+        { id: 123, year: 1598, isBC: false, era: "early_modern", event: "ナントの勅令", goro: "いご(15)くや(98)まず ナントの勅令", reading: "なんとのちょくれい ゆぐのー", summary: "フランス王アンリ4世がユグノー（カルヴァン派）に信仰と政治上の権利を認め、約36年続いた宗教内乱（ユグノー戦争）を終結させました。" },
+        { id: 124, year: 1600, isBC: false, era: "early_modern", event: "イギリス東インド会社設立", goro: "いち(1)ろ(6)まるまる(00) 東インド会社", reading: "いぎりすひがしいんどがいしゃせつりつ", summary: "エリザベス1世から東インド貿易の独占権を与えられて設立。後のイギリスのインド植民地支配の拠点となりました。" },
+        { id: 125, year: 1614, isBC: false, era: "early_modern", event: "フランス三部会停止", goro: "いろ(16)いよ(14)効かぬ 三部会停止", reading: "ふらんすさんぶかいていし", summary: "ルイ13世の摂政期に招集されたのを最後に、フランス革命直前の1789年まで約175年間、三部会は一度も開かれませんでした。" },
+        { id: 126, year: 1616, isBC: false, era: "early_modern", event: "後金建国（ヌルハチ）", goro: "いろ(16)いろ(16)苦労して 後金建国", reading: "こうきんけんこく ぬるはち", summary: "女真族のヌルハチが八旗の軍制を整えて満洲を統一し、後金（後の清）を建国して明との戦いを始めました。" },
+        { id: 127, year: 1618, isBC: false, era: "early_modern", event: "三十年戦争開始", goro: "いろ(16)いや(18)な 三十年戦争", reading: "さんじゅうねんせんそうかいし", summary: "ドイツを舞台に新旧両派と周辺諸国が入り乱れて戦った最後の宗教戦争。ドイツの国土と人口が甚大な被害を受けました。" },
+        { id: 128, year: 1644, isBC: false, era: "early_modern", event: "明王朝滅亡", goro: "ひろ(16)し(4)し(4)た 明王朝滅亡", reading: "みんおうちょうめつぼう", summary: "李自成の農民反乱軍が北京を陥落させ明が滅亡。直後に山海関を越えた清軍が李自成を追い、中国全土の支配を始めました。" },
+        { id: 129, year: 1648, isBC: false, era: "early_modern", event: "ウェストファリア条約", goro: "いろ(16)よや(48)く ウェストファリア条約", reading: "うぇすとふぁりあじょうやく", summary: "三十年戦争の講和条約。ドイツ領邦の主権を承認し、オランダ・スイスの独立が確定した近代国際法秩序の出発点です。" },
+        { id: 130, year: 1649, isBC: false, era: "early_modern", event: "イギリス共和政の成立", goro: "ひろ(16)よく(49)ばる イギリス共和政", reading: "いぎりすきょうわせいのせいりつ", summary: "ピューリタン革命で議会派のクロムウェルが国王チャールズ1世を処刑し、国王と上院を廃止して共和政（コモンウェルス）を始めました。" },
+        { id: 131, year: 1661, isBC: false, era: "early_modern", event: "ルイ14世の親政開始", goro: "ひ(1)ろ(6)む(6)い(1) ルイ14世親政", reading: "るいじゅうよんせいのしんせいかいし", summary: "宰相マザランの死後、ルイ14世が自ら政治を執る親政を開始。ヴェルサイユ宮殿を造営し、フランス絶対王政の絶頂期を築きました。" },
+        { id: 132, year: 1673, isBC: false, era: "early_modern", event: "三藩の乱", goro: "ひろ(16)なみ(73)だ 三藩の乱", reading: "さんぱんのらん こうきてい", summary: "清の康熙帝による華南三藩（呉三桂ら）の廃止命令に対する大規模反乱。8年後に鎮圧され、清の中国支配が安定しました。" },
+        { id: 133, year: 1673, isBC: false, era: "early_modern", event: "審査法（イギリス）", goro: "ひろ(16)なみ(73)だ 審査法", reading: "しんさほう いぎりす", summary: "チャールズ2世のカトリック化政策に対抗し、イングランド議会が非国教徒（カトリック等）の公職就任を禁じた法律です。" },
+        { id: 134, year: 1688, isBC: false, era: "early_modern", event: "名誉革命", goro: "ひろ(16)ば(8)ば(8)っと 名誉革命", reading: "めいよかくめい", summary: "議会がジェームズ2世を追放し、ウィリアム3世とメアリ2世を無血で迎えた革命。翌年の権利の章典により立憲君主政が確立しました。" },
+        { id: 135, year: 1689, isBC: false, era: "early_modern", event: "ネルチンスク条約", goro: "いち(1)ろ(6)ばく(89)しん ネルチンスク条約", reading: "ねるちんすくじょうやく", summary: "清（康熙帝）とロシア（ピョートル大帝）が外興安嶺などを国境と定めた条約。清が外国と結んだ初の対等な近代的条約です。" },
+        { id: 136, year: 1699, isBC: false, era: "early_modern", event: "カルロヴィッツ条約", goro: "ひろ(16)くく(99)った カルロヴィッツ条約", reading: "かるろゔぃっつじょうやく", summary: "第2次ウィーン包囲後の戦争を終わらせた条約。オスマン帝国がハンガリーなどをオーストリアへ譲り、衰退が鮮明になりました。" },
+        { id: 137, year: 1700, isBC: false, era: "early_modern", event: "北方戦争開始", goro: "いな(17)まる(00) 北方戦争", reading: "ほっぽうせんそうかいし", summary: "バルト海の覇権をめぐりロシアのピョートル大帝とスウェーデンのカール12世が争った戦争。ロシアが「西欧への窓」を獲得しました。" },
+        { id: 138, year: 1701, isBC: false, era: "early_modern", event: "スペイン継承戦争開始", goro: "ひなん(17)おい(01) スペイン継承戦争", reading: "すぺいんけいしょうせんそう", summary: "ルイ14世の孫がスペイン王を継ぐことに反対し、イギリス・オーストリアなど大同盟軍がフランスと戦った大規模な戦争です。" },
+        { id: 139, year: 1713, isBC: false, era: "early_modern", event: "ユトレヒト条約", goro: "いない(171)さ(3) ユトレヒト条約", reading: "ゆとれひとじょうやく", summary: "スペイン継承戦争の講和条約。イギリスがジブラルタルや奴隷貿易権（アシエント）を得て、植民地・海洋帝国として優位に立ちました。" },
+        { id: 140, year: 1714, isBC: false, era: "early_modern", event: "ハノーヴァー朝成立", goro: "いない(171)よ(4) ハノーヴァー朝", reading: "はのーゔぁーちょうせいりつ", summary: "ステュアート朝断絶に伴い、ドイツからジョージ1世がイギリス王に即位。国王が英語に疎かったため責任内閣制が発達しました。" },
+        { id: 141, year: 1727, isBC: false, era: "early_modern", event: "キャフタ条約", goro: "ひとなつ(1727)の キャフタ条約", reading: "きゃふたじょうやく", summary: "清（雍正帝）とロシアがモンゴルとシベリアの国境を画定し、キャフタなどでの両国間の貿易ルールを取り決めた条約です。" },
+        { id: 142, year: 1740, isBC: false, era: "early_modern", event: "オーストリア継承戦争開始", goro: "ひなん(17)しれ(40) オーストリア継承戦争", reading: "おーすとりあけいしょうせんそう", summary: "マリア＝テレジアの即位に異議を唱えたプロイセン王フリードリヒ2世がシュレジェンを奪い、ヨーロッパ全土を巻き込んだ戦争です。" },
+        { id: 143, year: 1756, isBC: false, era: "early_modern", event: "七年戦争開始", goro: "ひな(17)ごろ(56) 七年戦争", reading: "しちねんせんそうかいし", summary: "シュレジェン奪回を狙うオーストリアとプロイセンが対立。外交革命により英・プロイセン陣営と仏・墺・露陣営が戦いました。" },
+        { id: 144, year: 1757, isBC: false, era: "early_modern", event: "プラッシーの戦い", goro: "ひな(17)こな(57)し プラッシーの戦い", reading: "ぷらっしーのたたかい", summary: "クライヴ率いるイギリス東インド会社軍がベンガル太守とフランスの連合軍を破り、イギリスのインド支配を決定づけました。" },
+        { id: 145, year: 1772, isBC: false, era: "early_modern", event: "第1回ポーランド分割", goro: "ひなん(17)なに(72)する 第1回ポーランド分割", reading: "だいいっかいぽーらんどぶんかつ", summary: "プロイセンの提案でロシア・オーストリア・プロイセンの3国がポーランドの領土の一部を分割して奪いました。" },
+        { id: 146, year: 1776, isBC: false, era: "early_modern", event: "アメリカ独立宣言", goro: "いい(17)なろ(76)うぜ アメリカ独立宣言", reading: "あめりかどくりつせんげん", summary: "トマス＝ジェファソンらが起草し、天賦人権・抵抗権・人民主権を掲げてイギリスからの北米13植民地の独立を宣言しました。" },
+
+        // === 近代〜現代（70問：1789〜1991） ===
+        { id: 147, year: 1789, isBC: false, era: "modern", event: "フランス革命開始", goro: "避難(17)爆発(89) フランス革命", reading: "ふらんすかくめいかいし", summary: "財政危機の中で三部会が開かれ、国民議会の結成やバスティーユ牢獄襲撃、人権宣言の採択へと続いた市民革命です。" },
+        { id: 148, year: 1793, isBC: false, era: "modern", event: "ルイ16世処刑", goro: "いなく(179)さ(3)びしい ルイ16世処刑", reading: "るいじゅうろくせいしょけい", summary: "国民公会で反逆罪に問われたルイ16世がギロチンで処刑されました。これに対し欧州諸国は第1回対仏大同盟を結成しました。" },
+        { id: 149, year: 1794, isBC: false, era: "modern", event: "テルミドールのクーデター", goro: "いなく(179)よ(4)いぞ テルミドール", reading: "てるみどーるのくーでたー", summary: "恐怖政治を進めたロベスピエールが失脚・処刑され、急進的なジャコバン派独裁が終わって穏健な総裁政府へと移行しました。" },
+        { id: 150, year: 1795, isBC: false, era: "modern", event: "第3回ポーランド分割", goro: "ひな(17)く(9)ご(5)え 第3回ポーランド分割", reading: "だいさんかいぽーらんどぶんかつ", summary: "ロシア・プロイセン・オーストリアによる3度目の分割で、ポーランドは地図上から完全に消滅しました。" },
+        { id: 151, year: 1799, isBC: false, era: "modern", event: "ブリュメール18日のクーデター", goro: "ひなん(17)くぐ(99)って ブリュメール18日", reading: "ぶりゅめーるじゅうはちにち", summary: "エジプトから帰国したナポレオンが総裁政府を倒し、統領政府を樹立して第一統領となり独裁権を握りました。" },
+        { id: 152, year: 1804, isBC: false, era: "modern", event: "ナポレオン皇帝即位", goro: "いば(18)れ(0)よ(4) 皇帝ナポレオン", reading: "なぽれおんこうていそくい", summary: "国民投票を経てナポレオンが皇帝に即位し第1帝政が開始。同年には近代法の模範となるナポレオン法典も公布されました。" },
+        { id: 153, year: 1806, isBC: false, era: "modern", event: "大陸封鎖令", goro: "いわ(18)お(0)む(6)し 大陸封鎖令", reading: "たいりくふうされい", summary: "トラファルガーの海戦敗北後、ナポレオンがヨーロッパ大陸諸国とイギリスとの貿易を禁じてイギリス経済を弱めようとした命令です。" },
+        { id: 154, year: 1812, isBC: false, era: "modern", event: "ナポレオンのロシア遠征", goro: "いわ(18)い(1)に(2) ロシア遠征", reading: "なぽれおんのろしあえんせい", summary: "大陸封鎖令を破ったロシアへ約60万の大軍で侵攻しましたが、焦土作戦と厳しい冬に阻まれて壊滅的な敗北を喫しました。" },
+        { id: 155, year: 1815, isBC: false, era: "modern", event: "ウィーン議定書", goro: "いや(18)い(1)ご(5)う ウィーン議定書", reading: "うぃーんぎていしょ", summary: "ナポレオン没落後のヨーロッパ秩序を、正統主義と勢力均衡の原則でフランス革命以前へ戻そうとした国際取り決めです。" },
+        { id: 156, year: 1823, isBC: false, era: "modern", event: "モンロー宣言", goro: "いや(18)に(2)み(3)る モンロー宣言", reading: "もんろーせんげん", summary: "アメリカ大統領モンローが欧州と南北アメリカの相互不干渉を主張し、神聖同盟によるラテンアメリカ干渉を牽制しました。" },
+        { id: 157, year: 1830, isBC: false, era: "modern", event: "フランス7月革命", goro: "いや(18)さ(3)れ(0) 7月革命", reading: "ふらんすしちがつかくめい", summary: "ブルボン朝シャルル10世の反動政治に反発してパリ市民が蜂起し、大資本家を基盤とするルイ＝フィリップの7月王政が誕生しました。" },
+        { id: 158, year: 1832, isBC: false, era: "modern", event: "イギリス第1回選挙法改正", goro: "いや(18)み(3)に(2)つく 第1回選挙法改正", reading: "いぎりすだいいっかいせんきょほうかいせい", summary: "腐敗選挙区が廃止され、産業資本家に選挙権が拡大しました。ただし労働者にはまだ選挙権がなくチャーティスト運動へつながりました。" },
+        { id: 159, year: 1840, isBC: false, era: "modern", event: "アヘン戦争開始", goro: "いわ(18)よ(4)お(0) アヘン戦争", reading: "あへんせんそうかいし", summary: "清の林則徐によるアヘン厳禁に反発しイギリスが開戦。敗れた清は南京条約で香港島割譲・開港などの不平等条約を結ばされました。" },
+        { id: 160, year: 1848, isBC: false, era: "modern", event: "フランス2月革命（1848年革命）", goro: "ひとは(18)し(48) 2月革命", reading: "ふらんすにがつかくめい", summary: "7月王政が倒れて第2共和政が樹立。この動きはウィーンやベルリンにも波及し、ウィーン体制が崩壊してメッテルニヒが失脚しました。" },
+        { id: 161, year: 1851, isBC: false, era: "modern", event: "太平天国の乱", goro: "ひとは(18)こい(51) 太平天国の乱", reading: "たいへいてんごくのらん", summary: "洪秀全がキリスト教の影響を受けた拝上帝会を率い、「滅満興漢」を掲げて南京に都を置いた大規模な農民反乱です。" },
+        { id: 162, year: 1853, isBC: false, era: "modern", event: "クリミア戦争開始", goro: "ひとは(18)こみ(53)合う クリミア戦争", reading: "くりみあせんそうかいし", summary: "南下政策をとるロシアに対し、オスマン帝国をイギリス・フランスなどが支援した戦争。ロシアが敗北し内政改革へと向かいました。" },
+        { id: 163, year: 1856, isBC: false, era: "modern", event: "アロー戦争開始", goro: "ひとは(18)ごろ(56) アロー戦争", reading: "あろーせんそうかいし", summary: "アロー号事件などを口実に英仏軍が清を攻撃。天津条約・北京条約が結ばれ、清の半植民地化が一層進みました。" },
+        { id: 164, year: 1857, isBC: false, era: "modern", event: "インド大反乱（シパーヒーの反乱）", goro: "ひとは(18)こな(57) シパーヒーの反乱", reading: "いんどだいはんらん しぱーひーのはんらん", summary: "東インド会社に雇われたインド人傭兵（シパーヒー）の反乱を契機に全国へ波及。鎮圧後、ムガル帝国が名実ともに滅亡しました。" },
+        { id: 165, year: 1861, isBC: false, era: "modern", event: "ロシア農奴解放令", goro: "いや(18)むい(61)みな 農奴解放令", reading: "ろしあのうどかいほうれい", summary: "クリミア戦争敗北後、皇帝アレクサンドル2世が農奴を身分的に解放した法令。ただし土地は有償で、農民の困窮は続きました。" },
+        { id: 166, year: 1861, isBC: false, era: "modern", event: "同治中興（清）", goro: "いや(18)むい(61)ず 同治中興", reading: "どうちちゅうこう", summary: "同治帝のもとで曾国藩や李鴻章ら漢人官僚が中心となり、洋務運動による軍備近代化や一時的な秩序回復を図りました。" },
+        { id: 167, year: 1863, isBC: false, era: "modern", event: "奴隷解放宣言（リンカーン）", goro: "ひとは(18)むさ(63)別 奴隷解放宣言", reading: "どれいかいほうせんげん りんかーん", summary: "南北戦争の最中、アメリカ大統領リンカーンが南部の反乱州における黒人奴隷の解放を宣言し、北部の大義を国内外に示しました。" },
+        { id: 168, year: 1864, isBC: false, era: "modern", event: "第1インターナショナル結成", goro: "ひとは(18)むし(64)できぬ 第1インター", reading: "だいいちいんたーなしょなるけっせい", summary: "ロンドンで結成された労働者の国際組織（国際労働者協会）。マルクスが指導的役割を果たし、社会主義運動に影響を与えました。" },
+        { id: 169, year: 1869, isBC: false, era: "modern", event: "スエズ運河開通", goro: "ひとは(18)むく(69) スエズ運河開通", reading: "すえずうんがかいつう", summary: "フランス人レセップスらの設計により地中海と紅海を結ぶ運河が開通。欧州〜インド間の航路が大幅に短縮されました。" },
+        { id: 170, year: 1870, isBC: false, era: "modern", event: "普仏戦争", goro: "ひは(18)なれ(70) 普仏戦争", reading: "ふふつせんそう", summary: "プロイセン首相ビスマルクがフランスを挑発して開戦。セダンでフランスが敗れて第2帝政が倒れ、翌年ドイツ帝国が成立しました。" },
+        { id: 171, year: 1877, isBC: false, era: "modern", event: "インド帝国成立", goro: "いや(18)なな(77)り インド帝国成立", reading: "いんどていこくせいりつ", summary: "イギリス女王ヴィクトリアがインド皇帝を兼ね、インドを直接統治するイギリス領インド帝国が正式に発足しました。" },
+        { id: 172, year: 1878, isBC: false, era: "modern", event: "ベルリン会議", goro: "いや(18)なや(78)く ベルリン会議", reading: "べるりんかいぎ", summary: "露土戦争後のバルカン問題をめぐり、ビスマルクの仲介で開かれた国際会議。ロシアの南下を抑え、欧州列強間の調整が行われました。" },
+        { id: 173, year: 1890, isBC: false, era: "modern", event: "ビスマルク辞職", goro: "やく(189)お(0)りる ビスマルク辞職", reading: "びすまるくじしょく", summary: "新皇帝ヴィルヘルム2世と対立し、ドイツ統一と巧妙な同盟外交を築いた宰相ビスマルクが辞職。以後ドイツは世界政策へ転換します。" },
+        { id: 174, year: 1894, isBC: false, era: "modern", event: "日清戦争", goro: "やく(189)し(4)ん 日清戦争", reading: "にっしんせんそう", summary: "朝鮮の支配権をめぐって日本と清が戦った戦争。日本が勝利して下関条約を結び、清の敗北で洋務運動の限界が明らかになりました。" },
+        { id: 175, year: 1898, isBC: false, era: "modern", event: "ファショダ事件", goro: "ひとは(18)くや(98)んだ ファショダ事件", reading: "ふぁしょだじけん", summary: "アフリカ縦断政策をとるイギリスと横断政策をとるフランスがスーダンで衝突。フランスの譲歩で回避され後の英仏協商へつながりました。" },
+        { id: 176, year: 1898, isBC: false, era: "modern", event: "戊戌の変法", goro: "いや(18)くや(98) 戊戌の変法", reading: "ぼじゅつのへんぽう", summary: "光緒帝のもとで康有為・梁啓超らが日本の明治維新を範とした近代化改革を試みましたが、西太后のクーデターで約100日で失敗しました。" },
+        { id: 177, year: 1899, isBC: false, era: "modern", event: "南阿戦争（ボーア戦争）", goro: "ひとは(18)くぐ(99)る 南阿戦争", reading: "なんあせんそう ぼーあせんそう", summary: "南アフリカの金・ダイヤモンド鉱山をめぐり、イギリスとオランダ系入植者（ブール人）が戦った帝国主義戦争です。" },
+        { id: 178, year: 1900, isBC: false, era: "modern", event: "義和団事件", goro: "いく(19)まる(00) 義和団事件", reading: "ぎわだんじけん", summary: "「扶清滅洋」を掲げる排外秘密結社が外国公使館を包囲。8カ国連合軍が鎮圧し、清は北京議定書で多額の賠償金を課されました。" },
+        { id: 179, year: 1902, isBC: false, era: "modern", event: "日英同盟", goro: "ひぐ(19)れに(02)結ぼう 日英同盟", reading: "にちえいどうめい", summary: "ロシアの南下に対抗するため、「光栄ある孤立」を捨てたイギリスと日本が結んだ軍事同盟です。" },
+        { id: 180, year: 1904, isBC: false, era: "modern", event: "英仏協商", goro: "いく(19)お(0)よ(4) 英仏協商", reading: "えいふつきょうしょう", summary: "ドイツの台頭に対抗し、イギリスとフランスがエジプトとモロッコの権益を相互承認して和解した協定です。" },
+        { id: 181, year: 1904, isBC: false, era: "modern", event: "日露戦争", goro: "いく(19)お(0)し(4)ても 日露戦争", reading: "にちろせんそう", summary: "満洲と朝鮮の権益をめぐって日本とロシアが戦った戦争。日本の勝利はアジア諸国の民族運動にも大きな刺激を与えました。" },
+        { id: 182, year: 1906, isBC: false, era: "modern", event: "インド国民会議カルカッタ大会", goro: "いく(19)おむ(06) カルカッタ大会", reading: "いんどこくみんかいぎかるかった", summary: "ベンガル分割令への抗議から、英貨排斥・スワデーシー（国産品愛用）・スワラージ（自治）・民族教育の4綱領を採択しました。" },
+        { id: 183, year: 1907, isBC: false, era: "modern", event: "英露協商", goro: "いく(19)おな(07) 英露協商", reading: "えいろきょうしょう", summary: "ペルシャ・アフガニスタン・チベットをめぐる英露の対立を調整。これにより英・仏・露の三国協商が形成されました。" },
+        { id: 184, year: 1911, isBC: false, era: "modern", event: "辛亥革命", goro: "とく(19)い(1)い(1)ち 辛亥革命", reading: "しんがいかくめい", summary: "武昌蜂起をきっかけに孫文らの革命運動が全国へ拡大。翌年、中華民国が成立して清が滅亡し、皇帝政治が終わりました。" },
+        { id: 185, year: 1914, isBC: false, era: "modern", event: "第1次世界大戦開戦", goro: "いく(19)いよ(14)いよ 第1次世界大戦", reading: "だいいちじせかいたいせん", summary: "サライェヴォ事件を契機に、三国協商（連合国）と三国同盟（同盟国）が衝突した史上初の総力戦です。" },
+        { id: 186, year: 1917, isBC: false, era: "modern", event: "ロシア革命", goro: "いく(19)いな(17) ロシア革命", reading: "ろしあかくめい", summary: "3月革命でロマノフ朝が倒れ、11月革命でレーニン率いるボリシェヴィキが史上初の社会主義政権（ソヴィエト政権）を樹立しました。" },
+        { id: 187, year: 1919, isBC: false, era: "modern", event: "パリ講和会議（ヴェルサイユ条約）", goro: "いく(19)いく(19) パリ講和会議", reading: "ぱりこうわかいぎ ゔぇるさいゆ", summary: "第1次世界大戦の戦後処理会議。ドイツに多額の賠償金などを課すヴェルサイユ条約が結ばれ、国際連盟の設立も決まりました。" },
+        { id: 188, year: 1921, isBC: false, era: "modern", event: "ワシントン会議", goro: "いく(19)にい(21) ワシントン会議", reading: "わしんとんかいぎ", summary: "アメリカ主導で開かれたアジア・太平洋地域の軍縮と権益調整会議。海軍軍縮条約・九カ国条約・四カ国条約が結ばれました。" },
+        { id: 189, year: 1922, isBC: false, era: "modern", event: "ローマ進軍（ムッソリーニ）", goro: "くに(192)に(2)つくそう ローマ進軍", reading: "ろーましんぐん むっそりーに", summary: "イタリアでファシスト党を率いるムッソリーニが政権を掌握し、ヨーロッパ初のファシズム独裁体制を築きました。" },
+        { id: 190, year: 1924, isBC: false, era: "modern", event: "第1次国共合作", goro: "いく(19)にし(24) 第1次国共合作", reading: "だいいちじこっきょうがっさく", summary: "孫文が「連ソ・容共・扶助工農」を掲げ、中国国民党と中国共産党が反軍閥・反帝国主義のため初めて提携しました。" },
+        { id: 191, year: 1925, isBC: false, era: "modern", event: "ロカルノ条約", goro: "いく(19)にご(25)う ロカルノ条約", reading: "ろかるのじょうやく", summary: "独・仏・白の西部国境の現状維持と平和的解決を約束した条約。これにより翌年、ドイツの国際連盟加盟が実現しました。" },
+        { id: 192, year: 1928, isBC: false, era: "modern", event: "不戦条約", goro: "いく(19)には(28) 不戦条約", reading: "ふせんじょうやく", summary: "フランスのブリアンとアメリカのケロッグの提唱でパリにて調印され、国際紛争の解決手段としての戦争を放棄しました。" },
+        { id: 193, year: 1929, isBC: false, era: "modern", event: "世界恐慌", goro: "いく(19)にく(29)い 世界恐慌", reading: "せかいきょうこう", summary: "ニューヨーク・ウォール街の株価大暴落（暗黒の木曜日）から全世界に広がった未曾有の大不況。ブロック経済やファシズム台頭の背景に。" },
+        { id: 194, year: 1931, isBC: false, era: "modern", event: "満州事変", goro: "いく(19)さい(31) 満州事変", reading: "まんしゅうじへん", summary: "関東軍が柳条湖事件を自作自演して満洲を占領。翌年に満洲国を建国し、日本は国際連盟脱退への道を進みました。" },
+        { id: 195, year: 1933, isBC: false, era: "modern", event: "ヒトラー政権成立", goro: "いく(19)さみ(33) ヒトラー政権", reading: "ひとらーせいけんせいりつ", summary: "恐慌で混乱したドイツでナチス党首ヒトラーが首相に就任。全権委任法により独裁体制を確立し、ヴェルサイユ体制を破棄しました。" },
+        { id: 196, year: 1934, isBC: false, era: "modern", event: "中国共産党の長征開始", goro: "いく(19)さき(34)知れぬ 長征開始", reading: "ちゅうごくきょうさんとうのちょうせい", summary: "国民政府（蔣介石）の包囲攻撃を受けた紅軍が瑞金を脱出し、延安まで約1万2500kmを大移動。この過程で毛沢東の指導権が確立しました。" },
+        { id: 197, year: 1936, isBC: false, era: "modern", event: "西安事件", goro: "いく(19)さむ(36)い 西安事件", reading: "せいあんじけん", summary: "張学良らが蔣介石を軟禁し、内戦停止と一致抗日を要求した事件。翌年の第2次国共合作・抗日民族統一戦線へとつながりました。" },
+        { id: 198, year: 1937, isBC: false, era: "modern", event: "日中戦争開始", goro: "いく(19)さな(37)がびく 日中戦争", reading: "にっちゅうせんそうかいし", summary: "北京郊外の盧溝橋事件をきっかけに日本と中国の全面戦争が勃発。第2次世界大戦終結まで8年間に及ぶ長期戦となりました。" },
+        { id: 199, year: 1938, isBC: false, era: "modern", event: "ミュンヘン会談", goro: "いく(19)さや(38) ミュンヘン会談", reading: "みゅんへんかいだん", summary: "英・仏・独・伊の首脳が集まり、チェコスロヴァキアのズデーテン地方をドイツへ割譲させた宥和政策の象徴的会議です。" },
+        { id: 200, year: 1939, isBC: false, era: "modern", event: "第2次世界大戦開戦", goro: "いく(19)さく(39) 第2次世界大戦", reading: "だいにじせかいたいせん", summary: "独ソ不可侵条約直後にドイツがポーランドへ侵攻し、イギリス・フランスがドイツに宣戦布告して開戦しました。" },
+        { id: 201, year: 1941, isBC: false, era: "modern", event: "独ソ戦／太平洋戦争開戦", goro: "いく(19)よい(41) 独ソ戦・太平洋戦争", reading: "どくそせん たいへいようせんそう", summary: "6月にドイツがソ連に侵攻して独ソ戦が始まり、12月には日本が真珠湾を攻撃して太平洋戦争が開戦、世界規模の大戦となりました。" },
+        { id: 202, year: 1943, isBC: false, era: "modern", event: "カイロ宣言（カイロ会談）", goro: "いく(19)よみ(43) カイロ宣言", reading: "かいろせんげん かいろかいだん", summary: "米ローズヴェルト・英チャーチル・中蔣介石が会談し、日本の無条件降伏・満洲や台湾の返還・朝鮮の独立を約束しました。" },
+        { id: 203, year: 1945, isBC: false, era: "modern", event: "第2次世界大戦終戦（日本降伏）", goro: "いく(19)よご(45) 日本降伏・終戦", reading: "だいにじせかいたいせんしゅうせん", summary: "5月にドイツ、8月に日本がポツダム宣言を受諾して無条件降伏。第2次世界大戦が終結し、同年10月に国際連合が発足しました。" },
+        { id: 204, year: 1947, isBC: false, era: "modern", event: "トルーマン・ドクトリン", goro: "いく(19)よな(47) トルーマン・ドクトリン", reading: "とるーまんどくとりん", summary: "アメリカ大統領トルーマンがソ連の拡大を防ぐ「封じ込め政策」を表明し、東西冷戦が本格化しました。" },
+        { id: 205, year: 1948, isBC: false, era: "modern", event: "イスラエル建国", goro: "いく(19)よや(48) イスラエル建国", reading: "いすらえるけんこく", summary: "国連のパレスチナ分割決議を受けてユダヤ人国家イスラエルが独立宣言。直後にアラブ諸国と第1次中東戦争が勃発しました。" },
+        { id: 206, year: 1950, isBC: false, era: "modern", event: "朝鮮戦争開戦", goro: "いく(19)ごれ(50) 朝鮮戦争", reading: "ちょうせんせんそうかいし", summary: "38度線を越えて北朝鮮軍が南下し、国連軍（米軍主力）と中国義勇軍も参戦した冷戦下の熱戦。1953年に休戦協定が結ばれました。" },
+        { id: 207, year: 1955, isBC: false, era: "modern", event: "バンドン会議（アジア・アフリカ会議）", goro: "いく(19)ごご(55) バンドン会議", reading: "ばんどんかいぎ", summary: "インドネシアのバンドンに29カ国が集まり、平和十原則を採択。東西どちらにも属さない非同盟主義・第三世界が台頭しました。" },
+        { id: 208, year: 1960, isBC: false, era: "modern", event: "アフリカの年（17カ国独立）", goro: "いく(19)むお(60) アフリカの年", reading: "あふりかのとし", summary: "ナイジェリアやコンゴなどアフリカで17もの植民地が一気に独立を達成した年で、脱植民地化の象徴とされています。" },
+        { id: 209, year: 1962, isBC: false, era: "modern", event: "キューバ危機", goro: "いく(19)むに(62) キューバ危機", reading: "きゅーばきき", summary: "ソ連のキューバへのミサイル基地建設に対し米ケネディ政権が海上封鎖。核戦争寸前まで緊迫しましたが、交渉で撤去に合意しました。" },
+        { id: 210, year: 1965, isBC: false, era: "modern", event: "ベトナム戦争（北爆開始）", goro: "いく(19)むご(65) ベトナム戦争", reading: "べとなむせんそう", summary: "アメリカが北ベトナムへの大規模な爆撃（北爆）を開始し、全面介入へ拡大。1973年のパリ和平協定で米軍が撤退しました。" },
+        { id: 211, year: 1967, isBC: false, era: "modern", event: "EC（欧州共同体）発足", goro: "いく(19)むな(67) EC発足", reading: "いーしー おうしゅうきょうどうたい", summary: "EEC・ECSC・EURATOMの3組織が統合されて発足。ヨーロッパの経済・政治統合を大きく前進させ、後のEUの母体となりました。" },
+        { id: 212, year: 1972, isBC: false, era: "modern", event: "ニクソン訪中", goro: "いく(19)なに(72) ニクソン訪中", reading: "にくそんほうちゅう", summary: "米大統領ニクソンが中華人民共和国を電撃訪問して毛沢東・周恩来と会談し、米中関係改善と東西緊張緩和（デタント）が進みました。" },
+        { id: 213, year: 1973, isBC: false, era: "modern", event: "第4次中東戦争（石油危機）", goro: "いく(19)なみ(73) 第4次中東戦争", reading: "だいよじちゅうとうせんそう せきゆきき", summary: "エジプト・シリアがイスラエルを攻撃。アラブ産油国が石油戦略を発動したため、原油価格が高騰する第1次石油危機が起きました。" },
+        { id: 214, year: 1985, isBC: false, era: "modern", event: "ペレストロイカ（ゴルバチョフ）", goro: "いく(19)やご(85) ペレストロイカ", reading: "ぺれすとろいか ごるばちょふ", summary: "ソ連の書記長ゴルバチョフが経済・政治の立て直し（ペレストロイカ）と情報公開（グラスノスチ）を進め、新思考外交を展開しました。" },
+        { id: 215, year: 1989, isBC: false, era: "modern", event: "ベルリンの壁崩壊", goro: "いく(19)やく(89) ベルリンの壁崩壊", reading: "べるりんのかべほうかい", summary: "東欧民主化の波の中で東西ベルリンを隔てていた壁が崩壊。翌年のドイツ再統一とマルタ会談での冷戦終結宣言を象徴する出来事です。" },
+        { id: 216, year: 1991, isBC: false, era: "modern", event: "ソ連崩壊", goro: "いく(19)くい(91) ソ連崩壊", reading: "それんほうかい", summary: "バルト三国などの独立とゴルバチョフ辞任により、1922年から続いたソヴィエト社会主義共和国連邦が解体されました。" }
+      ];
+
+      function classifyRegion(item) {
+        var text = (item.event || "") + " " + (item.goro || "");
+        if (/周|東遷|戦国時代|秦|前漢|後漢|武帝|光武帝|黄巾|三国|西晋|北魏|華北|隋|煬帝|唐|玄宗|安史|両税法|黄巣|北宋|南宋|王安石|澶淵|契丹|金|女真|モンゴル|チンギス|元|明|朱元璋|永楽帝|靖難|土木堡|後金|ヌルハチ|三藩|キャフタ|アヘン|太平天国|同治中興|アロー|日清|戊戌|義和団|日露|辛亥|国共|満州事変|長征|西安事件|日中|ニクソン訪中|朝鮮|新羅|白村江|李氏朝鮮/.test(text)) {
+          return "east_asia";
+        }
+        if (/イスラエル|アッシリア|バビロン|ペルシャ|アケメネス|ササン|ホスロー|マウリア|グプタ|カニシカ|ヒジュラ|ニハーヴァンド|ウマイヤ|アラブ|タラス|ファーティマ|ブワイフ|ガズナ|セルジューク|バグダード|オスマン|アンカラ|ウィーン包囲|プレヴェザ|レパント|ムガル|バーブル|プラッシー|シパーヒー|インド帝国|カルカッタ|バンドン|中東|石油/.test(text)) {
+          return "west_asia_india";
+        }
+        return "europe_other";
+      }
+
+      function assignEra(year, isBC) {
+        if (isBC || year <= 550) return "ancient";
+        if (year <= 1454) return "medieval";
+        if (year <= 1776) return "early_modern";
+        return "modern";
+      }
+
+      function getSortKey(item) {
+        return item.isBC ? -item.year : item.year;
+      }
+
+      function formatYear(year, isBC) {
+        return (isBC ? "BC" : "") + String(year);
+      }
+
+      function shuffle(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function safeReadJson(key, fallback) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return (parsed !== null && parsed !== undefined) ? parsed : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      function safeRemoveKey(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function normalizeSearch(str) {
+        return String(str || "")
+          .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (s) {
+            return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+          })
+          .replace(/[\u30a1-\u30f6]/g, function (s) {
+            return String.fromCharCode(s.charCodeAt(0) - 0x60);
+          })
+          .toLowerCase()
+          .replace(/[\s・＝=／/（）()「」『』、。,.・\-ー〜～]/g, "");
+      }
+
+      // Instant response button helper preventing ghost clicks/double firing
+      function bindFastTap(el, handler) {
+        if (!el) return;
+        var lastPointerTime = 0;
+
+        function clearPressed() {
+          el.classList.remove("is-pressed");
+        }
+
+        if (window.PointerEvent) {
+          el.addEventListener("pointerdown", function (e) {
+            if (e.button !== undefined && e.button !== 0) return;
+            if (el.disabled) return;
+            lastPointerTime = Date.now();
+            el.classList.add("is-pressed");
+            setTimeout(clearPressed, 110);
+            handler(e);
+          });
+          el.addEventListener("pointerup", clearPressed);
+          el.addEventListener("pointercancel", clearPressed);
+          el.addEventListener("pointerleave", clearPressed);
+        } else {
+          el.addEventListener("touchstart", function (e) {
+            if (el.disabled) return;
+            lastPointerTime = Date.now();
+            el.classList.add("is-pressed");
+            setTimeout(clearPressed, 110);
+            handler(e);
+          }, { passive: true });
+        }
+
+        el.addEventListener("click", function (e) {
+          if (el.disabled) return;
+          if (Date.now() - lastPointerTime < 450) {
+            e.preventDefault();
+            return;
+          }
+          el.classList.add("is-pressed");
+          setTimeout(clearPressed, 110);
+          handler(e);
+        });
+      }
+
+      // Strict double-tap & pinch zoom prevention (allow focus inside inputs)
+      try {
+        var lastTouchEnd = 0;
+        document.addEventListener("touchend", function (e) {
+          var t = e.target;
+          if (t && t.closest && t.closest("input, textarea, select")) return;
+          var now = Date.now();
+          if (now - lastTouchEnd <= 300 && e.cancelable) {
+            e.preventDefault();
+          }
+          lastTouchEnd = now;
+        }, { passive: false });
+        document.addEventListener("dblclick", function (e) {
+          var t = e.target;
+          if (t && t.closest && t.closest("input, textarea, select")) return;
+          if (e.cancelable) e.preventDefault();
+        }, { passive: false });
+        document.addEventListener("gesturestart", function (e) {
+          if (e.cancelable) e.preventDefault();
+        }, { passive: false });
+      } catch (e) {}
+
+      for (var bi = 0; bi < BASE_DATA.length; bi++) {
+        BASE_DATA[bi].region = classifyRegion(BASE_DATA[bi]);
+        BASE_DATA[bi].isCustom = false;
+      }
+
+      function init() {
+        var customItems = [];
+        var rawCustom = safeReadJson(CUSTOM_KEY, []);
+        if (Array.isArray(rawCustom)) {
+          for (var ci = 0; ci < rawCustom.length; ci++) {
+            var c = rawCustom[ci];
+            if (!c || typeof c !== "object") continue;
+            var yr = parseInt(c.year, 10);
+            var ev = typeof c.event === "string" ? c.event.trim() : "";
+            if (!yr || yr < 1 || !ev) continue;
+            var isBC = Boolean(c.isBC);
+            var reg = REGION_LABELS[c.region] && c.region !== "all" ? c.region : "europe_other";
+            customItems.push({
+              id: typeof c.id === "string" && c.id ? c.id : ("custom_" + Date.now() + "_" + ci),
+              year: yr,
+              isBC: isBC,
+              era: assignEra(yr, isBC),
+              region: reg,
+              event: ev,
+              goro: typeof c.goro === "string" ? c.goro.trim() : "",
+              reading: typeof c.reading === "string" ? c.reading.trim() : "",
+              summary: typeof c.summary === "string" ? c.summary.trim() : "",
+              isCustom: true
+            });
+          }
+        }
+
+        var DATA = [];
+        var DATA_MAP = {};
+
+        function rebuildMasterData() {
+          var list = BASE_DATA.concat(customItems);
+          list.sort(function (a, b) {
+            var d = getSortKey(a) - getSortKey(b);
+            if (d !== 0) return d;
+            if (a.isCustom !== b.isCustom) return a.isCustom ? 1 : -1;
+            return String(a.id).localeCompare(String(b.id));
+          });
+          DATA = list;
+          DATA_MAP = {};
+          for (var i = 0; i < DATA.length; i++) {
+            DATA_MAP[String(DATA[i].id)] = DATA[i];
+          }
+        }
+
+        rebuildMasterData();
+
+        var saved = safeReadJson(STATE_KEY, null);
+        if (saved && typeof saved !== "object") saved = null;
+
+        var state = {
+          view: "home",
+          mode: (saved && MODE_LABELS[saved.mode]) ? saved.mode : "keypad",
+          era: (saved && ERA_LABELS[saved.era]) ? saved.era : "all",
+          region: (saved && REGION_LABELS[saved.region]) ? saved.region : "all",
+          order: (saved && (saved.order === "seq" || saved.order === "rand")) ? saved.order : "seq",
+          showMnemonicHint: Boolean(saved && saved.showMnemonicHint),
+          bookmarkIds: (saved && Array.isArray(saved.bookmarkIds))
+            ? saved.bookmarkIds.map(String).filter(function (id) { return Boolean(DATA_MAP[id]); })
+            : [],
+          deck: [],
+          currentIndex: (saved && Number.isInteger(saved.currentIndex) && saved.currentIndex >= 0) ? saved.currentIndex : 0,
+          correctCount: (saved && Number.isInteger(saved.correctCount) && saved.correctCount >= 0) ? saved.correctCount : 0,
+          answeredCount: (saved && Number.isInteger(saved.answeredCount) && saved.answeredCount >= 0) ? saved.answeredCount : 0,
+          currentAnswered: false,
+          inputValue: "",
+          inputIsBC: false,
+          currentChoices: [],
+          customFormIsBC: false,
+          editingCustomId: null
+        };
+
+        if (saved && Array.isArray(saved.deckIds) && saved.deckIds.length > 0) {
+          var restored = saved.deckIds
+            .map(function (id) { return DATA_MAP[String(id)]; })
+            .filter(function (item) { return Boolean(item); });
+          if (restored.length > 0) {
+            state.deck = restored;
+            if (state.currentIndex > state.deck.length) state.currentIndex = state.deck.length;
+          }
+        }
+
+        var el = {
+          homeView: document.getElementById("homeView"),
+          quizView: document.getElementById("quizView"),
+          saveBadge: document.getElementById("saveBadge"),
+          homeScoreVal: document.getElementById("homeScoreVal"),
+          homeBookmarkVal: document.getElementById("homeBookmarkVal"),
+          homeTotalVal: document.getElementById("homeTotalVal"),
+          modeGrid: document.getElementById("modeGrid"),
+          reviewModeDesc: document.getElementById("reviewModeDesc"),
+          homeGoroToggleBtn: document.getElementById("homeGoroToggleBtn"),
+          eraFilters: document.getElementById("eraFilters"),
+          regionFilters: document.getElementById("regionFilters"),
+          orderSeqBtn: document.getElementById("orderSeqBtn"),
+          orderRandBtn: document.getElementById("orderRandBtn"),
+          startQuizBtn: document.getElementById("startQuizBtn"),
+          resumeQuizBtn: document.getElementById("resumeQuizBtn"),
+          openSearchBtn: document.getElementById("openSearchBtn"),
+          openBookmarkBtn: document.getElementById("openBookmarkBtn"),
+          openCustomBtn: document.getElementById("openCustomBtn"),
+          resetProgressBtn: document.getElementById("resetProgressBtn"),
+
+          backHomeBtn: document.getElementById("backHomeBtn"),
+          quizProgressText: document.getElementById("quizProgressText"),
+          quizGoroToggleBtn: document.getElementById("quizGoroToggleBtn"),
+          progressFill: document.getElementById("progressFill"),
+          quizBody: document.getElementById("quizBody"),
+          eraBadge: document.getElementById("eraBadge"),
+          modeBadge: document.getElementById("modeBadge"),
+          customBadge: document.getElementById("customBadge"),
+          sameYearHint: document.getElementById("sameYearHint"),
+          bookmarkToggleBtn: document.getElementById("bookmarkToggleBtn"),
+          questionText: document.getElementById("questionText"),
+          mnemonicHintBox: document.getElementById("mnemonicHintBox"),
+          inputArea: document.getElementById("inputArea"),
+          bcBadgeBtn: document.getElementById("bcBadgeBtn"),
+          yearInput: document.getElementById("yearInput"),
+          keypad: document.getElementById("keypad"),
+          keyActions: document.getElementById("keyActions"),
+          keyBcBtn: document.getElementById("keyBcBtn"),
+          showAnswerBtn: document.getElementById("showAnswerBtn"),
+          choiceArea: document.getElementById("choiceArea"),
+          resultBox: document.getElementById("resultBox"),
+          resultJudge: document.getElementById("resultJudge"),
+          resultAnswer: document.getElementById("resultAnswer"),
+          goroText: document.getElementById("goroText"),
+          summaryBox: document.getElementById("summaryBox"),
+          sameYearNote: document.getElementById("sameYearNote"),
+          nextBtn: document.getElementById("nextBtn"),
+          finishBox: document.getElementById("finishBox"),
+          finishTitle: document.getElementById("finishTitle"),
+          finishScore: document.getElementById("finishScore"),
+          retryBtn: document.getElementById("retryBtn"),
+          reviewBookmarkBtn: document.getElementById("reviewBookmarkBtn"),
+          finishOpenBookmarkBtn: document.getElementById("finishOpenBookmarkBtn"),
+          finishHomeBtn: document.getElementById("finishHomeBtn"),
+
+          bookmarkOverlay: document.getElementById("bookmarkOverlay"),
+          bookmarkModalTitle: document.getElementById("bookmarkModalTitle"),
+          closeBookmarkBtn: document.getElementById("closeBookmarkBtn"),
+          startBookmarkReviewTopBtn: document.getElementById("startBookmarkReviewTopBtn"),
+          startBookmarkReviewBottomBtn: document.getElementById("startBookmarkReviewBottomBtn"),
+          bookmarkList: document.getElementById("bookmarkList"),
+
+          searchOverlay: document.getElementById("searchOverlay"),
+          closeSearchBtn: document.getElementById("closeSearchBtn"),
+          searchInput: document.getElementById("searchInput"),
+          clearSearchBtn: document.getElementById("clearSearchBtn"),
+          searchSuggestions: document.getElementById("searchSuggestions"),
+          searchMeta: document.getElementById("searchMeta"),
+          searchResults: document.getElementById("searchResults"),
+
+          customOverlay: document.getElementById("customOverlay"),
+          closeCustomBtn: document.getElementById("closeCustomBtn"),
+          customForm: document.getElementById("customForm"),
+          customFormHeading: document.getElementById("customFormHeading"),
+          customBcBtn: document.getElementById("customBcBtn"),
+          customYearInput: document.getElementById("customYearInput"),
+          customEventInput: document.getElementById("customEventInput"),
+          customGoroInput: document.getElementById("customGoroInput"),
+          customSummaryInput: document.getElementById("customSummaryInput"),
+          customReadingInput: document.getElementById("customReadingInput"),
+          customRegionSelect: document.getElementById("customRegionSelect"),
+          customFormMsg: document.getElementById("customFormMsg"),
+          customSubmitBtn: document.getElementById("customSubmitBtn"),
+          customCancelBtn: document.getElementById("customCancelBtn"),
+          customListTitle: document.getElementById("customListTitle"),
+          customCountLabel: document.getElementById("customCountLabel"),
+          customList: document.getElementById("customList")
+        };
+
+        function persist() {
+          safeWriteJson(STATE_KEY, {
+            mode: state.mode,
+            era: state.era,
+            region: state.region,
+            order: state.order,
+            showMnemonicHint: state.showMnemonicHint,
+            bookmarkIds: state.bookmarkIds,
+            deckIds: state.deck.map(function (d) { return String(d.id); }),
+            currentIndex: state.currentIndex,
+            correctCount: state.correctCount,
+            answeredCount: state.answeredCount
+          });
+        }
+
+        function showSaveBadge(text) {
+          el.saveBadge.textContent = text;
+          el.saveBadge.classList.add("show");
+        }
+
+        function isBookmarked(id) {
+          return state.bookmarkIds.indexOf(String(id)) !== -1;
+        }
+
+        function syncBookmarkButton(item) {
+          if (!item) return;
+          var active = isBookmarked(item.id);
+          el.bookmarkToggleBtn.textContent = active ? "★ ブックマーク済" : "☆ ブックマーク";
+          el.bookmarkToggleBtn.classList.toggle("active", active);
+          el.bookmarkToggleBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+
+        function toggleBookmark(id) {
+          var idStr = String(id);
+          if (!DATA_MAP[idStr]) return;
+          var idx = state.bookmarkIds.indexOf(idStr);
+          if (idx === -1) {
+            state.bookmarkIds.push(idStr);
+          } else {
+            state.bookmarkIds.splice(idx, 1);
+          }
+          persist();
+          showSaveBadge("自動保存済");
+
+          var curItem = state.deck[state.currentIndex];
+          if (curItem && String(curItem.id) === idStr) {
+            syncBookmarkButton(curItem);
+          }
+          if (el.bookmarkOverlay.classList.contains("open")) {
+            renderBookmarkList();
+          }
+          syncHome();
+        }
+
+        function syncGoroToggles() {
+          el.homeGoroToggleBtn.textContent = state.showMnemonicHint ? "ON" : "OFF";
+          el.homeGoroToggleBtn.classList.toggle("on", state.showMnemonicHint);
+          el.quizGoroToggleBtn.textContent = state.showMnemonicHint ? "語呂: ON" : "語呂: OFF";
+          el.quizGoroToggleBtn.classList.toggle("on", state.showMnemonicHint);
+        }
+
+        function updateMnemonicHintBox(item) {
+          if (!item || !state.showMnemonicHint || !item.goro) {
+            el.mnemonicHintBox.textContent = "";
+            el.mnemonicHintBox.classList.remove("show");
+            return;
+          }
+          var stripped = String(item.goro).replace(/[（(]\s*\d+\s*[）)]/g, "").trim();
+          if (!stripped) {
+            el.mnemonicHintBox.textContent = "";
+            el.mnemonicHintBox.classList.remove("show");
+            return;
+          }
+          el.mnemonicHintBox.textContent = "語呂ヒント: " + stripped;
+          el.mnemonicHintBox.classList.add("show");
+        }
+
+        function getSameYearOthers(item) {
+          return DATA.filter(function (d) {
+            return String(d.id) !== String(item.id) && d.year === item.year && d.isBC === item.isBC;
+          });
+        }
+
+        function generateChoices(target) {
+          var correctKey = formatYear(target.year, target.isBC);
+          var choices = [correctKey];
+          var used = {};
+          used[correctKey] = true;
+
+          var nearby = DATA.filter(function (d) {
+            return d.isBC === target.isBC && d.year !== target.year && Math.abs(d.year - target.year) <= 35;
+          });
+          var pool = shuffle(nearby);
+          for (var i = 0; i < pool.length && choices.length < 4; i++) {
+            var k = formatYear(pool[i].year, pool[i].isBC);
+            if (!used[k]) {
+              used[k] = true;
+              choices.push(k);
+            }
+          }
+
+          var guard = 0;
+          while (choices.length < 4 && guard < 120) {
+            guard++;
+            var delta = Math.floor(Math.random() * 30) + 1;
+            var dir = Math.random() < 0.5 ? -1 : 1;
+            var fy = target.year + delta * dir;
+            if (fy < 1) fy = target.year + delta;
+            if (!target.isBC && fy > 2050) fy = target.year - delta;
+            var fk = formatYear(fy, target.isBC);
+            if (!used[fk]) {
+              used[fk] = true;
+              choices.push(fk);
+            }
+          }
+
+          return shuffle(choices);
+        }
+
+        function syncHome() {
+          syncGoroToggles();
+          var bmCount = state.bookmarkIds.length;
+          el.homeScoreVal.textContent = state.correctCount + " / " + state.answeredCount;
+          el.homeBookmarkVal.textContent = bmCount + "問";
+          el.homeTotalVal.textContent = DATA.length + "問";
+          el.reviewModeDesc.textContent = "★ " + bmCount + "問";
+          el.openBookmarkBtn.textContent = "★ ブックマーク (" + bmCount + ")";
+
+          var modeCards = el.modeGrid.querySelectorAll(".mode-card");
+          for (var m = 0; m < modeCards.length; m++) {
+            modeCards[m].classList.toggle("active", modeCards[m].getAttribute("data-mode") === state.mode);
+          }
+
+          el.orderSeqBtn.classList.toggle("active", state.order === "seq");
+          el.orderRandBtn.classList.toggle("active", state.order === "rand");
+
+          var baseForEra = DATA.slice();
+          if (state.region !== "all") {
+            baseForEra = baseForEra.filter(function (d) { return d.region === state.region; });
+          }
+          if (state.mode === "review") {
+            var bSet = {};
+            state.bookmarkIds.forEach(function (id) { bSet[id] = true; });
+            baseForEra = baseForEra.filter(function (d) { return Boolean(bSet[String(d.id)]); });
+          }
+
+          var eraBtns = el.eraFilters.querySelectorAll(".chip[data-era]");
+          for (var e = 0; e < eraBtns.length; e++) {
+            var eKey = eraBtns[e].getAttribute("data-era");
+            var eCnt = eKey === "all"
+              ? baseForEra.length
+              : baseForEra.filter(function (d) { return d.era === eKey; }).length;
+            eraBtns[e].textContent = ERA_LABELS[eKey] + " (" + eCnt + ")";
+            eraBtns[e].classList.toggle("active", eKey === state.era);
+          }
+
+          var baseForReg = DATA.slice();
+          if (state.era !== "all") {
+            baseForReg = baseForReg.filter(function (d) { return d.era === state.era; });
+          }
+          if (state.mode === "review") {
+            var bSet2 = {};
+            state.bookmarkIds.forEach(function (id) { bSet2[id] = true; });
+            baseForReg = baseForReg.filter(function (d) { return Boolean(bSet2[String(d.id)]); });
+          }
+
+          var regBtns = el.regionFilters.querySelectorAll(".chip[data-region]");
+          for (var r = 0; r < regBtns.length; r++) {
+            var rKey = regBtns[r].getAttribute("data-region");
+            var rCnt = rKey === "all"
+              ? baseForReg.length
+              : baseForReg.filter(function (d) { return d.region === rKey; }).length;
+            regBtns[r].textContent = REGION_LABELS[rKey] + " (" + rCnt + ")";
+            regBtns[r].classList.toggle("active", rKey === state.region);
+          }
+
+          var hasResume = state.deck.length > 0 && state.currentIndex < state.deck.length && (state.currentIndex > 0 || state.answeredCount > 0);
+          el.resumeQuizBtn.classList.toggle("hidden", !hasResume);
+          if (hasResume) {
+            el.resumeQuizBtn.textContent = "続きから再開（" + (state.currentIndex + 1) + " / " + state.deck.length + "問目）";
+          }
+        }
+
+        function showView(viewName) {
+          state.view = viewName;
+          if (viewName === "home") {
+            el.homeView.classList.remove("hidden");
+            el.quizView.classList.add("hidden");
+            syncHome();
+          } else {
+            el.homeView.classList.add("hidden");
+            el.quizView.classList.remove("hidden");
+            renderQuestion();
+          }
+        }
+
+        function buildDeck(keepIdStr) {
+          var pool = DATA.slice();
+          if (state.mode === "review") {
+            var bSet = {};
+            state.bookmarkIds.forEach(function (id) { bSet[id] = true; });
+            pool = pool.filter(function (d) { return Boolean(bSet[String(d.id)]); });
+          }
+          if (state.era !== "all") {
+            pool = pool.filter(function (d) { return d.era === state.era; });
+          }
+          if (state.region !== "all") {
+            pool = pool.filter(function (d) { return d.region === state.region; });
+          }
+
+          state.deck = state.order === "rand" ? shuffle(pool) : pool;
+          state.currentIndex = 0;
+          if (keepIdStr) {
+            for (var i = 0; i < state.deck.length; i++) {
+              if (String(state.deck[i].id) === String(keepIdStr)) {
+                state.currentIndex = i;
+                break;
+              }
+            }
+          } else {
+            state.correctCount = 0;
+            state.answeredCount = 0;
+          }
+          state.currentAnswered = false;
+          persist();
+        }
+
+        function syncInputDisplay() {
+          el.yearInput.value = state.inputValue;
+          el.bcBadgeBtn.textContent = state.inputIsBC ? "BC" : "AD";
+          el.bcBadgeBtn.classList.toggle("active", state.inputIsBC);
+          el.keyBcBtn.classList.toggle("active", state.inputIsBC);
+        }
+
+        function setInputDisabled(disabled) {
+          var btns1 = el.keypad.querySelectorAll("button");
+          for (var i = 0; i < btns1.length; i++) btns1[i].disabled = disabled;
+          var btns2 = el.keyActions.querySelectorAll("button");
+          for (var j = 0; j < btns2.length; j++) btns2[j].disabled = disabled;
+          el.bcBadgeBtn.disabled = disabled;
+          el.showAnswerBtn.disabled = disabled;
+        }
+
+        function renderQuestion() {
+          syncGoroToggles();
+          el.modeBadge.textContent = MODE_LABELS[state.mode] || "テンキー入力";
+          var total = state.deck.length;
+          var curNum = total === 0 ? 0 : Math.min(state.currentIndex + 1, total);
+          el.quizProgressText.textContent = curNum + " / " + total + "問";
+          var pct = total === 0 ? 0 : Math.round((Math.min(state.currentIndex, total) / total) * 100);
+          el.progressFill.style.width = pct + "%";
+
+          if (total === 0 || state.currentIndex >= total) {
+            el.quizBody.classList.add("hidden");
+            el.finishBox.classList.add("show");
+            if (total === 0) {
+              el.finishTitle.textContent = state.mode === "review"
+                ? "ブックマークされた問題がありません"
+                : "該当する問題がありません";
+              el.finishScore.textContent = "0 / 0";
+            } else {
+              el.finishTitle.textContent = "おつかれさまでした！";
+              el.finishScore.textContent = state.correctCount + " / " + state.answeredCount;
+            }
+            el.reviewBookmarkBtn.classList.toggle("hidden", state.bookmarkIds.length === 0);
+            el.finishOpenBookmarkBtn.classList.toggle("hidden", state.bookmarkIds.length === 0);
+            return;
+          }
+
+          el.quizBody.classList.remove("hidden");
+          el.finishBox.classList.remove("show");
+
+          var item = state.deck[state.currentIndex];
+          state.currentAnswered = false;
+          state.inputValue = "";
+          state.inputIsBC = false;
+
+          el.eraBadge.textContent = ERA_LABELS[item.era] + "｜" + REGION_LABELS[item.region];
+          el.customBadge.classList.toggle("show", Boolean(item.isCustom));
+          el.questionText.textContent = item.event;
+
+          var others = getSameYearOthers(item);
+          el.sameYearHint.classList.toggle("show", others.length > 0);
+          syncBookmarkButton(item);
+
+          updateMnemonicHintBox(item);
+
+          el.resultBox.classList.remove("show", "ok", "ng");
+          el.summaryBox.classList.remove("show");
+          el.summaryBox.innerHTML = "";
+          el.sameYearNote.classList.remove("show");
+          el.nextBtn.classList.remove("show");
+
+          if (state.mode === "choice") {
+            el.inputArea.classList.add("hidden");
+            el.choiceArea.classList.add("show");
+            state.currentChoices = generateChoices(item);
+            var btns = el.choiceArea.querySelectorAll(".choice-btn");
+            for (var i = 0; i < btns.length; i++) {
+              btns[i].textContent = state.currentChoices[i] || "-";
+              btns[i].classList.remove("correct", "wrong");
+              btns[i].disabled = false;
+            }
+          } else {
+            el.inputArea.classList.remove("hidden");
+            el.choiceArea.classList.remove("show");
+            syncInputDisplay();
+            setInputDisabled(false);
+          }
+        }
+
+        function finishAnswer(isCorrect, isSkipped) {
+          var item = state.deck[state.currentIndex];
+          if (!item || state.currentAnswered) return;
+          state.currentAnswered = true;
+          state.answeredCount++;
+
+          if (isCorrect) {
+            state.correctCount++;
+          }
+
+          el.resultBox.classList.remove("ok", "ng");
+          el.resultBox.classList.add("show", isCorrect ? "ok" : "ng");
+          el.resultJudge.textContent = isCorrect ? "〇 正解！" : (isSkipped ? "解答表示" : "× 不正解");
+          el.resultAnswer.textContent = formatYear(item.year, item.isBC);
+          el.goroText.textContent = item.goro ? item.goro : "語呂合わせ未登録";
+
+          if (item.summary && String(item.summary).trim()) {
+            el.summaryBox.innerHTML = '<span class="summary-label-tag">概要</span>';
+            el.summaryBox.appendChild(document.createTextNode(String(item.summary).trim()));
+            el.summaryBox.classList.add("show");
+          } else {
+            el.summaryBox.innerHTML = "";
+            el.summaryBox.classList.remove("show");
+          }
+
+          var others = getSameYearOthers(item);
+          if (others.length > 0) {
+            el.sameYearNote.textContent = "※同年の別出来事: " + others.map(function (o) {
+              return o.event + (o.goro ? ("（" + o.goro + "）") : "");
+            }).join(" / ");
+            el.sameYearNote.classList.add("show");
+          } else {
+            el.sameYearNote.classList.remove("show");
+          }
+
+          el.nextBtn.classList.add("show");
+          setInputDisabled(true);
+
+          persist();
+          showSaveBadge("自動保存済");
+        }
+
+        function submitInput() {
+          if (state.currentAnswered || state.mode === "choice") return;
+          var item = state.deck[state.currentIndex];
+          if (!item || !state.inputValue) return;
+          var entered = parseInt(state.inputValue, 10);
+          finishAnswer(entered === item.year && state.inputIsBC === item.isBC, false);
+        }
+
+        function handleKey(action) {
+          if (state.currentAnswered) return;
+          if (action === "bc") {
+            state.inputIsBC = !state.inputIsBC;
+            syncInputDisplay();
+          } else if (action === "back") {
+            state.inputValue = state.inputValue.slice(0, -1);
+            syncInputDisplay();
+          } else if (action === "clear") {
+            state.inputValue = "";
+            state.inputIsBC = false;
+            syncInputDisplay();
+          } else if (action === "submit") {
+            submitInput();
+          } else if (/^[0-9]$/.test(action) && state.inputValue.length < 4) {
+            state.inputValue += action;
+            syncInputDisplay();
+          }
+        }
+
+        function nextQuestion() {
+          if (state.currentIndex < state.deck.length) state.currentIndex++;
+          persist();
+          renderQuestion();
+        }
+
+        function toggleMnemonicHint() {
+          state.showMnemonicHint = !state.showMnemonicHint;
+          persist();
+          syncGoroToggles();
+          if (state.view === "quiz" && state.deck[state.currentIndex]) {
+            updateMnemonicHintBox(state.deck[state.currentIndex]);
+          }
+        }
+
+        function jumpToId(idStr) {
+          var idx = -1;
+          for (var i = 0; i < state.deck.length; i++) {
+            if (String(state.deck[i].id) === String(idStr)) { idx = i; break; }
+          }
+          if (idx === -1) {
+            state.era = "all";
+            state.region = "all";
+            if (state.mode === "review" && !isBookmarked(idStr)) {
+              state.mode = "keypad";
+            }
+            state.order = "seq";
+            state.deck = DATA.slice();
+            for (var j = 0; j < state.deck.length; j++) {
+              if (String(state.deck[j].id) === String(idStr)) { idx = j; break; }
+            }
+          }
+          if (idx !== -1) {
+            state.currentIndex = idx;
+            state.currentAnswered = false;
+            persist();
+            closeBookmarkModal();
+            closeSearch();
+            closeCustom();
+            showView("quiz");
+          }
+        }
+
+        // === Bookmark List Modal ===
+        function renderBookmarkList() {
+          var items = state.bookmarkIds
+            .map(function (id) { return DATA_MAP[String(id)]; })
+            .filter(function (d) { return Boolean(d); })
+            .sort(function (a, b) { return getSortKey(a) - getSortKey(b); });
+
+          el.bookmarkModalTitle.textContent = "★ ブックマーク一覧 (" + items.length + "件)";
+          el.startBookmarkReviewTopBtn.disabled = items.length === 0;
+          el.startBookmarkReviewBottomBtn.disabled = items.length === 0;
+
+          if (items.length === 0) {
+            el.bookmarkList.innerHTML = '<div class="empty-msg">ブックマークされた問題はまだありません。<br>クイズ画面の「☆ ブックマーク」から登録すると、ここから一覧確認や復習モードが使えます。</div>';
+            return;
+          }
+
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < items.length; i++) {
+            (function (item) {
+              var card = document.createElement("div");
+              card.className = "bookmark-card";
+
+              var top = document.createElement("div");
+              top.className = "item-top";
+              top.innerHTML =
+                '<span class="year-badge">' + formatYear(item.year, item.isBC) + '</span>' +
+                '<span class="tag-badge">' + ERA_LABELS[item.era] + '</span>' +
+                '<span class="tag-badge">' + REGION_LABELS[item.region] + '</span>' +
+                (item.isCustom ? '<span class="tag-badge custom-tag">追加</span>' : '');
+
+              var ev = document.createElement("div");
+              ev.className = "item-event";
+              ev.textContent = item.event;
+
+              var gr = document.createElement("div");
+              gr.className = "item-goro";
+              gr.textContent = item.goro ? item.goro : "語呂合わせ未登録";
+
+              card.appendChild(top);
+              card.appendChild(ev);
+              card.appendChild(gr);
+
+              if (item.summary && String(item.summary).trim()) {
+                var sm = document.createElement("div");
+                sm.className = "bookmark-summary";
+                sm.textContent = String(item.summary).trim();
+                card.appendChild(sm);
+              }
+
+              var actions = document.createElement("div");
+              actions.className = "custom-card-actions";
+
+              var jBtn = document.createElement("button");
+              jBtn.type = "button";
+              jBtn.className = "mini-btn jump";
+              jBtn.textContent = "移動";
+              bindFastTap(jBtn, function () { jumpToId(String(item.id)); });
+
+              var rmBtn = document.createElement("button");
+              rmBtn.type = "button";
+              rmBtn.className = "mini-btn del";
+              rmBtn.textContent = "解除";
+              bindFastTap(rmBtn, function () { toggleBookmark(String(item.id)); });
+
+              actions.appendChild(jBtn);
+              actions.appendChild(rmBtn);
+              card.appendChild(actions);
+              frag.appendChild(card);
+            })(items[i]);
+          }
+          el.bookmarkList.innerHTML = "";
+          el.bookmarkList.appendChild(frag);
+        }
+
+        function openBookmarkModal() {
+          closeSearch();
+          closeCustom();
+          renderBookmarkList();
+          el.bookmarkOverlay.classList.add("open");
+        }
+
+        function closeBookmarkModal() {
+          el.bookmarkOverlay.classList.remove("open");
+        }
+
+        function startBookmarkReview() {
+          if (state.bookmarkIds.length === 0) return;
+          closeBookmarkModal();
+          state.mode = "review";
+          state.era = "all";
+          state.region = "all";
+          buildDeck(null);
+          showView("quiz");
+        }
+
+        // === Search Modal ===
+        function renderSearch() {
+          var q = normalizeSearch(el.searchInput.value);
+          var matches = !q ? DATA : DATA.filter(function (item) {
+            var hay = normalizeSearch(
+              formatYear(item.year, item.isBC) + " " +
+              item.year + " " +
+              item.event + " " +
+              (item.reading || "") + " " +
+              (item.goro || "") + " " +
+              ERA_LABELS[item.era] + " " +
+              REGION_LABELS[item.region]
+            );
+            return hay.indexOf(q) !== -1;
+          });
+
+          if (q && matches.length > 0) {
+            var cFrag = document.createDocumentFragment();
+            var limit = Math.min(matches.length, 6);
+            for (var c = 0; c < limit; c++) {
+              (function (targetItem) {
+                var chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "suggest-chip";
+                chip.textContent = formatYear(targetItem.year, targetItem.isBC) + " " + targetItem.event;
+                bindFastTap(chip, function () { jumpToId(String(targetItem.id)); });
+                cFrag.appendChild(chip);
+              })(matches[c]);
+            }
+            el.searchSuggestions.innerHTML = "";
+            el.searchSuggestions.appendChild(cFrag);
+            el.searchSuggestions.classList.add("show");
+          } else {
+            el.searchSuggestions.innerHTML = "";
+            el.searchSuggestions.classList.remove("show");
+          }
+
+          el.searchMeta.textContent = q ? (matches.length + "件ヒット") : ("全" + matches.length + "件");
+
+          if (matches.length === 0) {
+            el.searchResults.innerHTML = '<div class="empty-msg">一致する項目が見つかりませんでした</div>';
+            return;
+          }
+
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < matches.length; i++) {
+            (function (item) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "search-item";
+
+              var top = document.createElement("div");
+              top.className = "item-top";
+              top.innerHTML =
+                '<span class="year-badge">' + formatYear(item.year, item.isBC) + '</span>' +
+                '<span class="tag-badge">' + ERA_LABELS[item.era] + '</span>' +
+                '<span class="tag-badge">' + REGION_LABELS[item.region] + '</span>' +
+                (item.isCustom ? '<span class="tag-badge custom-tag">追加</span>' : '') +
+                (isBookmarked(item.id) ? '<span class="tag-badge" style="background:#fef3c7;color:#92400e;">★</span>' : '');
+
+              var ev = document.createElement("div");
+              ev.className = "item-event";
+              ev.textContent = item.event;
+
+              var gr = document.createElement("div");
+              gr.className = "item-goro";
+              gr.textContent = item.goro ? item.goro : "語呂合わせ未登録";
+
+              btn.appendChild(top);
+              btn.appendChild(ev);
+              btn.appendChild(gr);
+              bindFastTap(btn, function () { jumpToId(String(item.id)); });
+              frag.appendChild(btn);
+            })(matches[i]);
+          }
+          el.searchResults.innerHTML = "";
+          el.searchResults.appendChild(frag);
+        }
+
+        function openSearch() {
+          closeBookmarkModal();
+          closeCustom();
+          el.searchOverlay.classList.add("open");
+          renderSearch();
+          setTimeout(function () { try { el.searchInput.focus(); } catch (e) {} }, 60);
+        }
+
+        function closeSearch() {
+          el.searchOverlay.classList.remove("open");
+        }
+
+        // === Custom Question Manager Modal ===
+        function showCustomMsg(text, ok) {
+          el.customFormMsg.textContent = text;
+          el.customFormMsg.classList.remove("ok", "ng");
+          el.customFormMsg.classList.add("show", ok ? "ok" : "ng");
+        }
+
+        function syncCustomBc() {
+          el.customBcBtn.textContent = state.customFormIsBC ? "BC" : "AD";
+          el.customBcBtn.classList.toggle("active", state.customFormIsBC);
+        }
+
+        function resetCustomForm() {
+          state.editingCustomId = null;
+          state.customFormIsBC = false;
+          el.customYearInput.value = "";
+          el.customEventInput.value = "";
+          el.customGoroInput.value = "";
+          el.customSummaryInput.value = "";
+          el.customReadingInput.value = "";
+          el.customRegionSelect.value = "europe_other";
+          syncCustomBc();
+          el.customFormHeading.textContent = "新しい問題を追加";
+          el.customFormHeading.classList.remove("editing");
+          el.customSubmitBtn.textContent = "この問題を追加（時系列に自動配置）";
+          el.customCancelBtn.classList.remove("show");
+        }
+
+        function renderCustomList() {
+          var sorted = customItems.slice().sort(function (a, b) {
+            return getSortKey(a) - getSortKey(b);
+          });
+          el.customListTitle.textContent = "自作問題一覧 (" + sorted.length + "件)";
+          el.customCountLabel.textContent = sorted.length + "件";
+
+          if (sorted.length === 0) {
+            el.customList.innerHTML = '<div class="empty-msg">まだ自作問題はありません</div>';
+            return;
+          }
+
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < sorted.length; i++) {
+            (function (item) {
+              var card = document.createElement("div");
+              card.className = "custom-card" + (state.editingCustomId === String(item.id) ? " is-editing" : "");
+
+              var top = document.createElement("div");
+              top.className = "item-top";
+              top.innerHTML =
+                '<span class="year-badge">' + formatYear(item.year, item.isBC) + '</span>' +
+                '<span class="tag-badge">' + ERA_LABELS[item.era] + '</span>' +
+                '<span class="tag-badge">' + REGION_LABELS[item.region] + '</span>';
+
+              var ev = document.createElement("div");
+              ev.className = "item-event";
+              ev.textContent = item.event;
+
+              var gr = document.createElement("div");
+              gr.className = "item-goro";
+              gr.textContent = item.goro ? item.goro : "語呂合わせ未登録";
+
+              var actions = document.createElement("div");
+              actions.className = "custom-card-actions";
+
+              var jBtn = document.createElement("button");
+              jBtn.type = "button";
+              jBtn.className = "mini-btn jump";
+              jBtn.textContent = "移動";
+              bindFastTap(jBtn, function () { jumpToId(String(item.id)); });
+
+              var eBtn = document.createElement("button");
+              eBtn.type = "button";
+              eBtn.className = "mini-btn edit";
+              eBtn.textContent = "編集";
+              bindFastTap(eBtn, function () {
+                state.editingCustomId = String(item.id);
+                state.customFormIsBC = Boolean(item.isBC);
+                el.customYearInput.value = String(item.year);
+                el.customEventInput.value = item.event;
+                el.customGoroInput.value = item.goro || "";
+                el.customSummaryInput.value = item.summary || "";
+                el.customReadingInput.value = item.reading || "";
+                el.customRegionSelect.value = item.region;
+                syncCustomBc();
+                el.customFormHeading.textContent = "問題を編集中（" + formatYear(item.year, item.isBC) + "）";
+                el.customFormHeading.classList.add("editing");
+                el.customSubmitBtn.textContent = "更新して保存";
+                el.customCancelBtn.classList.add("show");
+                renderCustomList();
+              });
+
+              var dBtn = document.createElement("button");
+              dBtn.type = "button";
+              dBtn.className = "mini-btn del";
+              dBtn.textContent = "削除";
+              bindFastTap(dBtn, function () {
+                var idStr = String(item.id);
+                customItems = customItems.filter(function (c) { return String(c.id) !== idStr; });
+                state.bookmarkIds = state.bookmarkIds.filter(function (id) { return id !== idStr; });
+                if (state.editingCustomId === idStr) resetCustomForm();
+                safeWriteJson(CUSTOM_KEY, customItems);
+                rebuildMasterData();
+                var cur = state.deck[state.currentIndex];
+                buildDeck(cur && String(cur.id) !== idStr ? String(cur.id) : null);
+                syncHome();
+                renderCustomList();
+                showCustomMsg("削除しました。", true);
+              });
+
+              actions.appendChild(jBtn);
+              actions.appendChild(eBtn);
+              actions.appendChild(dBtn);
+              card.appendChild(top);
+              card.appendChild(ev);
+              card.appendChild(gr);
+              card.appendChild(actions);
+              frag.appendChild(card);
+            })(sorted[i]);
+          }
+          el.customList.innerHTML = "";
+          el.customList.appendChild(frag);
+        }
+
+        function openCustom() {
+          closeBookmarkModal();
+          closeSearch();
+          el.customFormMsg.classList.remove("show");
+          syncCustomBc();
+          renderCustomList();
+          el.customOverlay.classList.add("open");
+        }
+
+        function closeCustom() {
+          el.customOverlay.classList.remove("open");
+        }
+
+        // === Bind Home Events ===
+        var modeCards = el.modeGrid.querySelectorAll(".mode-card");
+        for (var mc = 0; mc < modeCards.length; mc++) {
+          (function (card) {
+            bindFastTap(card, function () {
+              state.mode = card.getAttribute("data-mode");
+              persist();
+              syncHome();
+            });
+          })(modeCards[mc]);
+        }
+
+        bindFastTap(el.homeGoroToggleBtn, toggleMnemonicHint);
+        bindFastTap(el.quizGoroToggleBtn, toggleMnemonicHint);
+
+        var eraButtons = el.eraFilters.querySelectorAll(".chip[data-era]");
+        for (var eb = 0; eb < eraButtons.length; eb++) {
+          (function (btn) {
+            bindFastTap(btn, function () {
+              state.era = btn.getAttribute("data-era");
+              persist();
+              syncHome();
+            });
+          })(eraButtons[eb]);
+        }
+
+        var regButtons = el.regionFilters.querySelectorAll(".chip[data-region]");
+        for (var rb = 0; rb < regButtons.length; rb++) {
+          (function (btn) {
+            bindFastTap(btn, function () {
+              state.region = btn.getAttribute("data-region");
+              persist();
+              syncHome();
+            });
+          })(regButtons[rb]);
+        }
+
+        bindFastTap(el.orderSeqBtn, function () {
+          state.order = "seq";
+          persist();
+          syncHome();
+        });
+
+        bindFastTap(el.orderRandBtn, function () {
+          state.order = "rand";
+          persist();
+          syncHome();
+        });
+
+        bindFastTap(el.startQuizBtn, function () {
+          buildDeck(null);
+          showView("quiz");
+        });
+
+        bindFastTap(el.resumeQuizBtn, function () {
+          showView("quiz");
+        });
+
+        bindFastTap(el.openSearchBtn, openSearch);
+        bindFastTap(el.openBookmarkBtn, openBookmarkModal);
+        bindFastTap(el.openCustomBtn, openCustom);
+
+        bindFastTap(el.resetProgressBtn, function () {
+          safeRemoveKey(STATE_KEY);
+          state.mode = "keypad";
+          state.era = "all";
+          state.region = "all";
+          state.order = "seq";
+          state.showMnemonicHint = false;
+          state.bookmarkIds = [];
+          state.deck = [];
+          state.currentIndex = 0;
+          state.correctCount = 0;
+          state.answeredCount = 0;
+          el.saveBadge.classList.remove("show");
+          syncHome();
+        });
+
+        // === Bind Quiz Events ===
+        bindFastTap(el.backHomeBtn, function () { showView("home"); });
+        bindFastTap(el.finishHomeBtn, function () { showView("home"); });
+        bindFastTap(el.bcBadgeBtn, function () { handleKey("bc"); });
+        bindFastTap(el.bookmarkToggleBtn, function () {
+          var item = state.deck[state.currentIndex];
+          if (!item) return;
+          toggleBookmark(String(item.id));
+        });
+
+        var keyButtons1 = el.keypad.querySelectorAll("button[data-key]");
+        for (var kb1 = 0; kb1 < keyButtons1.length; kb1++) {
+          (function (btn) {
+            bindFastTap(btn, function () { handleKey(btn.getAttribute("data-key")); });
+          })(keyButtons1[kb1]);
+        }
+        var keyButtons2 = el.keyActions.querySelectorAll("button[data-key]");
+        for (var kb2 = 0; kb2 < keyButtons2.length; kb2++) {
+          (function (btn) {
+            bindFastTap(btn, function () { handleKey(btn.getAttribute("data-key")); });
+          })(keyButtons2[kb2]);
+        }
+
+        bindFastTap(el.showAnswerBtn, function () {
+          finishAnswer(false, true);
+        });
+
+        var choiceButtons = el.choiceArea.querySelectorAll(".choice-btn");
+        for (var cb = 0; cb < choiceButtons.length; cb++) {
+          (function (btn) {
+            bindFastTap(btn, function () {
+              if (state.currentAnswered || state.mode !== "choice") return;
+              var idx = parseInt(btn.getAttribute("data-idx"), 10);
+              var picked = state.currentChoices[idx];
+              var item = state.deck[state.currentIndex];
+              if (!picked || !item) return;
+
+              var correctKey = formatYear(item.year, item.isBC);
+              var isCorrect = picked === correctKey;
+              for (var i = 0; i < choiceButtons.length; i++) {
+                choiceButtons[i].disabled = true;
+                if (choiceButtons[i].textContent === correctKey) choiceButtons[i].classList.add("correct");
+              }
+              if (!isCorrect) btn.classList.add("wrong");
+              finishAnswer(isCorrect, false);
+            });
+          })(choiceButtons[cb]);
+        }
+
+        bindFastTap(el.nextBtn, nextQuestion);
+
+        bindFastTap(el.retryBtn, function () {
+          buildDeck(null);
+          renderQuestion();
+        });
+
+        bindFastTap(el.reviewBookmarkBtn, function () {
+          state.mode = "review";
+          buildDeck(null);
+          renderQuestion();
+        });
+
+        bindFastTap(el.finishOpenBookmarkBtn, openBookmarkModal);
+
+        // === Bind Modal Events ===
+        bindFastTap(el.closeBookmarkBtn, closeBookmarkModal);
+        el.bookmarkOverlay.addEventListener("click", function (e) {
+          if (e.target === el.bookmarkOverlay) closeBookmarkModal();
+        });
+        bindFastTap(el.startBookmarkReviewTopBtn, startBookmarkReview);
+        bindFastTap(el.startBookmarkReviewBottomBtn, startBookmarkReview);
+
+        bindFastTap(el.closeSearchBtn, closeSearch);
+        el.searchOverlay.addEventListener("click", function (e) {
+          if (e.target === el.searchOverlay) closeSearch();
+        });
+        bindFastTap(el.clearSearchBtn, function () {
+          el.searchInput.value = "";
+          renderSearch();
+          try { el.searchInput.focus(); } catch (e) {}
+        });
+        el.searchInput.addEventListener("input", renderSearch);
+
+        bindFastTap(el.closeCustomBtn, closeCustom);
+        el.customOverlay.addEventListener("click", function (e) {
+          if (e.target === el.customOverlay) closeCustom();
+        });
+        bindFastTap(el.customBcBtn, function () {
+          state.customFormIsBC = !state.customFormIsBC;
+          syncCustomBc();
+        });
+        bindFastTap(el.customCancelBtn, function () {
+          resetCustomForm();
+          el.customFormMsg.classList.remove("show");
+          renderCustomList();
+        });
+
+        el.customForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var yearNum = parseInt((el.customYearInput.value || "").trim(), 10);
+          var eventName = (el.customEventInput.value || "").trim();
+          var goroText = (el.customGoroInput.value || "").trim();
+          var summaryText = (el.customSummaryInput.value || "").trim();
+          var readingText = (el.customReadingInput.value || "").trim();
+          var regionVal = el.customRegionSelect.value || "europe_other";
+
+          if (!yearNum || yearNum < 1) {
+            showCustomMsg("年号を1以上の数字で入力してください。", false);
+            return;
+          }
+          if (!eventName) {
+            showCustomMsg("出来事名を入力してください。", false);
+            return;
+          }
+
+          var eraVal = assignEra(yearNum, state.customFormIsBC);
+          var keepId = state.deck[state.currentIndex] ? String(state.deck[state.currentIndex].id) : null;
+
+          if (state.editingCustomId) {
+            for (var i = 0; i < customItems.length; i++) {
+              if (String(customItems[i].id) === state.editingCustomId) {
+                customItems[i] = {
+                  id: customItems[i].id,
+                  year: yearNum,
+                  isBC: state.customFormIsBC,
+                  era: eraVal,
+                  region: regionVal,
+                  event: eventName,
+                  goro: goroText,
+                  summary: summaryText,
+                  reading: readingText,
+                  isCustom: true
+                };
+                break;
+              }
+            }
+            safeWriteJson(CUSTOM_KEY, customItems);
+            rebuildMasterData();
+            buildDeck(keepId);
+            resetCustomForm();
+            syncHome();
+            renderCustomList();
+            showCustomMsg("問題を更新しました！", true);
+            showSaveBadge("更新済");
+          } else {
+            var newItem = {
+              id: "custom_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+              year: yearNum,
+              isBC: state.customFormIsBC,
+              era: eraVal,
+              region: regionVal,
+              event: eventName,
+              goro: goroText,
+              summary: summaryText,
+              reading: readingText,
+              isCustom: true
+            };
+            customItems.push(newItem);
+            safeWriteJson(CUSTOM_KEY, customItems);
+            rebuildMasterData();
+            buildDeck(keepId);
+            resetCustomForm();
+            syncHome();
+            renderCustomList();
+            showCustomMsg("「" + formatYear(newItem.year, newItem.isBC) + " " + newItem.event + "」を追加しました！", true);
+            showSaveBadge("追加済");
+          }
+        });
+
+        // PC Keyboard support
+        document.addEventListener("keydown", function (e) {
+          if (el.bookmarkOverlay.classList.contains("open")) {
+            if (e.key === "Escape") closeBookmarkModal();
+            return;
+          }
+          if (el.searchOverlay.classList.contains("open")) {
+            if (e.key === "Escape") closeSearch();
+            return;
+          }
+          if (el.customOverlay.classList.contains("open")) {
+            if (e.key === "Escape") closeCustom();
+            return;
+          }
+          if (state.view !== "quiz") return;
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+          if (e.key === "Enter") {
+            if (state.currentAnswered) {
+              e.preventDefault();
+              nextQuestion();
+            } else if (state.mode !== "choice") {
+              e.preventDefault();
+              submitInput();
+            }
+            return;
+          }
+          if (state.mode === "choice" || state.currentAnswered) return;
+          if (/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+            handleKey(e.key);
+          } else if (e.key === "Backspace") {
+            e.preventDefault();
+            handleKey("back");
+          } else if (e.key === "b" || e.key === "B") {
+            e.preventDefault();
+            handleKey("bc");
+          } else if (e.key === "Escape" || e.key === "c" || e.key === "C") {
+            e.preventDefault();
+            handleKey("clear");
+          }
+        });
+
+        if (saved && (state.answeredCount > 0 || state.currentIndex > 0 || state.bookmarkIds.length > 0 || state.showMnemonicHint)) {
+          showSaveBadge("自動保存済");
+        }
+        showView("home");
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        try {
+          init();
+        } catch (err) {
+          var banner = document.getElementById("errorBanner");
+          if (banner) {
+            banner.textContent = "初期化中にエラーが発生しました: " + (err && err.message ? err.message : String(err));
+            banner.classList.add("show");
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
